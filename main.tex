@@ -1,0 +1,353 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,inner=1.20in,outer=1.18in,top=1.08in,bottom=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{fancyhdr}
+\usepackage{color}
+\definecolor{ink}{rgb}{0.07,0.23,0.34}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Stability of the Ising Phases at Every Noncritical Coupling},pdfauthor={Qianli Ma},pdfsubject={Mathematical physics, preprint v1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[LO]{\small Stability of the Ising phases}
+\fancyhead[RE]{\small Qianli Ma}
+\fancyfoot[LE,RO]{\scriptsize\color{ink} PREPRINT v1 \quad 22 DEC 2026}
+\renewcommand{\headrulewidth}{0.35pt}
+\emergencystretch=1.5em
+\raggedbottom
+\makeatletter\input{ot1lmr.fd}\makeatother
+\begin{document}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<-11>rm-lmbx10 <11->rm-lmbx12}{}
+\DeclareFontShape{OT1}{lmr}{m}{it}{<->rm-lmri10}{}
+\thispagestyle{empty}
+\begin{center}
+{\small\color{ink} \textsc{Preprint v1}\quad$\cdot$\quad 22 December 2026}\\[1.2em]
+{\color{ink}\LARGE\bfseries Stability of the Ising Phases at Every\\[3pt] Noncritical Coupling\par}
+\vspace{1em}
+{\large Qianli Ma}\\[4pt]
+{\small College of Computer Science and Technology, Zhejiang University, Hangzhou, China\\
+Wujie AI, Hangzhou, China\\
+\href{mailto:qianli.ma@zju.edu.cn}{\texttt{qianli.ma@zju.edu.cn}}}
+\end{center}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\begin{abstract}
+We address both questions in Problem 4.3 of Usuki on perturbations
+of the nearest-neighbor Ising model in dimension $d\ge2$. Below
+the critical coupling a block comparison gives uniqueness under
+small interactions in a cardinality-weighted norm. Above it, a
+spin-flip symmetric interaction small in a first spatial moment norm
+preserves two distinct equilibrium states. The second argument is conditional on the coding assumptions
+stated in Section~3.1. Its main point is
+that changing inputs near a bad component may reverse a large
+volume of spins, but a symmetric perturbation pays only for the
+edges on which the relative signs change.
+\end{abstract}
+
+\section{Results}
+Let $\Psi=(\Psi_X)$ be a translation invariant interaction indexed
+by finite nonempty subsets of $\Z^d$, $d\ge2$. Write the exponent
+as $K\sum_{\langle i,j\rangle}\sigma_i\sigma_j-\sum_X\Psi_X$.
+Put
+\[
+ B(\Psi)=\sum_{X\ni0}|X|\|\Psi_X\|_\infty,\qquad
+ A(\Psi)=\sum_{X\ni0}(1+\operatorname{diam}_\infty X)
+                       \|\Psi_X\|_\infty.
+\]
+Symmetry means $\Psi_X(-\sigma)=\Psi_X(\sigma)$ for every $X$.
+\begin{theorem}\label{st}
+For each fixed finite $K>0$, $K\ne K_c$, there exists
+$\delta=\delta(K,d)>0$ with the following properties.
+\begin{enumerate}
+\item If $K<K_c$ and $B(\Psi)<\delta$ there is a unique Gibbs state.
+\item If $K>K_c$, $A(\Psi)<\delta$ and $\Psi$ is symmetric, there are
+translation invariant Gibbs states with opposite nonzero magnetizations.
+The positive one can be chosen to have magnetization at least half
+the unperturbed spontaneous magnetization.
+\end{enumerate}
+\end{theorem}
+
+Translation invariant Gibbs states are equilibrium states by
+\cite[Proposition~2.2]{us}. Both norms are bounded by the norm of
+\cite[Definition~2.5]{us}, since $|X|\le(1+\operatorname{diam}_\infty
+X)^d$. This gives the fixed-temperature statements asked for in
+\cite[Problem~4.3]{us}. Usuki's Theorem~1.3 concerns neighborhoods
+of zero and infinity in the coupling. We give no bound uniform at
+criticality. The ordered-side result is a stability statement, with
+no assertion of a Wulff law for long-range potentials.
+
+\section{Uniqueness by block updates}
+Let $D$ be a cube of side $L$ and $\gamma_D$ the conditional spin
+law in this cube. For exterior conditions differing only at $y$
+we construct a coupling with simultaneous site discrepancy bounds
+$c_{D,x,y}$ for $x\in D$. Set these bounds to zero if $y\in D$.
+Let $G(x)$ be the zero-field infinite-volume two-point function
+of the original nearest-neighbor model. For $K<K_c$ it has finite
+sum \cite{sharp}.
+
+At $\Psi=0$ a boundary change next to $D$ can be coupled
+monotonically. Its discrepancy probability at $x$ is half the
+difference of the means there. Integrate with respect to the fields
+at the sites adjacent to $y$. Each derivative is a covariance,
+bounded by the free zero-field covariance by Ding, Song and Sun
+\cite[Corollary~1.3]{dss}, hence by $G$ by ferromagnetic comparison.
+Thus the bound is $K\sum_{z\in D:z\sim y}G(x-z)$.
+For the perturbed law one can couple each endpoint to the
+unperturbed one at total variation cost $C|D|B(\Psi)$, by the
+uniform bound on the energy increment, using a trivial unit bound
+if that increment exceeds one. Glue through the monotone coupling.
+For $y$ farther away compare the two perturbed specifications
+directly. These arguments give the simultaneous bounds
+\[
+ c_{D,x,y}=
+ \begin{cases}
+ K\sum_{z\in D:z\sim y}G(x-z)+ C |D| B(\Psi),
+       & y\text{ adjacent to } D,\\
+ C\sum_{X\ni y:\,X\cap D\ne\varnothing}\|\Psi_X\|_\infty,
+       & y\text{ exterior and nonadjacent}.
+ \end{cases}
+\]
+For several exterior changes add the bounds by gluing the couplings
+successively. For infinitely many, the specifications are continuous
+by absolute summability. Finite couplings have a limiting subsequence
+on the finite cube. A measurable choice for all exterior pairs can
+also be made by minimizing successively the entries in a fixed
+order in the finite coupling polytope, subject to these inequalities.
+Equivalently enumerate its finitely many possible basic solutions
+and use the first feasible one. The right hand sides are measurable.
+
+Define $C_{xy}=|D|^{-1}\sum_{D'\ni x} c_{D',x,y}$, over translates.
+Row and column sums agree by translation invariance. At a fixed
+$y$, only $O_d(L^{d-1})$ cubes have $y$ adjacent. The original
+contribution summed over $x$ in each is bounded by $2dK\sum G$.
+For any interaction $X$ at most $|X||D|$ cubes meet $X$. Hence
+\[
+ \sup_y\sum_x C_{xy}\le c_K/L+C_L B(\Psi)<\theta<1
+\]
+by choosing $L$ first and then the perturbation radius.
+
+For two Gibbs laws choose a coupling minimizing
+$\sum_x w_x p_x$, where $p_x$ is the probability of disagreement
+and the summable nonnegative row vector
+$w=e_0^\top\sum_{k\ge0}(C/\theta)^k$ satisfies $w C\le\theta w$.
+Compactness gives a minimizer. Updating one cube jointly as above
+preserves the marginals. Optimality gives
+\[
+ \sum_{x\in D'}w_x p_x\le
+ \sum_{x\in D'}w_x\sum_y c_{D',x,y}p_y .
+\]
+Sum over translates and divide by $|D|$. This forces $wp=0$.
+To obtain one coupling agreeing everywhere, replace $e_0^\top$
+at the outset by any strictly positive summable row vector.
+Existence follows from the usual compactness argument for
+absolutely summable interactions. This proves the first assertion.
+
+\section{A change of inputs in the ordered phase}
+\subsection{The coding input}
+For $K>K_c$ we assume the coding properties stated below.
+See \cite[Section~2, Proposition~3]{main} for the three-dimensional
+case and \cite[Section~2]{supp} for the proposed extension to other
+dimensions. The plus
+state is a function $\sigma(\xi)$ of independent cell inputs in
+$\mathbb Z^d\times\mathbb Z_{\ge0}$, with a spatial block side $L$.
+The spin is a local base times a locally finite product of sign
+masks. A cell is bad by a test reading within distance $17$ in
+space and two neighboring time layers. Each mask belongs to a
+whole bad component meeting layer zero, using steps at most $48$.
+Its occurrence and entire mask are determined within distance
+$127$ of that component. Its number of changing nearest-neighbor
+bonds is at most $C_L$ times the component size. The base is
+determined within $127$ of its cell. A mask of size $s$ contributing
+at a given site has a layer-zero cell within $s+1$ blocks of the site.
+The product and these properties hold almost surely.
+
+Use also the larger graph of edges up to sup distance $H=256$,
+put $D=(2H+1)^{d+1}$ and $\lambda=(1000D^3)^{-1}$. Any $j$ specified
+cells are jointly bad with probability at most $\lambda^{4j}$.
+There are at most $D^{2(j-1)}$ connected sets of size $j$ through a
+given cell, by traversing a spanning tree. Thus the larger bad
+components are finite almost surely. These are the only inputs from
+the companion manuscripts. No surface tension, high-derivative
+estimate or tilted coding is assumed.
+
+For a finite collection $\mathcal F$ of interactions put
+$H_{\mathcal F}(\xi)=-\sum_{X\in\mathcal F}\Psi_X(\sigma(\xi))$
+and abbreviate $A=A(\Psi)$. If $\sigma'=\rho\sigma$ with $\rho$
+a sign field changing on $m$ bonds, then
+\begin{equation}\label{per}
+ |H_{\mathcal F}(\sigma')-H_{\mathcal F}(\sigma)|
+   \le 2d A m ,
+\end{equation}
+where the notation on the left evaluates the energy on spins.
+To see this choose one representative $X$ per translation class
+with a root in it. Join that root to every other site in $X$ by
+a coordinate path. If the relative sign is nonconstant on a
+translate, one path crosses a changing bond. A fixed bond occurs
+in at most $d |X|\operatorname{diam}_\infty X$ translated path
+steps, counting multiplicities. Sum over representatives, using
+the $|X|$ distinct translates containing zero. The interaction
+is unchanged on constant-sign translates by symmetry. In particular
+the estimate is uniform in the range of the perturbation.
+
+For a deterministic finite cell set $T$, let $N_T(\xi)$ denote
+the total number of cells in the union of all larger-graph bad
+components meeting the closed $H$-neighborhood of $T$.
+We shall use the following bound under any probability $\pi$ with
+joint cost at most $\lambda^{2j}$ on $j$ specified bad cells:
+\begin{equation}\label{moment}
+ \E_\pi e^{N_T}\le
+ \exp\left\{D|T|\sum_{j\ge1}D^{2(j-1)}e^j\lambda^{2j}\right\}
+ \le e^{|T|}.
+\end{equation}
+Indeed expand the product over the actual components meeting that
+neighborhood, writing $e^j=1+(e^j-1)$. In a selected collection
+the components are disjoint, so the joint bound applies to their
+union. Count them by roots in the neighborhood and divide ordered
+lists by their factorial. The same estimate implies
+$\E_\pi N_T\le |T|$.
+
+\subsection{Preserving the bad-test bound}
+Write $\mathbb P$ for the original product law and let
+$\pi_t$ have density proportional to $\exp(t H_{\mathcal F})$
+with respect to it, $0\le t\le1$. Suppose at a given $t$ the
+joint costs are at most $\lambda^{2j}$. We improve this to
+$\lambda^{3j}$ provided $A$ is sufficiently small independently
+of $\mathcal F$.
+
+Fix a nonempty set $S$ of $j$ cells. On the event that all are bad
+let $T$ be the union of their entire bad components in the larger
+graph, so every cell of $T$ is bad and every component of $T$
+meets $S$. For each \emph{prescribed} $T$ resample the inputs
+within distance $18$ of it from independent fresh copies. Call
+the resulting configuration $\xi'$. On the event of exactly this
+union, every old bad component outside $T$ retains its mask:
+it is farther than $H$ from $T$, and $127+18<H$. In particular
+no new connection can alter its whole-component status. Every
+new or altered mask belongs to a component meeting the
+$H$-neighborhood of $T$. The base can change on at most
+$C_L|T|$ sites. Thus the relative signs change on at most
+$C_L(|T|+N_T(\xi'))$ bonds. By \eqref{per},
+\[
+       tH_{\mathcal F}(\xi)\le tH_{\mathcal F}(\xi')
+              +C A\bigl(|T|+N_T(\xi')\bigr).
+\]
+After this comparison drop the restriction on the exterior of
+$T$ in the old configuration, retaining only that all of $T$ was
+bad. Under $\mathbb P$ this last condition uses only the replaced
+old inputs, hence is independent of $\xi'$. On dividing by the
+tilted normalization, the contribution for that $T$ is at most
+\[
+       \lambda^{4|T|}e^{CA|T|}\E_{\pi_t} e^{CA N_T}
+                     \le \lambda^{4|T|}e^{2|T|}
+\]
+for $CA\le1$, by \eqref{moment}. No independence under the tilted
+law has been used.
+
+For size $n$ there are at most $4^n D^{2n}$ choices of $T$:
+choose a subset of $S$ as distinct roots, assign positive component
+sizes in a fixed root order by a composition, then use the connected
+set bound. The sum for $n\ge j$ is at most $\lambda^{3j}$
+with the displayed choice of $\lambda$. This proves the improvement.
+To close the argument take the supremum, over finite nonempty $S$,
+of $\pi_t(S\text{ all bad})^{1/|S|}$. It is continuous in $t$:
+the density ratios are bounded by
+$\exp(2|t-t'|\|H_{\mathcal F}\|_\infty)$ in either direction,
+uniformly in $S$ at fixed $\mathcal F$. It starts below
+$\lambda^2$ and cannot attain that value. This proves the joint
+bound at $t=1$ for every finite perturbation list.
+
+\subsection{Keeping a positive magnetization}
+Let $R$ be any fixed finite group of input cells, and replace just
+these inputs by fresh copies. The relative signs change on at most
+$C_L(|R|+N_R(\xi)+N_R(\xi'))$ bonds, by locality without a buffer
+assumption on the old configuration. Under $\pi_1$ and independent
+refreshing, $\E N_R(\xi')\le C_R<\infty$ uniformly in $\mathcal F$.
+Indeed all tests except those within distance $18$ of $R$ are
+unchanged. The joint estimate for a nonempty selected collection
+in the proof of \eqref{moment} loses at most a fixed factor
+$\lambda^{-2D|R|}$ upon ignoring those tests. Hence the exponential
+moment is still finite uniformly. The unrefreshed moment is covered
+by \eqref{moment}.
+
+For $|f|\le1$ depending only on the original inputs in $R$, let
+$H=H_{\mathcal F}(\xi)$ and $H'=H_{\mathcal F}(\xi')$ in the next
+display. The two input samples are exchangeable under product law,
+and $H'$ is independent of the original inputs in $R$. Therefore
+\[
+ \left|\E_{\pi_1} f-\E_{\mathbb P} f\right|
+ \le\frac{\E_{\mathbb P,\mathrm{fresh}}|e^H-e^{H'}|}
+              {\E_{\mathbb P}e^H}
+ \le 2\E_{\pi_1,\mathrm{fresh}}(H-H')_+
+ \le C_R' A.
+\]
+The second inequality uses $1-e^{-u}\le u$ for $u\ge0$.
+The last follows from \eqref{per}. This estimate is for any fixed
+input cylinder and requires no uniform convergence of the entire
+tilted density.
+
+Discard masks larger than $b$ when evaluating a spin. The probability
+of a change under either law is at most $Ce^{-cb}$ by the rooted
+count and the just-proved joint bound. The remaining spin reads a
+finite deterministic input set with size bounded uniformly in its
+location. Choose $b$ for a total error below one quarter of the
+unperturbed magnetization, then $A$ small enough for the input
+comparison to cost less than another quarter. All spin means under
+the tilt are now at least half the original magnetization, for
+every finite list.
+
+Finally tilt the infinite plus state by all perturbation terms
+contained in a growing cube. Any local limit is Gibbs for the full
+interaction: on a fixed finite volume the conditional energies
+converge uniformly by absolute summability, and the corresponding
+kernels are continuous. The lower bound holds at every site.
+Averaging translates over growing cubes and taking a limit gives
+a translation invariant Gibbs state with this same bound.
+Spin reversal gives the other state. This completes
+Theorem~\ref{st}.
+
+\subsection*{Use of AI-assisted tools}
+The author used OpenAI language models. These systems contributed
+substantially to mathematical exploration, the development of proofs,
+internal checks, literature searches, and the drafting of the
+manuscript. The author set the research objectives and takes full
+responsibility for the mathematical arguments, calculations, and text of
+this paper.
+
+\subsection*{Research status}
+The ordered-phase argument is conditional on the coding assumptions
+in Section~3.1. The dimension extension in \cite{supp} remains unpublished.
+Author verification and independent external review are pending.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{us} S. Usuki. Stability of uniqueness and coexistence of
+equilibrium states of the Ising model under long range perturbations.
+\emph{Osaka J. Math.} \textbf{60} (2023).
+\href{https://arxiv.org/abs/2110.15540v2}{arXiv:2110.15540v2},
+especially Definition~2.5 and Problem~4.3.
+\bibitem{dss} J. Ding, J. Song and R. Sun. A new correlation
+inequality for Ising models with external fields.
+\href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243}.
+\bibitem{sharp} H. Duminil-Copin and V. Tassion. A new proof of
+the sharpness of the phase transition for Bernoulli percolation
+and the Ising model. \emph{Commun. Math. Phys.} \textbf{343}
+(2016), 725--745.
+\bibitem{main} Q. Ma. Wulff Geometry from Pure-Phase Fluctuations in the
+Three-Dimensional Ising Model. Zenodo preprint, v1 (2026).
+\href{https://doi.org/10.5281/zenodo.25515596}{doi:10.5281/zenodo.25515596}.
+\bibitem{supp} Q. Ma. Local Observables and Dimension Dependence
+at Coexistence. Unpublished supplement (2026).
+\end{thebibliography}
+\end{document}
