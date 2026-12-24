@@ -1,7 +1,6 @@
-*.log
 *.aux
+*.out
+*.log
 *.fls
 *.fdb_latexmk
-*.out
 *.synctex.gz
-/main.pdf

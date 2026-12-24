@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,amssymb,amsthm}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{20,57,80}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Simplicity of the lowest positive even radial level and uniqueness of the scaling equation of state in the three-dimensional Ising model},pdfauthor={Qianli Ma}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Qianli Ma}}
+\fancyhead[R]{\small\itshape Radial simplicity and the Ising equation of state}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\crit}{K_{\rm c}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\textsc{Mathematical physics}\hfill Preprint v1 \quad 24 December 2026}\par
+\vspace{4pt}\hrule height 0.45pt
+\vspace{17pt}
+{\LARGE\bfseries\color{ink} Simplicity of the lowest positive even radial level\\[3pt]
+and uniqueness of the scaling equation of state\\[3pt]
+in the three-dimensional Ising model\par}
+\vspace{13pt}
+{\large Qianli Ma}\par
+\vspace{4pt}
+{\small College of Computer Science and Technology, Zhejiang University\\
+Wujie AI\\
+\href{https://orcid.org/0009-0004-8256-0999}{ORCID 0009-0004-8256-0999}}
+\end{center}
+\begin{abstract}
+We study two possible sources of nonuniqueness in critical scaling for the nearest-neighbour Ising ferromagnet on the cubic lattice. Assuming specified results of Huang and Goel, we prove that the first positive spin-even eigenspace of radial dilations is one-dimensional. The main step uses two independent fields. Inserting any bounded nonnegative continuous function of overlap smears in a separating annulus preserves a cone of antisymmetric states. Degeneracy would imply a factorization for every separated spin list. The first spherical harmonic of a collision with a spin contradicts this factorization. On the lattice, ferromagnetic inequalities orient the resulting line. We prove convergence along the full sequence of the two-variable pressure difference in intrinsic thermal and magnetic units. A critical covariance sum fixes the quadratic background, including the logarithmic case. We retain possible slowly varying factors. Our conclusions are conditional on the cited preprint inputs.
+\end{abstract}
+
+\section{Two uniqueness questions}\label{sec:start}
+
+A nonzero coefficient in the product of two spins selects a direction in a radial eigenspace. It need not exhaust that space. Even if it does, one must still show that lattice energy insertions approach the same oriented vector at every scale and that collisions of insertions do not introduce extra parameters. We address these questions separately.
+
+Write $P(K,h)$ for the infinite-volume log partition function per site on $\Z^3$ with exponent
+$K\sum_{\{i,j\}:i\sim j}\sigma_i\sigma_j+h\sum_i\sigma_i$,
+each edge counted once, and $\sigma_i=\pm1$. Use $\mu$ for the unique infinite critical zero-field law \cite{ADC}, $\E$ for expectation and $\crit$ for the critical coupling. In its spin-generated radial Hilbert space $\HH$, let $D$ generate dilations, $\Omega$ be the vacuum, and $\HH_\pm$ be the spin-flip sectors. Set
+\[
+ E=\min\spec(D|_{\HH_+\ominus\R\Omega}),\qquad V=\ker(D-E)\cap\HH_+ .
+\]
+We work over the reals for positivity and complexify for analytic arguments.
+
+\begin{theorem}[Radial simplicity]\label{th:simple}
+Under the critical field inputs in Section~\ref{sec:external}, $\dim V=1$. The unit vector $\ve$ in $V$ can be uniquely oriented by a positive two-spin coefficient.
+\end{theorem}
+
+This leaves open whether there are further even scalar primaries of dimension strictly between $E$ and three. In particular, no gap up to three enters the proof.
+
+Let $g_c=\E\sigma_0\sigma_{e_1}$, where $e_1$ is a coordinate unit vector. All ball radii in the following definitions are Euclidean. Put
+\begin{align}
+ U_x&=\tfrac12\sum_{|e|=1}(\sigma_x\sigma_{x+e}-g_c),&
+ a(R)&=\norm{\E[U_0\mid \sigma_x,\ |x|>R]}_2,\label{eq:star}\\
+ H_R&=R^3a(R),&
+ s_R^2&=\Var_\mu\Big(\sum_x e^{-|x/R|^2}\sigma_x\Big).\label{eq:units}
+\end{align}
+Write $y=3-E$, $z=3-\Delta$ for the two scaling powers, where $\Delta$ is the spin dimension. Set $q=3/z$, $g=y/z$ and $p=3/y=q/g$.
+
+\begin{theorem}[Intrinsic equation of state]\label{th:eos}
+Assume the critical field and lattice inputs specified in Sections~\ref{sec:external} and~\ref{sec:lattice}. Then $H_R,s_R$ are regularly varying with indices $y,z$. On real compact sets of $(v,t)$,
+\begin{equation}\label{eq:G}
+ G_R(v,t)=R^3\{P(\crit+v/H_R,t/s_R)-P(\crit+v/H_R,0)\}
+ \longrightarrow G(v,t)
+\end{equation}
+uniformly as $R\to\infty$. The same function applies on both sides of $\crit$. For $t\ne0$,
+\begin{equation}\label{eq:Widom}
+ G(v,t)=|t|^qG(v|t|^{-g},1),\qquad
+ \partial_tG(v,t)=\operatorname{sgn}(t)|t|^{q-1}\MM(v|t|^{-g}).
+\end{equation}
+Here $G(v,0)=0$, and the field derivatives of every positive order converge locally uniformly off $t=0$. With the additional magnetic input of Section~\ref{sec:axis}, $\MM$ is positive, strictly increasing and real analytic on $\R$, with $\MM'(0)>0$.
+\end{theorem}
+
+The proof proceeds in three steps. Theorem~\ref{th:simple} forces a single line, and Lemma~\ref{lem:orient} fixes its lattice sign. Lemma~\ref{lem:coeff} then identifies all integrated cumulants except one quadratic coefficient. The real pressure comparison in Proposition~\ref{prop:bulk} and a covariance calculation give a convergent representation in \eqref{eq:rep}.
+
+The normalization is part of the assertion. The theorem does not identify the scale factors with constant multiples of exact powers. Section~\ref{sec:background} gives the full pressure with a fixed subtraction and the resonance coefficient. No claim of a closed form for $P$ or of nonvanishing of both pure thermal amplitudes is made.
+
+\paragraph{Relation to earlier work.}
+The duplicate-spin method goes back to Percus and Lebowitz, see \cite{Leb}. Numerical mixed-correlator bootstrap studies impose spectral hypotheses, including uniqueness of the leading energy operator in \cite{Kos}. Field theory \cite{GZ} and Monte Carlo simulations \cite{EFS} give quantitative scaling functions. Recent preprints give the spin theory \cite{H}, exponent identities and annular estimates \cite{T,W,LMX}, and the magnetic equation of state at $v=0$ \cite{M}. Our argument combines weighted overlap insertions with a first-harmonic identity, then uses the resulting line to identify the joint limit for variable $v$. The Wiener-space equation for the pressure in \cite{Ma} concerns a different operator and supplies no multiplicity assumption here.
+
+\section{Critical field inputs}\label{sec:external}
+
+We state the hypotheses used from the recent preprints. We take their results as inputs throughout, without independently establishing those constructions. We use the versions in the bibliography. In particular, references to Huang use the numbering of version 2, even where a source cites version 1.
+
+\paragraph{Field and germs.}
+We assume the critical spin convergence and Wick domination of \cite{H}, together with strong local $L^2$ convergence of step-field moment kernels of every fixed order at the critical reference \cite[Lemma 2.1]{T}. The step field is constant, equal to $(n^3/s_n)\sigma_i$, on $(i+[0,1)^3)/n$. The limiting field $\Phi$ has covariance $C(x,y)=c_\sigma |x-y|^{-2\Delta}$, with $1/2<\Delta<3/4$. In a unit-spin convention we write $\sigma=\Phi/\sqrt{c_\sigma}$ for the continuum spin. The lattice units in \eqref{eq:units} are unchanged.
+
+The germ $\GG_r$ is the intersection of the completed field sigma algebras of open neighbourhoods of the radius-$r$ sphere. The two sides are conditionally independent over it \cite[Theorem 15.5]{H}. Inside preparations $F$ give states $[F]=\E[F\mid\GG_1]$. The reflected completion is $L^2(\GG_1)$, inversion $\iota$ fixes the germ, and prediction from radius $s$ to one is $s^D$ in dilated coordinates \cite[Section 35.1, Lemma 35.2]{H}. Separated point-spin lists span densely. These statements concern the space generated by spins.
+
+\paragraph{Spectrum and insertions.}
+We assume \cite[Lemmas 35.3--35.4, Theorem 35.5, (35.10)--(35.14), Theorem 36.1 and Corollary 36.2]{H}. In particular the spectrum is discrete with finite multiplicities and no finite accumulation. The lowest odd state is the simple spin. Eigenvectors have bounded germ representatives. A vector $u$ of energy $b$ at the centre of a sphere is represented against exterior observations by $r^{-b}u_r$, where $u_r$ has the original norm. Separated correlations are analytic and obey the conformal action and radial expansion of \cite[(36.5)--(36.7)]{H}.
+
+We use \cite[Proposition 3.1]{T} for $E>2\Delta$ and a nonzero spin-pair functional on $V$, and \cite[Remark 1.4 and proof of Proposition 3.29]{W} for $E\le3-2\Delta<2$. The latter bound there follows from $\nu(2\Delta)\le1$ with $\nu=(3-E)^{-1}$. Thus $E<1+2\Delta$ and every vector of $V$ is an $O(3)$ scalar. Each is primary, since a special conformal generator would land at the absent even energy $E-1>0$. With unit spin normalization define $C_u$ by
+\begin{equation}\label{eq:3pt}
+ \av{u(x)\sigma(0)\sigma(b)}
+ =C_u |x|^{-E}|x-b|^{-E}|b|^{E-2\Delta}.
+\end{equation}
+The proof of Theorem~\ref{th:simple} only needs $1<E<1+2\Delta$ in place of the stronger bounds on $E$.
+
+\section{An overlap that permits arbitrary positive weights}
+
+Take independent copies on a finite free graph and put
+\[
+ X_i=(\sigma_i+\sigma'_i)/2,\qquad Y_i=(\sigma_i-\sigma'_i)/2,\qquad
+ \omega_i=\sigma_i\sigma'_i .
+\]
+Given the colours $\omega$, the first spin has couplings $K_{ij}(1+\omega_i\omega_j)$ and zero field. The variables $X_i$ and $Y_i$ are that spin restricted to the two respective colours, extended by zero. By the Griffiths--Kelly--Sherman (GKS) inequalities \cite{KS}, every product of $X$ and $Y$ with nonnegative smearing weights has nonnegative mean conditional on $\omega$. We may therefore multiply by any bounded nonnegative function of the colours before averaging. The assertion for finitely supported observations passes to free exhaustion.
+
+\begin{lemma}[Local overlap]\label{lem:ov}
+For smooth compactly supported tests, the two independent step fields $\Phi_n,\Phi'_n$ and
+\[
+ \ov_n(f)=\int f(x)\Phi_n(x)\Phi'_n(x)\dd x
+\]
+converge jointly in law on finite lists to $\Phi,\Phi'$ and a local observable $\ov(f)$ of these fields. The latter has kernel $C^2$, finite moments of all orders and scalar conformal weight $2\Delta$.
+\end{lemma}
+\begin{proof}
+Smooth each field separately by an approximate identity $P_\eta$ on a slightly larger compact neighbourhood, and denote the integral of their product by $\ov_n^\eta(f)$. With $C_n$ the spin kernel and $P_0=I$ on the lattice, independence gives
+\begin{equation}\label{eq:cov}
+ \E[\ov_n^\eta(f)\ov_n^\delta(k)]
+ =\iint f(x)k(y)\big[(P_\eta\otimes P_\delta)C_n(x,y)\big]^2\dd x\dd y .
+\end{equation}
+The limiting kernel is locally square integrable since $4\Delta<3$. Strong $L^2$ convergence of $C_n$, boundedness of smoothing and strong approximation of the identity give a Cauchy limit in continuum $L^2$ and
+$\lim_{\eta\downarrow0}\limsup_n\norm{\ov_n(f)-\ov_n^\eta(f)}_2=0$.
+At fixed $\eta$ the smoothed spins are uniformly Lipschitz in $L^2$ on the compact set, by the pair-kernel bound applied to translated mollifiers. Independence gives the product estimate. Riemann sums reduce joint convergence to convergence of spin smears. Shrinking the smoothing neighbourhood proves locality.
+
+For even $m$, the $m$th moment is bounded by $\norm f_\infty^m$ times the squared local $L^2$ norm of the $m$-spin kernel. With smoothing, use the same estimate on the convolved kernel. These bounds and interpolation give convergence of the continuum regularizations in every finite $L^p$ and allow finite products. For a conformal change of chart $g$ regular near the support, write $S_g u(x)=\lambda_g(x)^\Delta u(gx)$, with $\lambda_g$ the length factor. The conjugates $S_g^{-1}P_\eta S_g$ are locally uniformly bounded on $L^2$ and converge strongly to the identity on smaller charts. Apply \eqref{eq:cov} to these operators, including the cross term with ordinary smoothing. Changing variables gives the transformed test $(f\lambda_g^{2\Delta-3})\circ g^{-1}$. This is an equality of random variables in $L^2$ under the substitution action, as required for reflection.
+\end{proof}
+
+Write $X=(\Phi+\Phi')/2$, $Y=(\Phi-\Phi')/2$. The lattice overlap uses the square of the spin normalization and depends only on colours. Uniform integrability of the spin polynomials and Lemma~\ref{lem:ov} imply
+\begin{equation}\label{eq:pos}
+ \E\left[B(\mathbf{\ov})\prod_i X(f_i)\prod_j Y(g_j)\right]\ge0 ,
+\end{equation}
+where $f_i,g_j\ge0$, $\mathbf{\ov}$ is any finite list of overlap smears with real tests, and $B$ is bounded, continuous and nonnegative. In particular the overlap tests may have either sign.
+
+\subsection{Projection to an antisymmetric space}
+
+In $\HH^{\otimes2}$ use the closed convex cone $\CC$ generated by the states of preparations in \eqref{eq:pos} with odd numbers of both $X$ and $Y$, all supports compact in $0<|x|<1$. The state map now conditions on the joint germ $\GG_r\vee\GG'_r$, with $r=1$ unless indicated. Independence gives the two-copy Markov property first on simple tensors and then by density. Since inversion fixes the germ, $\av{[F],[L]}=\E[(\iota F)L]$. Lemma~\ref{lem:ov} and \eqref{eq:pos} show that all pairings in $\CC$ are nonnegative. Dilation by $s<1$ preserves the class of preparations and therefore $s^{D_{\rm tot}}\CC\subset\CC$, where $D_{\rm tot}=D\otimes I+I\otimes D$.
+
+Every generator is odd under copy exchange and even under simultaneous spin flip. In this sector $P_+=(I+F_1)/2$, with $F_1$ the first flip, projects onto $\bigwedge^2\HH_+$. It preserves the cone since $F_1$ sends $(X,Y,\ov)$ to $(-Y,-X,-\ov)$, the total number of spin smears is even, and $B(-\mathbf{\ov})$ is admissible. The bottom energy in $\bigwedge^2\HH_+$ is $E$ and its space is
+\[
+ \mathcal V=\jmath(V),\qquad
+ \jmath(u)=(u\otimes\Omega-\Omega\otimes u)/\sqrt2 .
+\]
+Indeed the vacuum square is symmetric and two nonvacuum even factors cost at least $2E$. If $\Pi$ projects onto $\mathcal V$, the strong limit of $s^{-E}s^{D_{\rm tot}}P_+$ on the stated sector gives
+\begin{equation}\label{eq:proj}
+ \Pi P_+\CC\subset\CC .
+\end{equation}
+The preceding parity projection removes the odd-odd component before rescaling.
+
+The cone $C_*=\CC\cap\mathcal V$ spans $\mathcal V$. For an even nonempty list of nonnegative spin tests, $\prod_i\Phi(f_i)-\prod_i\Phi'(f_i)$ expands with positive coefficients on monomials with both counts odd. Its projected state is $\sqrt2\,\jmath$ applied to the energy-$E$ projection of the one-copy list. Approximate separated points by positive bumps and move any mark at zero slightly by continuity. Density and finite dimensionality give the assertion. Nonnegative pairings make the cone pointed.
+
+\subsection{A supporting functional and a weighted annulus}
+
+Suppose $\dim V\ge2$. There exist nonzero $v,w\in V$ with
+\begin{equation}\label{eq:vw}
+ \jmath(v)\in C_*,\qquad \jmath(w)\in C_*^\vee,\qquad
+ \av{w,v}=0,\qquad C_v\ne0 ,
+\end{equation}
+where the dual is taken within $\mathcal V$. Indeed the sum of a basis chosen from $C_*$ is strictly positive on all nonzero cone vectors. Its level-one slice is compact, and every relative interior point is a convex combination of two boundary points by intersecting with a line. Hence the nonzero boundary rays span. Choose one on which the functional in \eqref{eq:3pt} is nonzero and take a supporting hyperplane there.
+
+Let $0<s<1$ and use a continuous $0\le B\le1$ of overlap smears supported strictly in $s<|x|<1$. For a two-copy germ state $a$ let
+\[
+ T_{B,s}a=\E[B\,a_s\mid\GG_1\vee\GG'_1].
+\]
+This contraction preserves $\CC$. For a generator, dilate its preparation $F$ into the radius-$s$ ball. Testing against any bounded outer germ $L$ gives
+\[
+ \E[L B F_s]=\E[L B\,\E(F_s\mid\GG_s\vee\GG'_s)] .
+\]
+Both $L$ and $B$ are exterior to the inner sphere. The product $B F_s$ remains an allowed preparation, since the two overlap weights combine into a single nonnegative function. Closure proves the claim for all cone vectors.
+
+Insert $\Pi P_+$ on the second side of the pairing of $\jmath(w)$ with $T_{B,s}\jmath(v)$. By \eqref{eq:proj} and \eqref{eq:vw} the result is nonnegative. The same holds for $1-B$. Their sum is $s^E\av{w,v}=0$, so
+\begin{equation}\label{eq:zero}
+ \E[\jmath(w)_1 B\,\jmath(v)_s]=0 .
+\end{equation}
+This uses neither self-duality nor commutation of the multiplier with parity. Affine rescaling permits bounded signed continuous weights. Clipping and then removing the cutoff permits any product of overlap smears by Lemma~\ref{lem:ov} and the bounded endpoints \cite[(35.10)]{H}.
+
+\section{Factorization and the first spherical harmonic}
+
+For pairwise disjoint compactly supported tests $f_i$ in the annulus, expand \eqref{eq:zero} with $B=\prod_i\ov(f_i)$. The two diagonal terms agree, as do the two cross terms, cancelling the factor $1/2$. Independence gives
+\[
+ \int\prod_i f_i(a_i)\left(
+ \av{w_1 A v_s}\av{A}-\av{w_1 A}\av{A v_s}\right)\dd\mathbf a=0,
+ \qquad A=\prod_{i=1}^{2m}\sigma(a_i).
+\]
+Here the common spin normalization cancels. To justify the point notation, first mollify both spins in each overlap. Expectation then factors at the same integration variables in both copies. The spin smears in disjoint small balls can be replaced by their sphere predictions, one ball at a time, by \cite[(36.1)--(36.3)]{H}. Their reflected norms converge locally uniformly by the continuous kernel of \cite[(35.1)]{H}. The endpoint spheres stay separated. The bounded prediction maps thus give uniform convergence on the product of the test supports, while Lemma~\ref{lem:ov} justifies the limit on the overlap side.
+
+Shrink the tests to distinct points. Against exterior insertions $v_s$ equals $s^E v(0)$ and against interior insertions $w_1$ gives $w(\infty)$ by inversion. Divide by $s^E$. Any finite list avoiding zero fits after a dilation and a choice of $s$. Translation fixes the scalar insertion at infinity. Hence for all distinct finite $x,a_i$,
+\begin{equation}\label{eq:factor}
+ \av{w(\infty)v(x)A}\av A
+ =\av{w(\infty)A}\av{v(x)A}.
+\end{equation}
+Equivalently, $w(\infty)$ is the limit of $|b|^{2E}w(b)$ in separated correlations as $|b|\to\infty$.
+
+\begin{lemma}\label{lem:harm}
+For $F=1$ or $w(\infty)$ and normalized spherical measure $\dd\omega$,
+\begin{equation}\label{eq:harm}
+ \int_{S^2}\omega\,\av{v(a_i+r\omega)FA}\dd\omega
+ =\frac{E C_v}{6\Delta}\,r^{1-E}\nabla_{a_i}\av{FA}+o(r^{1-E}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply the angular integral to the inner cluster state before pairing with the fixed exterior. Its three components transform as a vector in the odd sector. Write $P_i$ for translation, $K_i=P_i^*$ for special conformal motion and $J_{ij}$ for rotations. With $[K_i,P_j]=2\delta_{ij}D-2J_{ij}$, the vectors $P_j\ket\sigma$ at $\Delta+1$ have Gram matrix $2\Delta I$. Any other vector triple at common energy $d\le\Delta+1$, chosen orthogonal to this triple, is primary. Indeed $K_i$ lowers by one, and the only possible target is the simple spin, excluded by adjunction. For an orthonormal such triple $u_j$, with $J_{ij}u_k=\delta_{jk}u_i-\delta_{ik}u_j$,
+\[
+ \norm{\sum_i P_i u_i}^2
+ =\sum_{i,j}\av{u_i,[K_i,P_j]u_j}=6d-12<0 .
+\]
+Compactness of the rotation group allows this argument on each irreducible copy. Thus the first harmonic through energy $\Delta+1$ contains only the indicated descendants.
+
+Move $a_i$ to zero. Pair the cluster $v(r\omega)\sigma(0)$ with the spin reflected from a point $b$ near zero. By \eqref{eq:3pt} the answer is
+$C_v r^{-E}(1-2r\omega\cdot b+r^2|b|^2)^{-E/2}$.
+The coefficient of $b_j$ is $E C_v r^{1-E}\omega_j$. Dividing it by $2\Delta$ gives the projection onto the corresponding spin derivative. The identity $\int\omega_j\omega_k\dd\omega=\delta_{jk}/3$ and \cite[(36.6)]{H} give \eqref{eq:harm}. To bound the remainder, the cluster on a sphere of radius $2r$ has norm $O(r^{-E-\Delta})$ by scaling and compactness in angle. Transfer to a fixed empty outer sphere at energies at least $\Delta+1+\delta$ gains $O(r^{\Delta+1+\delta})$ by \cite[(36.7)]{H}, for a spectral gap $\delta>0$. Scalar and higher harmonic terms disappear before this estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:simple}]
+Let $N=\av{w(\infty)A}$, $L=\av A$. Applying Lemma~\ref{lem:harm} to \eqref{eq:factor} at each spin yields $L\nabla_i N=N\nabla_i L$. Contract with $a_i$ and sum. The degrees of $N,L$ are $E-2m\Delta$ and $-2m\Delta$, respectively, so $E NL=0$. Iterating the lattice GKS lower bound for any pairing and passing to separated limits gives $L>0$. Thus $w$ pairs to zero with every even spin list, with odd lists by parity, and with the vacuum by its energy. Density forces $w=0$, contradicting \eqref{eq:vw}. The linear functional $C_u$ fixes the orientation.
+\end{proof}
+
+\section{From the radial line to lattice insertions}\label{sec:lattice}
+
+For the rest of the paper we use the following additional critical estimates. We specify them because radial simplicity alone does not imply bulk convergence. Put $b(r)=s_r/r^3$. We use ordinary uniform convergence and Potter bounds for regularly varying functions \cite{BGT}.
+
+\paragraph{Critical lattice inputs.}
+Our $b(r)$ is the reciprocal of $b_r$ in \cite{T}. By \cite[(1.3)--(1.4), Theorem 1.1]{T}, $s_r$ varies regularly with index $z$, $b(r)^2\asymp r^{-3}\sum_{|x|_\infty\le r}\E\sigma_0\sigma_x$, and the covariance of two unit bonds a distance $r$ apart is $r^{-2E+o(1)}$, uniformly in orientation. We use the conditional odds estimate \cite[Corollary 14.10]{H}. For sets of diameter $O(d)$ at distance at least $d$ from arbitrary further spins, the absolute log density relative to independence costs $O(1)$, also after additional pins. For a radius-$d$ cube and the exterior at $R\gg d$ the cost is $O(b(R)/b(d))$.
+
+We use \cite[Lemma 3.2 and its proof]{T} solely at criticality. In the centered even space of a lattice annulus $r<|x|<re^{2\alpha}$, prediction to the annulus at $Lr$ has, for each sufficiently large fixed integer $L$ and arbitrarily small $\eta>0$, the following bounds with $\ell=L^{-E}$
+\begin{equation}\label{eq:block}
+ T_r=\begin{pmatrix}A&B\\ C&D_0\end{pmatrix},\qquad
+ \frac{\norm{T_r}}{\ell}\le1+\eta,\quad
+ \frac{|A-\ell|}{\ell}\le\eta,\quad
+ \frac{\norm B+\norm C}{\ell}\le4\sqrt\eta,\quad
+ \frac{\norm{D_0}}{\ell}\le\tfrac13.
+\end{equation}
+The first coordinate is one-dimensional by Theorem~\ref{th:simple}. Its normalized polynomial in annular spin smears can approximate $\ve$ at radius $e^\alpha$ in continuum $L^2$ to arbitrary precision. One chooses $\alpha$ arbitrarily small, then the approximation, then a sufficiently large starting radius. The estimate uses the central radius $re^\alpha$ in the notation of \cite{T}. Scaled tests and open collars admit real radii by the same fixed-clearance estimates and moment convergence. In particular no annular estimate away from criticality enters here. For fixed precision, annular polynomials are evaluated at the central radius in the Gaussian spin units of \eqref{eq:units}. Centering and Gram normalization in the actual law converge to their continuum counterparts by moment convergence.
+
+\begin{lemma}[Orientation and units]\label{lem:orient}
+For $F=U_0$ or a single centered bond incident to zero let $v_F(r)$ be its exterior prediction at $r$ and $a_F(r)=\norm{v_F(r)}_2$. Then $a_F$ varies regularly with index $-E$. Given any tolerance, one fixed polynomial in scaled annular spin smears approximates $v_F(r)/a_F(r)$ in $L^2$ to that tolerance for all sufficiently large $r$, simultaneously for these $F$. Its continuum version approximates the positively oriented unit germ $\ve$. In particular
+\begin{equation}\label{eq:unit}
+ a_F(r)\sim a(r)/3\quad\text{for a single bond},\qquad
+ C_0(x):=\E U_0U_x\sim a(|x|)^2
+\end{equation}
+uniformly in direction.
+\end{lemma}
+\begin{proof}
+The first exterior layer separates the ball and lies in every fixed collar above for large $r$. Hence annular and exterior predictions agree exactly. The prediction at $Lr$ is $T_r v_F(r)$. Predicting two translates at distance $\lceil10r\rceil$ onto disjoint skins, then using Cauchy--Schwarz and the bond covariance lower bound (and GKS for the star), gives $a_F(r)\ge r^{-E+o(1)}$.
+
+For any small $\kappa>0$, choose $\eta$ so that $|w|\le\kappa|u|$ is invariant in \eqref{eq:block}, with $|w|$ denoting the complementary norm. Indeed the next first coordinate has modulus at least $\ell(1-\eta-4\kappa\sqrt\eta)|u|$ and the next complementary norm is at most $\ell(4\sqrt\eta+\kappa/3)|u|$. If the prediction is outside the cone at $r$, follow the chain back to $r/L^k$ in a fixed starting interval $[r_0,Lr_0)$. Every preceding vector was outside, so each complementary norm contracted by at most $\ell(1/3+4\sqrt\eta/\kappa)\le\ell/2$. This contradicts the lower bound at large $r$. Within the cone the ratio $a_F(Lr)/a_F(r)$ is between $\ell(1-\eta-4\kappa\sqrt\eta)/\sqrt{1+\kappa^2}$ and $(1+\eta)\ell$. Send the precision errors to zero. Quotients give rational dilation factors, and monotonicity of exterior norms gives all real factors.
+
+Orient the polynomial towards $\ve$. Take two nonnegative bumps in disjoint balls strictly exterior to the unit sphere with product of spin smears $W$ such that $\E[\ve_1 W]>0$, possible by \eqref{eq:3pt}. The corresponding lattice product $W_r$ has bounded second norm. The inner product of the polynomial with $W_r$ is uniformly positive for all large $r$ at sufficiently fine precision. Indeed the polynomial moments converge, and moving the unit eigenvector from radius $e^\alpha$ to one costs $\sqrt{2(1-e^{-E\alpha})}$ in second norm. By GKS, $\E[v_F(r)W_r]=\E[FW_r]\ge0$. The negative sign of the first coordinate is now impossible since the complementary error is at most $\kappa$ after normalization. The modulus of this coordinate is at least $(1+\kappa^2)^{-1/2}$. Replacing the scale-dependent normalization by its limit costs $o(1)$ in second norm. This proves the simultaneous approximation with no rate assumption. The six bond norms coincide by symmetry and their unit predictions become parallel. Taking the norm of their half-sum gives the first assertion of \eqref{eq:unit}.
+
+For $r=|x|$ predict at radius $cr$ around both endpoints with $0<c<1/10$. Approximate by the common polynomial, pass to its fixed-degree spin moments, then remove the approximation. The two continuum unit germs pair to $c^{2E}$ by the scalar two-point formula \cite[(3.1)]{T}. Multiplying by $a(cr)^2/a(r)^2\to c^{-2E}$ proves the claim. Every sequence of directions has a convergent subsequence, and the same calculation applies at its limit.
+\end{proof}
+
+\paragraph{Prediction estimates.}
+We record the uniform bounds used below. For a centered bounded function supported in a cube of radius $d\ge1$, prediction to the exterior of a concentric cube of radius $l\ge d$ costs, in supremum norm relative to the initial norm,
+\begin{equation}\label{eq:pred}
+ C_\epsilon(d/l)^{E-\epsilon}\quad\text{in even parity},\qquad
+ C b(l)/b(d)\quad\text{in odd parity}.
+\end{equation}
+The odd estimate follows by subtracting the product law in the conditional odds estimate. For the even estimate, fix $L$ large and $1+\eta\le L^\epsilon$. Start an annulus beyond the support at a radius comparable to $\max(d,r_0)$ and iterate \eqref{eq:block} up to a small fraction of $l$. The second-norm cost per step is at most $L^{-E+\epsilon}$. The remaining gap turns the last second norm into a supremum norm by bounded conditional density. If no step fits, enlarge the constant. For a single centered bond the stronger bound $Ca(l)$ follows by first predicting to a Euclidean ball of radius $l/4$, using Lemma~\ref{lem:orient}, and then the fixed gap. The corresponding one-spin bound is $Cb(l)$. All these estimates allow fixed changes in radii.
+
+\section{Integrated insertions and contact terms}\label{sec:contact}
+
+In $Q_N=[0,N)^3\cap\Z^3$ write $X_N$ for the spin sum and $Y_N$ for the sum of centered internal bonds, counted once. The law remains $\mu$ on the whole lattice. Define
+\begin{equation}\label{eq:Z}
+ \ZZ_N(v,t)=\exp\left(-\frac{v^2\Var_\mu Y_N}{2H_N^2}\right)
+ \E\exp\left(vY_N/H_N+t X_N/s_N\right).
+\end{equation}
+Quadratic subtraction is essential because a pair of energy insertions need not have an integrable limiting kernel.
+
+\begin{lemma}\label{lem:coeff}
+Every Taylor coefficient of the germ $\log\ZZ_N$ at zero has a unique limit.
+\end{lemma}
+\begin{proof}
+First we control coincidences. Take a fixed number $n$ of marks, each a centered bond or spin $F_i$ anchored at $x_i$. Use maximum distances $d_{ij}$ and diameters $D_A$ floored at one. Put $w_i(r)=a(r)$ or $b(r)$, respectively. For small $\epsilon>0$ set $f=E+3\epsilon<3$ and
+\[
+ W(A)=\max_{\text{trees on }A}\ \prod_{ij\text{ an edge}}(D_A/d_{ij})^f .
+\]
+We claim the joint cumulant satisfies
+\begin{equation}\label{eq:tree}
+ |\kappa(F_i:i\in A)|\le C_{n,\epsilon}W(A)\prod_{i\in A}w_i(D_A).
+\end{equation}
+Introduce commuting variables $\xi_i^2=0$ and $Z_A=\prod_{i\in A}(1+\xi_i F_i)$.
+The nonconstant coefficients of $Z_A/\E Z_A$ are centered. The coefficient on a subset $B$ equals the full coefficient in $Z_B/\E Z_B$ and has the parity of its spin count. Prove simultaneously that the full coefficient for $A$, predicted to the exterior at radius $l\ge8D_A$ about an anchor, is bounded in supremum norm by the right side of \eqref{eq:tree} times $(D_A/l)^{d_A-\epsilon}$, where $d_A=E$ for even and $\Delta$ for odd parity.
+
+For singletons this follows from the one-mark bounds and Potter's inequality. Bounded diameters follow by finite expansion and \eqref{eq:pred}. For large $D=D_A$, choose a distance interval $[r,Mr)$ free of pair distances, from $\binom n2+1$ successive geometric intervals immediately below $D$, with $M>200n$. Then $r$ is comparable to $D$ with constants depending on $n,M$. Components joined by distances below $r$ have diameter at most $nr$, mutual gaps at least $Mr$, and there are at least two. Predict each component's normalized series onto a separate exterior skin at radius $Mr/4$ about one of its marks, writing the result as $T_j$. Separation and the Markov property give
+\[
+ \E Z_A=\Big(\prod_j \E Z_{A_j}\Big)\E\prod_j T_j .
+\]
+In prediction beyond $8D$, the normalized series may likewise be replaced by $\prod_jT_j/\E\prod_jT_j$. The full cumulant is the full coefficient of $\log \E Z_A$, so the single-component logarithms drop out.
+
+In the remaining finite expansions each product partitions the marks into parts $B$ within components, since any repeated index kills a term. Even if the anchor of a component is outside $B$, its radius-$Mr/4$ exterior is contained in the radius-$Mr/8$ exterior of a mark of $B$, up to harmless lattice rounding. The centre shift is at most $nr$ and $Mr/8>8nr$. Thus the tower property permits the induction estimate on each part. A singleton costs $Cw_i(D)$. For $m=|B|\ge2$ and $d=D_B$, induction gives the bound
+\[
+ C(d/D)^{d_B-\epsilon}W(B)\prod_{i\in B} w_i(d)
+ \le C'(D/d)^{(m-1)f}W(B)\prod_{i\in B}w_i(D).
+\]
+Indeed the sum of the individual dimensions minus $d_B$ is at most $(m-1)E$, since an odd part contains a spin. Potter losses $(m+1)\epsilon$ fit in $3(m-1)\epsilon$. Join the part trees by arbitrary edges to obtain \eqref{eq:tree}. The normalized coefficient on the union of skins is centered of the required parity, so \eqref{eq:pred} gives the simultaneous prediction bound. This closes the induction.
+
+For $k$ bonds and $j$ spins the terms retained have $j\ge2$ even or $j=0$, $k\ge3$. In either case
+\[
+ \Gamma=3(n-1)-kE-j\Delta=ky+jz-3>0 .
+\]
+Odd spin counts vanish. On a dyadic diameter shell of size $D$, with one anchor fixed, each tree edge sums at cost $O(D^3)$ since $f<3$. Fix $0<\delta<1$ and take $N\ge1/\delta$, so even repeated points have floored distance at most $\delta N$. If a pair is within $\delta N$, a maximizing tree may be chosen to contain a shortest edge by edge exchange. This gains $\min(1,C(\delta N/D)^{3-f})$. After summing the anchor and dividing by $H_N^k s_N^j$, the shell costs at most
+$C(D/N)^{\Gamma-\epsilon'}$ times that gain, for any small Potter loss $\epsilon'>0$. Thus the discarded portion is $O(\delta^\xi)$ for some $\xi>0$. Constraining an anchor to a fixed-width boundary costs $O(N^{-1})$. We may replace $Y_N$ by $\sum_{x\in Q_N}U_x$ at that cost in these cumulants.
+
+For separated insertions divide the unit cube into boxes of side much smaller than $\delta$. Retain products of boxes with all mutual distances at least $\delta$. The omitted configurations have a pair within $2\delta$. Sum the spin marks inside their boxes first. By the moment formula for cumulants it remains to treat ordinary moments of those spin smears together with stars at separated sites divided by $a(N)$. Predict each star at radius $cN$, for $c$ fixed and small compared with $\delta$. The replacement is exact by separation. For arbitrary functions $L_i$ of these disjoint annuli,
+\[
+ \norm{\prod_i L_i}_2\le C_{n,\delta,c}\prod_i\norm{L_i}_2
+\]
+by successive conditional density bounds on their squares. Thus Lemma~\ref{lem:orient} permits polynomial replacement to arbitrary precision by telescoping and Cauchy--Schwarz against the spin smears. This needs no higher moment bound uniform in polynomial degree. At fixed precision the joint moments converge by the spin input, including box tests, moving centres with convergent scaled positions and the scale ratios $a(cN)/a(N)$ and $s_{cN}/s_N$. Moving smooth tests by $o(1)$ costs $o(1)$ in each fixed moment by Wick domination. The bounds before replacement are uniform on the retained boxes. Integrate over the lattice cells of the remaining anchors by dominated convergence, then send $\delta$ to zero. The first thermal coefficient vanishes by centering and the second has been removed exactly.
+\end{proof}
+
+\section{From bounded sources to bulk pressure}\label{sec:bulk}
+
+We give the finite-volume estimates here so the implications of the spectral result can be checked without a thermal scaling hypothesis. Let $P_c=P(\crit,0)$ and $u_c=3g_c=P_K(\crit,0)$, using uniqueness of the critical law. Define
+\[
+ D_R(v,t)=R^3\{P(\crit+v/H_R,t/s_R)-P_c-u_cv/H_R\}.
+\]
+
+\begin{proposition}\label{prop:bulk}
+The functions $\ZZ_N$ are locally bounded on $\C^2$ and bounded away from zero on real compact sets, uniformly in $N$. For integer $R$ sufficiently large, every integer $b_0\ge1$, $N=b_0R$ and $|v|,|t|\le A$ real,
+\begin{equation}\label{eq:bulk}
+ \left|D_R(v,t)-b_0^{-3}\log\E e^{vY_N/H_R+tX_N/s_R}\right|
+ \le C_A/b_0 .
+\end{equation}
+\end{proposition}
+
+\subsection{One local integration step}\label{sec:step}
+
+Partition into nested cubic cells of sides $r=1,M,M^2,\ldots$ with a common origin. The integer $M$ will be large and fixed. Label an interaction by a finite connected set $A$ of $r$-cells, using maximum-norm adjacency. Its function $F_A$ is supported there and centered in $\mu$. Use
+\[
+ \norm F_r=\sup_x\sum_{A\ni x}e^{|A|}\norm{F_A}_\infty
+\]
+with $x$ an $r$-cell. Start from a finite family. Let $D_A,B_A$ in this section be the one- and two-cell enlargements of the $Mr$-cells touched by $A$. The exterior boundary of $D_A$ lies in $B_A$. A spanning tree tour of $A$ broken into pieces of at most $M$ steps gives
+\[
+ |B_A|\le C_0(1+|A|/M).
+\]
+If $B_A$ contains a specified coarse cell, $A$ meets one of $O(M^3)$ nearby fine cells.
+
+Join labels with intersecting $B_A$. A polymer $Y$ is a nonempty connected set of labels with $B_Y=\bigcup_{A\in Y}B_A$, $D_Y=\bigcup_{A\in Y}D_A$. Put
+\[
+ z_Y=\E\left[\prod_{A\in Y}(e^{F_A}-1)\,\middle|\,\sigma_{D_Y^c}\right].
+\]
+For disjoint footprints $B_Y$ the interiors have no edges between them, and their conditional kernels depend only on the joint exterior. Expanding by subsets and then into components gives
+\[
+ \E e^{\sum F_A}=\E\Xi,\qquad
+ \Xi=\sum_{\{Y_i\}:\,B_{Y_i}\ {\rm disjoint}}\prod_i z_{Y_i}.
+\]
+This equality holds after averaging. For fixed boundary spins, collect the connected terms of $\log\Xi$ by union of footprints $B$, obtaining $G_B$. With $c_B=\E G_B$ and $(\mathcal RF)_B=G_B-c_B$ we have the exact step
+\begin{equation}\label{eq:step}
+ \E e^{\sum F_A}=e^{\sum c_B}\E e^{\sum_B(\mathcal RF)_B}.
+\end{equation}
+
+Here are details of absolute convergence. With $w_A=e^{\norm{F_A}_\infty}-1$ and $M\ge 8C_0$,
+\[
+ \eta=\sup_x\sum_{A:B_A\ni x}w_A e^{4|B_A|}\le C M^3\norm F_r
+\]
+when $\norm F_r\le1$. Require $\eta\le1/4$. For objects $i$ with footprints $S_i$ and weights $u_i$ satisfying $\sup_x\sum_{i:S_i\ni x}u_i e^{|S_i|}\le\eta$, the sum over ordered lists with union containing $x$, weighted by $\prod_i u_i/n!$ and the number of spanning trees of the overlap graph, is at most $\eta$. Indeed mark a root meeting $x$. The rooted tree sums iterate from zero by $T_i=u_i\exp(\sum_{j:S_j\cap S_i\ne\varnothing}T_j)$ by the unordered branch expansion. They are bounded by $u_i e^{|S_i|}$ at every depth. Repetitions are allowed.
+
+Apply this first to labels with $u_A=w_Ae^{2|B_A|}$. Each connected set has a spanning tree, hence $\sup_x\sum_{Y:B_Y\ni x}\norm{z_Y}_\infty e^{2|B_Y|}\le\eta$. Apply it next to polymers with $u_Y=\norm{z_Y}_\infty e^{|B_Y|}$. In the logarithm the coefficient on an ordered list is $1/n!$ times the alternating sum over connected spanning subgraphs, by expanding the pair exclusions and grouping connected components. Its absolute value is bounded by the tree count divided by $n!$. Indeed sort edges strictly and group connected graphs by their Kruskal tree. For a fixed tree, extra edges larger than every edge on their tree path can be chosen freely, and all others are forbidden. The alternating sum over each such interval is zero or a sign. Thus
+\[
+ \sup_x\sum_{B\ni x}e^{|B|}\norm{G_B}_\infty\le\eta .
+\]
+The spare exponential factor in the original bound allows an additional factor $\sum_A |B_A|$ over label occurrences. Absolute convergence with slack proves analyticity on a smaller ball and validates exponentiation. At real input all output functions are real.
+
+The linear part of $\mathcal R$ sends $F_A$ to $\E[F_A\mid\sigma_{D_A^c}]$ on label $B_A$ and adds equal labels. It is centered, so the scalar map has zero linear part. By Cauchy's estimates the nonlinear remainder and the scalar family cost at most $C_M D^2$ in the output norm, for $D$ the sum of the even and odd norms. If the odd norm is $Y$, the odd remainder costs at most $C_M DY$ since it contains an odd factor. The scalar family is invariant under reversal of the odd input.
+
+\subsection{Uniform propagation}\label{sec:propagate}
+
+A product of linear steps from $r$ to $l>r$ reduces on each initial label to one conditional prediction. Its successive integration domains are nested and the tower property applies. The final domain contains a cube of radius $\lfloor l/2\rfloor$ around a site of the initial label, and the final footprint stays within $6l$ of that label. The same tour argument gives a final size at most $C(1+r|A|/l)$, and the count of possible nearby starting cells per final cell is $O((l/r)^3)$. Increase $M$ if necessary. Polynomial costs in $|A|$ are absorbed by the unused half of the initial exponential weight. By \eqref{eq:pred}, with initial support radius $2r|A|$, the linear product norms in the two parities are at most
+\begin{equation}\label{eq:linear}
+ C_\epsilon(l/r)^{y+\epsilon},\qquad C s_l/s_r .
+\end{equation}
+For labels too large to fit use plain contraction and absorb the corresponding power of $|A|$. For an initial unit-coefficient sum of centered internal bonds the stronger estimate $CH_l$ follows from the one-bond prediction bound and the $O(l^3)$ cell count.
+
+For a terminal geometric scale $S$ and complex sources $\tau Y_N+hX_N$ with $|\tau|\le a_0/H_S,\ |h|\le a_0/s_S$, write $D_l,Y_l'$ for total and odd interaction norms at scale $l$. For $a_0$ sufficiently small, uniformly in the source cube,
+\begin{equation}\label{eq:run}
+ D_l\le C a_0 H_l/H_S,\qquad Y_l'\le C a_0 s_l/s_S\quad(l\le S).
+\end{equation}
+Indeed expand each nonlinear error followed by the remaining linear steps. The even and odd bounds are respectively
+\[
+ C|\tau|H_l+C_M\sum_{r<l}(l/r)^{y+\epsilon}D_r^2,\qquad
+ C|h|s_l+C_M\sum_{r<l}(s_l/s_r)D_rY_r'.
+\]
+Here and below sums run over the geometric grid. Potter bounds with $3\epsilon<y$, $2\epsilon<z-y$ give
+$\sum_{r<l}(l/r)^{y+\epsilon}(H_r/H_l)^2\le C$,
+$\sum_{r<l}H_r/H_l\le C$, and $s_l/s_S\le C H_l/H_S$. Substitution closes induction by choosing the prefactor in \eqref{eq:run} first and $a_0$ small afterwards. These arguments apply at every smaller terminal scale with its own source disk.
+
+\subsection{Normality and real transfer}\label{sec:real}
+
+For a prescribed compact polydisk of $(v,t)$ use $S$ the largest grid scale below $\theta N$ for a fixed sufficiently small $\theta$. At a step ending at $l\le S$, the scalar norm per output cell is bounded on source disks of radii $a_0/H_l,a_0/s_l$ by \eqref{eq:run}. In $(v,t)$ units these disks contain twice the prescribed polydisk. There are $O((N/l)^3)$ active cells by the footprint bound. The scalar is even in $t$ and starts at degree two. Removing its pure $v^2$ term leaves a total bounded by
+\[
+ C\sum_{l\le S}(N/l)^3\{(H_l/H_N)^3+(s_l/s_N)^2\}\le C'
+\]
+since $3y>3$ and $2z>3$. At the terminal step the total interaction supremum norm is bounded, since $S\asymp_\theta N$ and all labels lie within $6S$ of the original cube. Here and below we take the reference length sufficiently large that the terminal scale exists. The finitely many smaller $N$ in the normality assertion give finite exponential sums. Its exponential expectation is bounded above in modulus and below on the real rectangle. It is within $1/2$ of one on a fixed smaller complex polydisk by Cauchy's estimates at zero. Thus its local logarithm has bounded quadratic coefficient too. Removing these coefficients gives exactly \eqref{eq:Z} by \eqref{eq:step}. This proves both bounds of Proposition~\ref{prop:bulk} without a global complex logarithm.
+
+For \eqref{eq:bulk}, take $\tau=v/H_R$, $h=t/s_R$ and let $S$ be the largest grid scale below $\theta R$. Write $c_{l,N}$ for the sum of scalars at scale $l$ divided by $N^3$. There is a translation-periodic bulk average $c_l$ satisfying
+\begin{equation}\label{eq:surface}
+ |c_{l,N}-c_l|\le C_M N^{-1}l^{-2}
+\end{equation}
+on the same scale-$l$ disks. In fact each output at label $B$ uses only original sources contained in $B$, by nesting. For the homogeneous source its coefficient stabilizes in every cube containing $B$. Assign a fraction $1/|B|$ to each of its cells and divide the resulting sum at one cell by $l^3$. The weighted norm bounds the sum by exhaustion. Fully interior labels agree in the two averages. Charge each crossing label to one boundary cell it meets, which exists by connectedness. The sum of absolute coefficients so charged is bounded by the sum of incident norms over boundary cells, regardless of how far the labels extend. Partial cells and the $O(l)$ outer fringe cost the same order, namely $O((N/l)^2)$ before division by $N^3$. This proves \eqref{eq:surface}, including partial cells. Both scalars have vanishing constant and linear terms because the initial bonds are centered in the same infinite law. Cauchy's estimate therefore bounds their total difference at the desired arguments by
+\[
+ \frac{C_A}{N}\sum_{l\le S}l^{-2}\{(H_l/H_R)^2+(s_l/s_R)^2\}
+ \le \frac{C_A'}{NR^2}.
+\]
+This uses $y>1$ even when the volume quadratic diverges in scaled units.
+
+For completeness, compare the terminal real logarithms per site. The conditional log density of a cube of side at most $N$ against arbitrary spins at distance at least $S$ costs $O((1+N/S)^2)$. Partition into layers where depth plus $S$ is between $d$ and $2d$ for dyadic $d\ge S$. Cover a layer by $O((1+N/d)^2)$ patches of diameter $O(d)$, reveal them in order and use the pinned odds bound of Section~\ref{sec:lattice}. Summation proves the cost.
+
+Tile a cube of side $kS\lceil N/S\rceil$ by $k^3$ grid-aligned copies of the source cube with gaps of width less than $S$. In the large homogeneous source retain only labels inside each copy's whole cells at distance at least $S$ from its faces. Removing all other terminal labels costs $O(k^3(N/S)^2)$ in the real log by the uniform norm and the number of omitted cells. Removing the same fringe from each individual source has the same total cost. The retained functions agree by locality and grid alignment. Successively separating the retained cubes by the preceding density bound costs another $O(k^3(N/S)^2)$. The change in volume normalization is of order $S/N$ times an $O(S^{-3})$ per-site bound. For $N<8S$ the latter bound alone suffices. Let $k\to\infty$. The original real log per site tends to the bulk pressure increment minus $u_c\tau$ by the ordinary surface bound on cutting crossing edges, and each scalar converges by \eqref{eq:surface}. The terminal discrepancy is $O(N^{-1}S^{-2})$. Multiplication by $R^3$ proves \eqref{eq:bulk}.\hfill$\square$
+
+\section{The joint limit and the quadratic background}\label{sec:background}
+
+Set
+\[
+ Z_R=H_R^2/R^3,\quad \zeta=3-2E=2y-3,\quad
+ B(R)=\sum_{|x|\le R}C_0(x),\quad
+ F_R(v,t)=D_R(v,t)-\frac{v^2B(R)}{2Z_R}.
+\]
+Here $Z_R$ is a regularly varying scale of index $\zeta$, distinct from the entire function $\ZZ_N$.
+\newpage
+\begin{theorem}[Critical ball subtraction]\label{th:ball}
+Under the critical assumptions of Theorem~\ref{th:eos}, $F_R\to F$ locally uniformly on $\R^2$. The zero-field limit $\phi_B(v)=F(v,0)$ satisfies, for $r>0$,
+\begin{align}
+ \phi_B(\pm r)&=C_\pm r^p-\frac{2\pi}{\zeta}r^2
+      &&(\zeta\ne0),\label{eq:nres}\\
+ \phi_B(\pm r)&=C_\pm^B r^2-\frac{2\pi}{y}r^2\log r
+      &&(\zeta=0).\label{eq:res}
+\end{align}
+In either case $F(v,t)=\phi_B(v)+G(v,t)$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:coeff} and formal exponentiation determine every Taylor coefficient of $\ZZ_N$ in the limit. Proposition~\ref{prop:bulk} and normal families imply compact-open convergence on $\C^2$ to an entire $\ZZ$ strictly positive on the real plane. The real logarithms converge locally uniformly.
+
+Write $J_N=N^{-3}\Var_\mu Y_N$ and $w(x)=\prod_{j=1}^3(1-|x_j|)_+$. For $N=b_0R$ and fixed integer $b_0$,
+\begin{equation}\label{eq:window}
+ \frac{J_{b_0R}-B(R)}{Z_R}\ \longrightarrow\
+ I(b_0)=\int_{\R^3}|x|^{-2E}
+   \{w(x/b_0)-\one_{|x|\le1}\}\dd x .
+\end{equation}
+Indeed the variance per site of the sum of stars is $\sum_x C_0(x)w(x/N)$. Its difference from $J_N$ is bounded by $C B(4N)/N$. Only boundary bonds have changed, and all bond covariances are nonnegative and bounded by a constant times the corresponding star covariance, by GKS. This cost is $o(Z_R)$, since $\zeta>-1$ and $B(4N)=O_\epsilon(N^{\max(\zeta,0)+\epsilon})$ by \eqref{eq:unit}. Away from zero use \eqref{eq:unit} and regular variation. At zero the bracket is $O(|x|)$, so the missing scaled ball of radius $\delta$ costs $O(\delta^{4-2E-\epsilon})$ by Potter bounds and shell summation. The coincident term cancels. This proves \eqref{eq:window} without separating two potentially divergent integrals. In particular, when $\zeta=0$ we have used no asymptotic equivalent of $B(R)$ by a constant times $\log R$.
+
+Applying \eqref{eq:bulk} gives, uniformly on real compact sets,
+\[
+ F_R(v,t)=b_0^{-3}\log\ZZ_{b_0R}
+ \left(vH_{b_0R}/H_R,t s_{b_0R}/s_R\right)
+ +\frac{v^2}{2}\frac{J_{b_0R}-B(R)}{Z_R}+O(1/b_0).
+\]
+At fixed $b_0$ both displayed terms have unique limits. The limsup of the uniform distance between any two late profiles is therefore at most $2C/b_0$. Let $b_0$ increase. In particular the limiting pressure has the representation
+\begin{equation}\label{eq:rep}
+ F(v,t)=\lim_{b_0\to\infty}
+ \left\{b_0^{-3}\log\ZZ(b_0^y v,b_0^z t)+\tfrac12 v^2 I(b_0)\right\}.
+\end{equation}
+
+For any $c>0$ the exact change of scale reads
+\begin{equation}\label{eq:shift}
+ F_{cR}(v,t)=c^3F_R(vH_R/H_{cR},t s_R/s_{cR})
+  -\frac{v^2}{2}\frac{B(cR)-B(R)}{Z_{cR}} .
+\end{equation}
+By \eqref{eq:unit}, the quotient tends to $4\pi c^{-\zeta}\int_1^c u^{\zeta-1}\dd u$, also for $c$ varying towards a positive limit, by annular Riemann sums. Taking $c\to1$ along ratios to the nearest integer extends convergence to all real radii. For $\zeta\ne0$ the function $F(v,t)+2\pi v^2/\zeta$ obeys exact weighted homogeneity in the limit. Equivalently, it is the limit with $B(R)$ replaced by zero for $\zeta>0$ or by $\sum_x C_0(x)$ for $\zeta<0$, by radial summation of \eqref{eq:unit} and Potter bounds at zero or infinity. For $\zeta=0$ the correction in \eqref{eq:shift} is $-2\pi v^2\log c$. Put $c=r^{1/y}$ at $t=0$ to obtain \eqref{eq:nres}--\eqref{eq:res}. Subtraction at equal $v$ gives $G$ and cancels the correction for every $c$.
+\end{proof}
+
+\paragraph{Field derivatives.}
+At each real $v$ and large $R$, $K=\crit+v/H_R$ is ferromagnetic. The Lee--Yang theorem \cite{LY} gives a positive mixture for the magnetization at $h=t/s_R$ of kernels
+\[
+ \frac{\sinh h\cosh h}{\sinh^2 h+d},\qquad 0\le d\le1 .
+\]
+Indeed pair conjugate roots of the finite partition polynomial in $e^{-2h}$, including a possible unpaired root $-1$ with $d=1$, and pass to a weak subsequential limit of the probability measures of $d$. Integrated real differences identify the limiting derivative. On any compact subset of $\Re t>0$ the kernel modulus is at most a constant times its positive value at $t=1$, since $|t^2+D|\ge c(1+D)$ for $D\ge0$ there. After scaling, the latter integral is bounded by $G_R(v,2)-G_R(v,1)$ by convexity. Normality, also along any real $v_R\to v$, and integration over real intervals now identify all field derivatives and prove the local uniform convergence. Differentiating homogeneity gives \eqref{eq:Widom} with $\MM(v)=\partial_tG(v,1)$. Spin reversal gives the other half-line. The function $\MM$ is nonnegative and nondecreasing by GKS. On each open thermal half-line it is real analytic already, since $t^{1-q}\partial_tG(\pm1,t)=\MM(\pm t^{-g})$ for $t>0$.
+
+\section{Analyticity across the magnetic axis}\label{sec:axis}
+
+For the analytic upgrade we assume the relative mixing estimate of \cite[Theorem 1.2, (1.2)]{M} at $K=\crit$, $h_0=1/s_R$. In particular, for any event on a radius-$R$ cube and any event on spins at distance $d\ge C R$ from its centre, the absolute log ratio of joint to product probabilities is at most $C e^{-c d/R}$ for events of positive probability. We also use the finite-graph covariance comparison in arbitrary fields of \cite[Corollary 1.3]{DSS}. No positive-field assumption was needed for Theorem~\ref{th:ball}.
+
+\begin{lemma}\label{lem:analytic}
+On a fixed complex neighbourhood of $(0,1)$ the real functions $F_R$ extend holomorphically for large $R$ and converge there locally uniformly.
+\end{lemma}
+\begin{proof}
+Write $\mu_h$ for the homogeneous reference at $h=h_0$. We first extend the stated mixing bound to a bounded function $f$ on a cube of radius $d_0\le d$, conditioning outside the concentric cube of radius $d_0+d$:
+\begin{equation}\label{eq:mix}
+ \norm{\E_h[f\mid{\rm exterior}]-\E_h f}_\infty
+ \le C(1+d/R)^3e^{-cd/R}\norm f_\infty\quad (d\ge C R).
+\end{equation}
+It suffices to condition on the first exterior skin $S$. For either constant assignment $e=\pm1$ use the increasing function $L=e\one_{\{S=e\}}/\mu_h(S=e)$. Reveal an intervening skin halfway across the gap in disjoint patches of radius at most $\lfloor R\rfloor$, numbering at most $C(1+d/R)^3$. By separation, $\Cov_h(f,L)$ equals the sum of the paired martingale increments. The $f$ increment costs at most $2\norm f_\infty$. The expected absolute increment of $L$ costs at most its unconditional oscillation on the new patch. Indeed the conditional extrema occur at the constant assignments by positive association. Averaging their difference over the previous patches only decreases the unconditional range, since pinning the new patch plus increases the previous spins stochastically, and minus decreases them \cite[(3.1)]{M}. The stated mixing estimate bounds the range by $Ce^{-cd/R}$ even for the normalized indicator. This proves the estimate for the extremes. The likelihood ratio of the plus boundary law to any given boundary law on the whole interior is increasing, and remains increasing on the inner cube by conditional monotonicity. Thus their total variation there is attained by an increasing event, bounded by the difference of the two extremes. The triangle inequality proves \eqref{eq:mix}.
+
+Use \eqref{eq:step} with conditional kernels of $\mu_h$ for complex sources $vY_N/H_R+uX_N/s_R$. Initially continue to center each output in $\mu$, which changes only the extracted constants. Denote the centered map and its scalar family by $\mathcal R_h,c^h$. For small interaction norm,
+\begin{equation}\label{eq:change}
+ \norm{\mathcal R_h(F)-\mathcal R_0(F)}_{Mr}
+ +\norm{c^h(F)-c^0(F)}_{Mr}\le C_M h s_r\norm F_r .
+\end{equation}
+Indeed differentiation of a polymer conditional average at real intermediate field inserts the total spin of $D_Y$ in a covariance. Its standard deviation is bounded by $C|B_Y|s_{Mr}$ by the triangle inequality over cells, the covariance comparison of \cite{DSS} with all boundary fields, and zero-field GKS. Multiply by the product of the $w_A$ and integrate. Telescope the change of a cluster product, absorbing the resulting sum of footprint sizes by the spare exponential in Section~\ref{sec:step}. This proves \eqref{eq:change} since $s_{Mr}/s_r$ is bounded for fixed $M$.
+
+Take $S$ the last scale below $\theta R$, $A_l=H_l/H_R$, $Q_l'=s_l/s_R$. For $|v|,|u|\le a$ small, compare the iterates $F_l^h$ to the pure thermal zero-field iterates $F_l^0$ with the same $v$ and $u=0$. For $l\le S$,
+\begin{equation}\label{eq:two}
+ \norm{F_l^0}_l\le C a A_l,\qquad W_l:=\norm{F_l^h-F_l^0}_l\le C_1 a Q_l'.
+\end{equation}
+The first bound is \eqref{eq:run}. The linear products in either sector cost at most $C s_l/s_r$ by \eqref{eq:linear} and $z>y+\epsilon$. The analytic nonlinear remainder at zero field has Lipschitz constant bounded by a constant times the radius on small balls. Propagating the differences by the zero-field linear products and using \eqref{eq:change} gives
+\[
+ W_l\le C a Q_l'+C_M\sum_{r<l}\frac{Q_l'}{Q_r'}
+          (Ca A_r+W_r)(W_r+Q_r').
+\]
+Choose $C_1>2C$, then $a$ small with $C_1a\le1$, then $\theta$ small. The inductive cost beyond the first term is bounded by $C_M' a Q_l'\sum_{r<l}(A_r+Q_r')$, absorbed by Potter bounds. This proves \eqref{eq:two}.
+
+The change of scalar families at a step starting at $r$ is at most $C_M a Q_r'(A_r+Q_r')$ by \eqref{eq:change}, \eqref{eq:two} and the vanishing scalar linear term at zero field. For the reference pure thermal scalar remove its quadratic coefficient in $v$. The remainder is $O_M(A_r^3)$ by Cauchy on the scale-$Mr$ disk. In the bulk the scaled sum of all these bounds is at most
+\[
+ C_M\sum_{r<S}(R/r)^3\{Q_r'(A_r+Q_r')+A_r^3\}\le C
+\]
+because $y+z>3$, $2z>3$ and $3y>3$.
+
+At $S$ recenter the interactions in $\mu_h$, at bounded scaled cost $O((R/S)^3a)$. Use this centering henceforth. The same cluster argument works without spin symmetry, with a crude linear norm $CM^3$ and remainder and scalar norms $C_M\norm F_r^2$. For output side $l=Mr\ge L_0R$ the linear norm is at most $1/4$. Indeed labels of size at most $M/20$ fit within radius $l/10$ about an anchor while the integration domain contains radius $\lfloor l/2\rfloor$. Apply \eqref{eq:mix} to gain $C(1+l/R)^3e^{-cl/R}$ before the cell count. Larger labels cost $CM^3 e^{-c'M}$ by the unused weight. Fix $M$ large, then $L_0$ large. Only boundedly many crude steps intervene, so reducing $a$ ensures contraction by $1/2$ thereafter.
+
+For fixed $R$ and a finite source the terminal total norm tends to zero, since the cell count at side $l$ is $O((1+N/l)^3)$. Summing the scalar series thus supplies a holomorphic logarithm. After multiplying by $R^3/N^3$ the late terms are bounded by $C_M((R/l)^3+(R/N)^3)\norm{F_r^h}_r^2$, summable uniformly for $N\ge R$ by contraction. For each fixed scale the bulk scalar exists by the locality argument of \eqref{eq:surface}. Cutting crossing bonds gives, for real $v,u$,
+\begin{equation}\label{eq:drift}
+ D_R(v,1+u)-D_R(0,1)
+ =\lim_{N\to\infty}\frac{R^3}{N^3}
+   \log\E_h\exp\left(\frac{vY_N}{H_R}+\frac{u X_N}{s_R}\right).
+\end{equation}
+Only the bonds are centered, and their centering uses the zero-field law. The reference constant $D_R(0,1)$ is bounded by Theorem~\ref{th:ball}. Consequently $D_R(v,1+u)$ minus a pure quadratic in $v$ has a uniformly bounded holomorphic extension. Its difference from $F_R(v,1+u)$ is also a pure quadratic, bounded at a fixed nonzero real $v$ by Theorem~\ref{th:ball}. The coefficients are therefore bounded. Normal families and uniqueness on the real rectangle prove the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:eos}]
+Lemma~\ref{lem:analytic} gives analyticity of $\MM$ at zero. Write $d=\partial_v F(0,1)$. It is the limit of
+\[
+ \frac{P_K(\crit,1/s_R)-P_K(\crit,0)}{a(R)}=\frac{\E_{h_0}U_0}{a(R)}.
+\]
+Indeed the finite-source expression in \eqref{eq:drift} has $v$-derivative at $v=u=0$ equal to $(1-1/N)\E_{h_0}U_0/a(R)$, since there are $3N^2(N-1)$ internal bonds. At fixed $R$ the derivatives converge by convexity and differentiability of the limit, by squeezing between left and right difference quotients.
+
+For a lower bound restrict the field to $R<|x|<2R$ and write $X$ for its spin sum divided by $s_R$. Take the two bumps in Lemma~\ref{lem:orient} inside this annulus. Their positive pairing and the approximation there imply $\E[U_0 X^2]\ge c a(R)$ by expanding with nonnegative coefficients and using GKS term by term. All coefficients in $\E[U_0 e^X]$ are nonnegative and $\E e^X$ is bounded by Wick domination. Increasing the field to the full lattice by GKS proves $d>0$.
+
+Passing to the limit in \eqref{eq:shift} with $c=t^{1/z}$ expresses $F(v,t)$ as $t^q F(vt^{-g},1)$ plus a quadratic in $v$. Its derivative at $v=0$ is $d\,t^{E/z}$. Differentiating at $t=1$ gives $\MM'(0)=(E/z)d>0$. A nonnegative nondecreasing real analytic function with this derivative cannot be constant on an interval or vanish at a finite point. This proves the last assertions.
+\end{proof}
+
+\section{Thermal amplitudes in two conventions}\label{sec:mellin}
+
+Write $m_j=[x^j]\MM(x)$. The constants in Theorem~\ref{th:ball} can now be read from the equation of state. In particular, the magnetic derivative $m_1>0$ does not decide the signs of the pure thermal constants.
+
+\begin{corollary}\label{cor:amp}
+Under the hypotheses including the magnetic estimate, if $p\ne2$ the amplitudes of \eqref{eq:nres} are
+\begin{equation}\label{eq:mellin}
+ C_\pm=-\frac1g\int_0^\infty
+ \left[\MM(\pm x)-\sum_{j=0}^{\lfloor p\rfloor}m_j(\pm x)^j\right]
+ x^{-p-1}\dd x .
+\end{equation}
+If $p=2$, put
+\[
+ I_\pm=\frac1g\int_0^\infty
+ \left[\MM(\pm x)-m_0\mp m_1x-m_2x^2\one_{x<1}\right]x^{-3}\dd x .
+\]
+Then $m_2=-2\pi/z$. With positive-field curvature subtraction,
+\begin{equation}\label{eq:hat}
+ D_R(\pm r,0)-\frac{r^2}{2Z_R}P_{KK}(\crit,1/s_R)
+ \longrightarrow -I_\pm r^2-\frac{2\pi}{y}r^2\log r .
+\end{equation}
+The convergence is locally uniform, including the continuous extension to $r=0$. In the ball convention $C_\pm^B=-I_\pm+\tfrac12\partial_v^2 F(0,1)$.
+\end{corollary}
+\begin{proof}
+Integrate \eqref{eq:Widom} from field zero to one using continuity and nonnegativity. With $r>0$, the change of variables $x=rt^{-g}$ gives
+\[
+ G(\pm r,1)=\frac{r^p}{g}\int_r^\infty\MM(\pm x)x^{-p-1}\dd x .
+\]
+This supplies tail integrability. Near zero use the convergent Taylor series from Lemma~\ref{lem:analytic}. For $p\in(3/2,3)\setminus\{2\}$, the indicated Taylor polynomial is integrable against the weight at infinity. Its explicit contribution from $r$ to infinity is $\sum_{j\le\lfloor p\rfloor} m_j(\pm r)^j/(q-jg)$. Completing the remaining integral down to zero adds only an analytic correction after multiplication by $r^p$, by termwise integration. The coefficient of $r^p$ in $G$ must cancel the one in $\phi_B$, since their sum $F(\cdot,1)$ is analytic. This proves \eqref{eq:mellin}.
+
+At $p=2$, the quadratic term integrated from $r$ to one contributes $-(m_2/g)r^2\log r$ and the remaining quadratic coefficient is $I_\pm$. Cancellation against \eqref{eq:res} gives $m_2/g=-2\pi/y$. By Lemma~\ref{lem:analytic},
+\[
+ \frac{P_{KK}(\crit,1/s_R)-B(R)}{Z_R}
+ =\partial_v^2 F_R(0,1)\ \longrightarrow\ \partial_v^2 F(0,1).
+\]
+The quadratic coefficient of the analytic sum is $C_\pm^B+I_\pm$. Removing it gives \eqref{eq:hat}. This lattice prescription fixes a common constant which matching the two sides alone would leave undetermined.
+\end{proof}
+
+\paragraph{Scope.}
+All uniqueness assertions refer to this lattice model, the stated normalizations and the specified critical inputs. The argument gives neither a convergence rate for the pressure limit nor a proof that $E<3/2$. It does not determine whether the two integrals in \eqref{eq:mellin} can simultaneously vanish when $p>2$.
+
+\section*{Use of AI-assisted tools}
+The author used multiple models from OpenAI's GPT series and AI agents on platforms including Wujie AI and Chengyuan AI. These systems contributed substantially to the development of proof strategies, the drafting of proofs, checks of the replica and scaling arguments, and the preparation and revision of the manuscript. The author designed the research workflow, coordinated the agents, and selected the approaches to pursue. The author takes full responsibility for the mathematical arguments, calculations, and text of this paper.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2.2pt}\setlength{\parsep}{0pt}
+\bibitem{ADC} M. Aizenman, H. Duminil-Copin and V. Sidoravicius.
+Random currents and continuity of Ising model's spontaneous magnetization.
+\href{https://arxiv.org/abs/1311.1937}{arXiv:1311.1937} (2013).
+\bibitem{BGT} N.~H. Bingham, C.~M. Goldie and J.~L. Teugels.
+\emph{Regular Variation}. Cambridge University Press, 1987.
+\bibitem{DSS} J. Ding, J. Song and R. Sun.
+A new correlation inequality for Ising models with external fields.
+\href{https://arxiv.org/abs/2107.09243v3}{arXiv:2107.09243v3} (2022).
+\bibitem{EFS} J. Engels, L. Fromme and M. Seniuch.
+Numerical equation of state and other scaling functions from an improved three-dimensional Ising model.
+\href{https://arxiv.org/abs/cond-mat/0209492}{arXiv:cond-mat/0209492} (2002).
+\bibitem{M} D. Goel.
+Any magnetic field opens a 3D Ising mass gap and pins down critical exponents.
+\href{https://hexagonmath.org/pdf/2612.03270v1}{Hexagon 2612.03270v1} (2026).
+We cite the numbered statements of this version. See also
+\href{https://hexagonmath.org/2612.03270v3}{v3}.
+\bibitem{T} D. Goel.
+Thermal critical exponents and hyperscaling proved for 3D Ising magnets.
+\href{https://hexagonmath.org/pdf/2612.03280v1}{Hexagon 2612.03280v1} (2026).
+\bibitem{W} D. Goel.
+3D Ising critical exponents match across the phase transition, as Widom and Kadanoff predicted.
+\href{https://hexagonmath.org/pdf/2612.04100v1}{Hexagon 2612.04100v1} (2026).
+\bibitem{GZ} R. Guida and J. Zinn-Justin.
+3D Ising model: the scaling equation of state.
+\href{https://arxiv.org/abs/hep-th/9610223}{arXiv:hep-th/9610223} (1996).
+\bibitem{H} T.~C. Huang.
+Construction of the three-dimensional Ising conformal field theory.
+\href{https://hexagonmath.org/pdf/2612.02399v2}{Hexagon 2612.02399v2} (2026).
+\bibitem{KS} D.~G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\href{https://doi.org/10.1063/1.1664600}{\emph{J. Math. Phys.} \textbf{9} (1968), 466--484}.
+\bibitem{Kos} F. Kos, D. Poland, D. Simmons-Duffin and A. Vichi.
+Precision islands in the Ising and $O(N)$ models.
+\emph{J. High Energy Phys.} \textbf{08} (2016), 036.
+\href{https://arxiv.org/abs/1603.04436}{arXiv:1603.04436}.
+\bibitem{Leb} J.~L. Lebowitz. GHS and other inequalities.
+\emph{Commun. Math. Phys.} \textbf{35} (1974), 87--92.
+\bibitem{LY} T.~D. Lee and C.~N. Yang.
+Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model.
+\href{https://doi.org/10.1103/PhysRev.87.410}{\emph{Phys. Rev.} \textbf{87} (1952), 410--419}.
+\bibitem{LMX} X. Li, W. Mei and A. Xia.
+Scaling relations for the three-dimensional Ising model.
+\href{https://arxiv.org/abs/2612.27027}{arXiv:2612.27027} (2026).
+\bibitem{Ma} Q. Ma.
+An exact equation for the free energy of the three-dimensional Ising model.
+\href{https://zenodo.org/records/25590194}{Zenodo 25590194} (2026).
+\end{thebibliography}
+\end{document}
