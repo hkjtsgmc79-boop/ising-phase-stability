@@ -1,0 +1,1555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,55,78}
+\definecolor{accent}{RGB}{0,99,102}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent,
+pdfauthor={Qianli Ma},pdftitle={Spectral entropy and the shape of critical Ising tori in three dimensions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Spectral entropy and the shape of critical Ising tori}
+\fancyhead[R]{\footnotesize Qianli Ma}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{rem}[thm]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Cp}{C_{\mathrm{per}}}
+\newcommand{\crit}{K_{\mathrm c}}
+\newcommand{\Kop}{\mathsf K}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]\raggedbottom
+\clubpenalty=8000\widowpenalty=8000
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent} PREPRINT \quad v1 \quad 24 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries\color{ink} Spectral entropy and the shape of critical\\[4pt]
+ Ising tori in three dimensions\par}
+\vspace{11pt}
+{\large Qianli Ma}\\[5pt]
+{\small College of Computer Science and Technology, Zhejiang University\\
+Wujie AI\\[2pt]
+\href{https://orcid.org/0009-0004-8256-0999}{ORCID 0009-0004-8256-0999}}
+\end{center}
+\begin{abstract}
+For a periodic cube let $A_n=\log Z_{n,n,n}-n^3P$ and let $H_n$ be the entropy
+of $T_n^n/\Tr T_n^n$, where $T_n$ transfers one layer. We prove that boundedness
+of $A_n$ makes convergence of these two sequences equivalent, with equal limits.
+The same conclusion holds for any diverging truncation rank after renormalization.
+At and above the critical coupling a two-sheet argument gives
+$A_n\ge\log(18/17)$ without a scaling hypothesis.
+We then give a conditional application to the critical nearest-neighbour Ising
+model. Using specified lattice estimates and the bulk convergence statement
+of Huang's preprint, we recover the positive-time cylinder spectrum, with
+multiplicities in each spin sector, from probability tables on two slabs.
+This yields the absolute periodic excess at every rectangular aspect ratio.
+For a single varying length the excess over the cube is a relative entropy.
+Two supporting tangents extend the comparison to three unequal lengths.
+Under the same inputs the cube uniquely minimizes the log partition function
+among integer rectangular tori of volume $n^3$ for all sufficiently large $n$.
+There is a uniform quadratic lower bound on the gap in logarithmic coordinates.
+A logarithmically averaged comparison uses no uniqueness of the bulk field.
+\end{abstract}
+
+\section{The excess and the question of normalization}
+
+Let $D=(a,b,c)$ have integer entries at least three, and put $|D|=abc$.
+On the product of the three cycles, take
+\[
+ Z_D=\sum_{\sigma\in\{-1,1\}^{|D|}}
+        \exp\Big(K\sum_{\langle x,y\rangle}\sigma_x\sigma_y\Big),
+ \qquad F(D)=\log Z_D-|D|P,\qquad A_n=F(n,n,n).
+\]
+Every unoriented nearest-neighbour bond occurs once. The coupling $K$ is
+positive and isotropic and the field is zero. Here $P=\lim |D|^{-1}\log Z_D$
+as the shortest period tends to infinity. Existence follows by tiling and
+bounding the log cost of an edited bond by $K$. All logarithms are natural.
+At criticality the residual \emph{total} physical free energy is
+$-k_{\rm B}T_{\rm c} F(D)$. Its extremum has the opposite sign to that of $F$.
+
+Changing the length of a cylinder probes its transfer spectrum. Dividing the
+transfer matrix by its largest eigenvalue, however, removes a linear term
+in the log partition function. That term can be of order one at the cubic
+aspect ratio, exactly the scale of interest. We recover it in two ways.
+A discrete differentiation along cubes gives an entropy criterion. For a
+general rectangle, successive doublings of the periods cancel the linear
+terms before we pass to the limit.
+
+For section $a\times b$, write $U(i)$ for the sum of in-plane bond products of
+a configuration $i$ and set
+\[
+ T(i,j)=\exp\{K[U(i)/2+i\cdot j+U(j)/2]\},\quad
+ \lambda_*=\lambda_{\max}(T),\quad B=T/\lambda_* .
+\]
+Section labels on matrices are implicit. The crossing factor is a tensor
+product of positive definite two-by-two matrices. Diagonal congruence
+preserves this property, and all entries are positive. Thus $Z_{a,b,c}=\Tr T^c$,
+the top eigenvalue is simple and every eigenvalue is positive. For the
+$n\times n$ section define
+\begin{equation}\label{eq:gibbs}
+ L_n=-n\log B,\quad \cZ_n(t)=\Tr e^{-tL_n},\quad
+ \rho_{n,t}=\frac{e^{-tL_n}}{\cZ_n(t)},\qquad
+ H_n=-\Tr\rho_{n,1}\log\rho_{n,1}.
+\end{equation}
+In particular $\rho_{n,1}=T^n/\Tr T^n$. We study thermal entropy of the full
+transfer spectrum. No spatial subsystem is traced out.
+
+\subsection{Main results}
+
+The first result applies at any fixed $K>0$ for which its hypothesis holds.
+Write $H_{n,N}$ for the entropy after retaining the $N$ largest eigenvalues of
+$\rho_{n,1}$ and renormalizing, keeping all of them if there are fewer.
+
+\begin{thm}[The cube criterion]\label{th:entropy}
+Suppose $\sup_{n\ge3}A_n<\infty$. Then
+\begin{align}
+ A_{n+1}-A_n&=\frac3n(A_n-H_n)+O(n^{-2}),\label{eq:step}\\
+ A_n&=3n^3\sum_{m\ge n}\frac{H_m}{m^4}+O(n^{-1}),\label{eq:tail}\\
+ 0\le H_n-H_{n,N}&\le C\exp[-c(\log N)^{3/2}].\label{eq:rank}
+\end{align}
+For every integer sequence $N(n)\to\infty$, convergence of any one of
+$A_n,H_n,H_{n,N(n)}$ implies convergence of all three to the same limit.
+\end{thm}
+
+A separate lower bound needs no scaling hypotheses. For all finite
+$K\ge\crit$ we prove in Appendix~\ref{app:odd} that $A_n\ge\log(18/17)$
+and that the odd sector carries at least $1/18$ of the mass at every $n\ge3$.
+For the critical application we state all imported scaling hypotheses in
+Section~\ref{sec:inputs}. Hypothesis \textup{(L)} consists of finite-scale
+estimates for the bulk lattice. Hypothesis \textup{(S)} concerns observations
+in Gaussian noise. Hypothesis \textup{(U)} asserts convergence of the normalized
+bulk spin field. These statements are drawn from the indicated version of
+Huang~\cite{H}. We treat them as inputs. The only assertion of uniqueness
+imported here concerns the infinite lattice.
+
+\begin{thm}[From bulk spins to periodic free energy]\label{th:main}
+At $K=\crit$, assume \textup{(L)}. Uniformly for $d=\min_i D_i\ge3$,
+\begin{equation}\label{eq:film}
+         c\,|D|/d^3\ \le\ F(D)\ \le\ C\,|D|/d^3 .
+\end{equation}
+In particular $n^{-3}\log Z_{n,n,n}-P=\Theta(n^{-3})$.
+
+Assume also \textup{(S)} and \textup{(U)}. On every section $an\times bn$
+with $a,b$ positive integers, the ordered eigenvalues of $B^{nt}$ converge
+for every $t>0$, separately in the two spin-reversal sectors and with
+multiplicity. Every fixed index has a positive limit. For the unit square section
+write the resulting weights as $e^{-t E_j}$, including a single vacuum,
+and let $\cZ(t)=\sum_j e^{-t E_j}$. Then
+\begin{equation}\label{eq:main}
+ 0<\Cp=\lim_n A_n=\lim_n H_n
+       =\log\cZ(1)-\cZ'(1)/\cZ(1)<\infty .
+\end{equation}
+For every $x\in(0,\infty)^3$ the limit
+$\cC(x)=\lim_{r\to\infty} F(\lfloor rx\rfloor)$ exists locally uniformly.
+It is symmetric, homogeneous of degree zero and $C^2$.
+\end{thm}
+
+\begin{thm}[Rectangular extremum]\label{th:shape}
+Under the full hypotheses of Theorem~\ref{th:main}, put
+$c(t)=\cC(1,1,t)$, $p_t(j)=e^{-tE_j}/\cZ(t)$ and $\mathcal D(t)=c(t)-c(1)$. Then
+\begin{equation}\label{eq:KL}
+        \mathcal D(t)=\KL(p_1\Vert p_t),\qquad
+        \cC(u,1,v)-\Cp\ge\max\{\mathcal D(u),\mathcal D(v)\}
+        \quad(0<u\le1\le v).
+\end{equation}
+The unique minimizing rectangular shape, modulo common scale, is the cube.
+There are constants $\kappa>0$ and $n_0$ such that for $n\ge n_0$ and every
+integer triple $D$ of volume $n^3$ with sides at least three,
+\begin{equation}\label{eq:finite}
+    \log Z_D-\log Z_{n,n,n}\ \ge\
+              \kappa\sum_{i=1}^3 \log^2(D_i/n).
+\end{equation}
+\end{thm}
+
+The finite assertion includes boxes whose relative distortion
+tends to zero. Pointwise convergence alone would leave these boxes untreated.
+Section~\ref{sec:averages} proves an averaged form using only
+\eqref{eq:film}. The comparisons concern rectangular periodic tori. We make
+no claim about shears, other boundary conditions or small fixed volumes.
+
+\subsection{Previous work and the proof}
+
+The free energy of a periodic $L_\parallel\times L_\parallel\times L_\perp$
+box and its Casimir force have been studied by field-theoretic and numerical
+methods~\cite{Dohm,HGS}. Hucht, Gr\"uneberg and Schmidt gave a symmetry
+argument for vanishing of the critical force at the cube within finite-size
+scaling. Dohm predicted the sign change between slab and rod geometries
+at criticality. We use stationarity as one step of a comparison
+that also treats three distinct periods. For earlier transfer calculations on periodic cylinders see Yurishchev~\cite{Y}. Universal low levels of the Ising
+torus have been studied in quantum critical systems~\cite{Schuler}.
+Casimir energies on a two-torus times noncompact directions are discussed
+in~\cite{LW}. The spectrum used here has a flat periodic spatial section,
+distinct from the spectrum of radial quantization on a sphere.
+
+Gibbs entropy and the relative entropy of exponential families are standard.
+For related cylinder entropy constructions see~\cite{Gaite}. The issue here
+is to recover absolute finite-volume normalization and control passage from
+lattice spins to \emph{all} thermally occupied modes. The bulk pressure
+representations in~\cite{MaR,MaW} address a different limit. They supply
+no input to the proof.
+
+Section~\ref{sec:cube} proves the lattice criterion.
+Section~\ref{sec:finite} establishes the two-sided estimate.
+Sections~\ref{sec:noise}--\ref{sec:bands} pass from the bulk field to the
+cylinder. The important step is uniform approximation of a whole bounded
+energy band in path $L^2$. Section~\ref{sec:tables} recovers the spectrum by
+finite-dimensional compression. Sections~\ref{sec:shape} and
+\ref{sec:averages} give the shape comparisons.
+
+\section{A lattice entropy criterion}\label{sec:cube}
+
+\subsection{Separate lengths and a smooth extension}
+
+For fixed section $a\times b$, the pressure per site is $(ab)^{-1}$ times
+the logarithm of the unnormalized $\ell^c$ norm of the eigenvalue list of $T$.
+It decreases strictly as $c$ increases. By permutation symmetry and comparison
+with larger cubes,
+\begin{equation}\label{eq:mono}
+ 0<F(D)\le \frac{|D|}{d^3} A_d,\qquad d=\min_i D_i,\qquad
+ \gamma_{a,b}:=\log\lambda_*-abP\ge0.
+\end{equation}
+For the last inequality send the axial period to infinity. Strict positivity
+at every finite size uses only $K>0$. In the rest of this section put
+$M=\sup A_n<\infty$. We use the exact one-coordinate extension
+\begin{equation}\label{eq:axis}
+ F(a,b,s)=s\gamma_{a,b}+\log\Tr B^s\quad(s>0,\ a,b\ \text{integers}).
+\end{equation}
+If $a,b,s$ are comparable to $r\to\infty$, \eqref{eq:mono} at an integer
+axial length gives $0\le\gamma_{a,b}\le C/r$. Rounding $s/2$ down gives
+$\Tr B^{s/2}\le C$. Consequently for every fixed $k\ge1$,
+\begin{equation}\label{eq:pure}
+          |\partial_s^k F(a,b,s)|\le C_k r^{-k}.
+\end{equation}
+Indeed, for $\epsilon=-\log\lambda$ and an eigenvalue $\lambda$ of $B$,
+$\epsilon^k e^{-s\epsilon/2}\le C_k r^{-k}$, and $\Tr B^s\ge1$.
+The constants may depend on a fixed compact range of scaled lengths.
+
+\begin{lem}[Interpolation]\label{lem:ext}
+There is a single smooth symmetric extension $\widetilde F$ agreeing with
+the lattice values at all sufficiently large integer triples such that
+$f_r(x)=\widetilde F(rx)$ is bounded in $C^3$ on compact positive boxes as
+$r\to\infty$. On lines with integer transverse periods, scaled axial
+derivatives of orders $0\le j\le 6$ differ from those of \eqref{eq:axis}
+by $O(r^{j-9})$.
+\end{lem}
+\begin{proof}
+In each coordinate take the degree-eight Lagrange interpolants on
+$p-4,\ldots,p+4$, $p$ integral. Blend them by a partition of unity formed
+by dividing translates of a smooth bump positive on $(-1,1)$ and zero
+elsewhere by their sum. Use this rule in tensor product, far enough from
+the origin that all nodes are available. It is cardinal at integers, reproduces
+polynomials through degree eight and uses finitely many local weights with
+bounded derivatives in lattice units. For a fixed evaluation point subtract
+the Taylor polynomial there from the single-axis transfer extension. At every
+node used, the remainder is $O(r^{-9})$ by \eqref{eq:pure}. The asserted
+errors follow by differentiating the weights. Interpolating last in the other
+two variables costs bounded factors, so all pure scaled derivatives through
+order six are bounded. Multiply by a smooth cutoff supported in a slightly
+larger positive box. By Plancherel and
+$1+|\xi|^{12}\le C(1+\sum_i|\xi_i|^{12})$, the $H^6(\R^3)$ norm is bounded.
+Sobolev embedding gives the claim. This construction does not assign a
+transfer matrix to a nonintegral section.
+\end{proof}
+
+\subsection{Following the diagonal}
+
+For the extension \eqref{eq:axis} at an integer box, let $S_i(D)$ be the
+entropy of $T^{D_i}/\Tr T^{D_i}$ in direction $i$. Differentiation gives
+\begin{equation}\label{eq:entropy}
+             S_i(D)=F(D)-D_i\partial_i F(D).
+\end{equation}
+The derivative is taken with the other two periods fixed. The bulk term
+and the Perron term both cancel. In particular $H_n$ is bounded.
+For $g(s)=\widetilde F(s,s,s)$, the lemma and permutation symmetry yield
+\[
+  g(n)=A_n,\qquad g'(n)=3(A_n-H_n)/n+O(n^{-9}),
+  \qquad g''(s)=O(s^{-2}).
+\]
+Taylor expansion proves \eqref{eq:step}. Expanding the denominator in the
+next difference gives
+\[
+ \frac{A_n}{n^3}-\frac{A_{n+1}}{(n+1)^3}
+       =\frac{3H_n}{n^4}+O(n^{-5}).
+\]
+Summation proves \eqref{eq:tail}. The weights have total mass $1+O(n^{-1})$,
+so convergence of $H_n$ suffices. Conversely for $1\le j\le n/8$,
+\[
+ |A_n-H_n|
+ \le \frac{n}{3j}|A_{n+j}-A_n|+C(j+1)/n.
+\]
+If $A_n$ converges, take $j=\lfloor\delta n\rfloor$, let $n\to\infty$ and
+then $\delta\downarrow0$. This proves the converse without interchanging a
+limit and a derivative.
+
+The same Taylor estimate at $n\pm j$ shows $H_n-A_n\to0$ on subsequences
+approaching either endpoint of the accumulation interval of $A_n$. For
+example, at the upper endpoint both differences have nonpositive upper
+limit. The two signs bound both signs of $A_n-H_n$ after division by
+$3\delta$. There is no such inference here for arbitrary subsequences.
+The bounded sequences $a+b\sin(\log n)$ and
+$a+b\sin(\log n)-(b/3)\cos(\log n)$ satisfy \eqref{eq:step} and
+\eqref{eq:tail}, yet can oscillate with both entries positive. This example
+concerns the difference relations alone.
+
+\subsection{A uniform entropy tail}
+
+List the eigenvalues $E_{j,n}$ of $L_n$ in increasing order, counting
+multiplicities, starting at $E_{1,n}=0$. For $0<s\le1$,
+\begin{equation}\label{eq:short}
+      \log\cZ_n(s)\le C_0/s^2,\qquad
+      \log j\le sE_{j,n}+C_0/s^2 .
+\end{equation}
+Indeed, if $sn\ge3$, round down to $d=\lfloor sn\rfloor$ and apply
+\eqref{eq:mono} to $F(n,n,d)$. Otherwise use the rank $2^{n^2}$. The
+second inequality counts the first $j$ terms. Taking
+$s=(2C_0/\log j)^{1/2}$ for large $j$ proves
+$E_{j,n}\ge c(\log j)^{3/2}$. For $R_N(t)=\sum_{j>N}e^{-tE_{j,n}}$ we have
+\[
+ R_N(t)\le e^{-tE_{N+1,n}/2}\cZ_n(t/2)
+\]
+when a tail is present. For $Z_N=\sum_{j\le N}e^{-E_{j,n}}$, the increase
+of the log normalizer is at most $R_N(1)/Z_N$. The mean energy only
+increases when the tail is restored, and the increase is at most
+$(2/e)R_N(1/2)/Z_N$ since $x e^{-x}\le (2/e)e^{-x/2}$. This proves
+\eqref{eq:rank} and completes Theorem~\ref{th:entropy}.
+
+The same argument works for sections of side lengths comparable to $n$
+with $L_n=-n\log B$, changing constants. For $t$ bounded away from zero,
+all tails with a fixed power of the energy inserted are uniformly summable,
+by spending a fraction of the time in the exponential. This controls
+entropy, for which mere convergence of probabilities would be insufficient.
+
+\section{Critical input statements}\label{sec:inputs}
+
+We now fix the infinite-volume critical coupling $\crit$ of the
+simple cubic model. Let $Q_r=[-r,r]^3\cap\Z^3$,
+$G(z)=\langle\sigma_0\sigma_z\rangle$ in the zero-field critical bulk,
+$\chi_r=\sum_{Q_r}G(z)$ and $a_r=\chi_r/r^3$. Let $\pi_+(r)$ be the
+central mean with plus spins on the inner boundary of $Q_r$. We use
+$X\asymp Y$ for two inequalities with fixed positive constants.
+The following list specifies the content used from the preprint
+\cite{H}, version 2. Its convergence proof is not re-established here.
+
+\paragraph{(L) Lattice bounds.}
+For some fixed $1<p_-<p_+<3/2$ and all integers $1\le r\le R$, we use
+\begin{equation}\label{eq:L}
+ G(z)\asymp a_{1+\|z\|_\infty},\qquad
+ c(R/r)^{p_-}\le a_r/a_R\le C(R/r)^{p_+},\qquad
+ \pi_+(r)^2\le C a_r .
+\end{equation}
+We also use the following separated-set estimate. If a set has diameter
+at most $C_1 r$ and distance at least $c_1 r$ from another, then for
+every pair of assignments $i,j$ on them
+\begin{equation}\label{eq:odds}
+       C^{-1}\le\frac{\PP(i,j)}{\PP(i)\PP(j)}\le C ,
+ \qquad C=C(c_1,C_1).
+\end{equation}
+This is required on the bulk lattice and its finite free subgraphs, uniformly
+under finitely supported real fields and consistent extra pins elsewhere.
+For \eqref{eq:L} see \cite[(3.9), (7.1), Theorem 14.8]{H}, and for
+\eqref{eq:odds} see \cite[Corollary 14.10, (14.21)]{H}. In particular the
+estimate applies to very rare assignments. For related arm estimates under
+a bubble bound see Li, Mei and Xia~\cite[Proposition 1.3]{LMX}.
+We do not use a numerical value of a critical exponent.
+
+\paragraph{(S) Screening.}
+In the infinite critical lattice, for bounded increasing local $V$ outside
+$Q_R$ define the oscillation
+\[
+ \Delta_h(V,Q_b)=\E_h[V\mid Q_b+]-\E_h[V\mid Q_b-],
+ \qquad 1\le b\le R.
+\]
+Observe spins in $Q_R$ through $Y_i=\sqrt{\tau_i}\sigma_i+W_i$ with independent
+standard normals and $\tau_i\ge1/\chi_\ell$, $\ell\ge1$. Starting at
+zero field, for each fixed $q>0$ we use
+\begin{equation}\label{eq:screen}
+ \E\Delta_Y(V,Q_b)\le
+ C_q\left(\frac{\max(b,\ell)}{R}\right)^q\Delta_0(V,Q_R),
+\end{equation}
+where the subscript $Y$ means the posterior field. This is the zero-prior-field
+case of \cite[Theorem 15.1, (15.1)]{H}. We recall the elementary comparison
+for additional readings below. We will apply \eqref{eq:screen} only in
+the original bulk geometry.
+
+\paragraph{(U) Bulk convergence.}
+Put $h(x)=e^{-|x|^2}$, $s_n^2=\Var\sum_z h(z/n)\sigma_z$ and $b_n=n^3/s_n$.
+We assume joint convergence in law of
+\begin{equation}\label{eq:U}
+                s_n^{-1}\sum_z f(z/n)\sigma_z
+                  \quad(f\in C_c^\infty(\R^3))
+\end{equation}
+for every finite list of tests. This is the opening assertion of
+\cite[Theorem 1.1, (1.1)]{H} restricted to integer scales and compact tests.
+Infinite volume is taken first. No assertion for periodic boundary
+conditions or for radial eigenstates is used. By \eqref{eq:L},
+$s_n^2\asymp n^3\chi_n$ and $b_n^2\asymp1/a_n$. For the lower bound restrict
+one spin to $Q_n$ and the displacement to $Q_n$. For the upper bound sum
+the Gaussian product over the first site and then sum displacements on
+dyadic shells, as in \cite[proof of Lemma 3.4]{H}.
+
+We use the Griffiths inequalities, positive association and the ferromagnetic
+lattice condition~\cite{GKS,FKG}, and the covariance comparison of
+Ding, Song and Sun~\cite[Corollary 1.3]{DSS}. At zero field we also use the
+Gaussian pairing upper bound for even spin moments~\cite{Newman}.
+It follows by bounding the correlation of $2k$ spins by the sum over
+partners of the first spin of the pair correlation times the correlation of
+the remaining spins, and iterating. This inequality also follows from
+current switching, by covering the event that the first source connects to
+some other source. Repetitions are allowed by cancelling equal spin pairs.
+
+\section{Uniform estimates for periodic boxes}\label{sec:finite}
+
+\subsection{Transferring conditional estimates to a chart}
+
+A chart is a region contained, with a positive margin in scaled units,
+in a cube that embeds without wrapping. All dimensions in this paragraph
+are of order $n$ and all positive scaled margins are fixed. In a fully
+periodic box, or on a cylinder with periodic transverse section, a pair of
+separated regions of bounded scaled diameter satisfies \eqref{eq:odds} under
+arbitrary additional fields and pins, with a constant depending on the
+geometry. To see this, cut the first region into a bounded number of patches.
+Enclose each in a nonwrapping cube whose boundary is separated from the
+patch and whose closure misses the second region. Conditional on this boundary
+the law inside is the free-graph specification with the given boundary spins.
+On the free graph \eqref{eq:odds} compares the probability of a patch
+assignment under any two boundary values within a fixed factor. The comparison
+survives averaging under different exterior laws. Condition successively
+on previously specified patches and multiply the bounds. This argument
+also proves that, on a single chart, the zero-field spin law and the bulk
+spin law have bounded density ratios in both directions.
+
+For later use, suppose a cube of radius $2r$ around $x$ embeds and
+$\|x-y\|_\infty\le r$. With $G_*$ the pair function of the zero-field box
+or stationary cylinder,
+\begin{equation}\label{eq:pair}
+             |G_*(x,y)-G(x-y)|\le \pi_+(r)^2.
+\end{equation}
+Both correlations dominate the free pair on the strict interior by Griffiths. Given the
+boundary, the conditional covariance is at most that free pair by
+\cite{DSS}, and the absolute conditional means are at most $\pi_+(r)$
+by monotonicity. The same mean bound holds given arbitrary spin observations
+at distance at least $r$, by conditioning first on the surrounding surface.
+
+\subsection{The Perron chain and the upper bound}
+
+Let $v$ be the positive unit Perron vector, $\mu(i)=v(i)^2$ and
+$\Kop(i,j)=B(i,j)v(j)/v(i)$. The stationary reversible chain with this
+transition is the infinite cylinder law, obtained by sending the time period
+to infinity at fixed section. Its transition operator on $L^2(\mu)$ is
+unitarily equivalent to $B$. We use this identification throughout.
+For transverse dimensions comparable to $n$ and any integer $d\ge\delta n$,
+\begin{equation}\label{eq:minor}
+      C_\delta^{-1}\le\Kop^d(i,j)/\mu(j)\le C_\delta .
+\end{equation}
+At $d=\lceil\delta n\rceil$ apply the chart argument to two whole slices,
+first on a sufficiently long torus and then in the cylinder limit.
+Further steps preserve the bounds. In particular $\Tr B^d\le C_\delta$ by
+summing the diagonal. Subtracting $C_1^{-1}$ times the stationary projection
+from $\Kop^n$ leaves a multiple of a Markov operator preserving $\mu$.
+Its contraction on $L^2(\mu)$ gives a uniform gap
+\begin{equation}\label{eq:gap}
+              -n\log\lambda_2(B)\ge c_*>0.
+\end{equation}
+
+Write $D^{(i)}$ for doubling side $i$, and
+$\delta_i(D)=2F(D)-F(D^{(i)})$. For $d=D_i$, the exact formula is
+\begin{equation}\label{eq:double}
+ \delta_i(D)=2\log\Tr B^d-\log\Tr B^{2d}\ \in [0,2\log\Tr B^d].
+\end{equation}
+For comparable sides it is uniformly bounded. Doubling the three axes in
+turn gives, with $D'=D^{(1)}$ and $D''=(D')^{(2)}$,
+\begin{equation}\label{eq:dilation}
+ 8F(D)-F(2D)=4\delta_1(D)+2\delta_2(D')+\delta_3(D'')=:\Delta(D).
+\end{equation}
+Divide by eight and iterate. The residual $8^{-k}F(2^kD)$ tends to zero
+by the pressure limit. Hence $A_n$ is uniformly bounded, and
+\eqref{eq:mono} proves the upper half of \eqref{eq:film}.
+
+\subsection{The lower bound from information between planes}
+
+We give the argument at arbitrary thickness because the most elongated
+competitors in \eqref{eq:finite} need a bound uniform in the aspect ratio.
+Take a stationary cylinder of section $L\times L$ with layer process
+$\Sigma_j$. For a positive integer $s$, Jensen's inequality for the logarithm
+bounds Shannon mutual information in nats by the log of a power trace,
+\begin{equation}\label{eq:MI}
+ I(\Sigma_0;\Sigma_s)\le
+ \log\sum_{i,j}\mu(i)\mu(j)
+       \left(\frac{\Kop^s(i,j)}{\mu(j)}\right)^2=\log\Tr B^{2s}.
+\end{equation}
+Here the expectation of the log likelihood ratio is taken under the joint
+law. The square in the sum comes from changing it to the product law.
+
+Fix a large integer $K_0$ and take $L\ge16K_0s$. For aligned squares of side
+$s$ on the two layers let $X,Y$ be their spin sums divided by $s^2\sqrt{a_s}$.
+Uniformly for $K_0$ sufficiently large,
+\[
+  \E XY\ge c_0,\qquad
+  \E X^2+\E Y^2+\E X^4+\E Y^4\le C_0 .
+\]
+Indeed cross pairs are at least $c a_s-Ca_{K_0s}$ by \eqref{eq:pair}.
+For the variance, at distance $i$ in the plane there are $O(i+1)$ sites
+per starting site. Sum the upper bound in \eqref{eq:L} with $p_+<2$ and
+the error from \eqref{eq:pair}. The fourth moment follows by pairing.
+
+If $\mathcal A$ reveals spins at distance at least $K_0s$ from both
+squares, each conditional mean in absolute value is at most
+$\pi_+(K_0s)/\sqrt{a_s}\le C K_0^{-p_-/2}$. Fix $K_0$ so large that
+$\E\Cov(X,Y\mid\mathcal A)\ge c_0/2$. Clip both variables to $[-J,J]$
+with $J$ large and fixed. Their $L^2$ errors are $O(J^{-1})$ by the fourth
+moment estimate. Since complementary conditional projections are contractions,
+the expected conditional covariance after clipping is at least $c_0/4$.
+
+Place $m\ge c(L/s)^2$ such pairs of squares with mutual transverse
+clearance at least $K_0s$, for instance on a grid of step $2K_0s$.
+Write $U_i,V_i$ for the two spin vectors of pair $i$ and
+$\mathcal A_i=\sigma(U_1,\ldots,U_{i-1})$. Data processing and the chain
+rule give
+\[
+ I(\Sigma_0;\Sigma_s)\ge\sum_{i=1}^m I(U_i;V_i\mid\mathcal A_i)
+                         \ge c m .
+\]
+For the last step compare the conditional joint law with the product of
+its conditional marginals. Their total variation distance dominates the
+absolute clipped covariance divided by $2J^2$. Pinsker's inequality
+and Jensen's inequality now give the fixed lower bound for each term.
+
+Take $s=\lceil d/2\rceil$ for any integer $d\ge3$. Since $B$ has eigenvalues
+in $(0,1]$, \eqref{eq:MI} implies
+$F(L,L,d)\ge\log\Tr B^d\ge c (L/d)^2$ for $L$ sufficiently large compared
+with $d$. From any pair of transverse lengths increase both to such an $L$
+at least as large as both. Per-site pressure can only decrease, proving
+the lower half of \eqref{eq:film}. No uniqueness or screening assertion
+entered the argument.
+
+
+\subsection{How many levels remain in each sector?}
+
+For fixed positive integers $a,b$ and section $an\times bn$, put $E_{j,n}^\pm$ in increasing order
+in the two spin-reversal sectors of $-n\log B$, counting multiplicities.
+We use $+$ for even functions. The following result prevents even a fixed
+high index from escaping to infinite energy as the mesh tends to zero.
+
+\begin{lem}\label{lem:count}
+Under \textup{(L)}, in either sector, except for $E_{1,n}^+=0$,
+\[
+               E_{j,n}^\pm\asymp_{a,b}(1+\log j)^{3/2}
+\]
+for all available indices.
+\end{lem}
+\begin{proof}
+The lower bound follows from \eqref{eq:short} and \eqref{eq:gap}. For the
+opposite direction we first split the short-time trace. Write
+$Z_\pm(d)=\Tr_\pm B^d$, $w_\pm=Z_\pm(d)/\Tr B^d$. For $d_0\le d\le n$ take
+$s=\lfloor d/(8K_0)\rfloor$, with $d_0$ sufficiently large.
+In the periodic box of length $d$ use the clipped square observable of the
+preceding proof as a diagonal operator $A$ on one layer. The same moment
+and pair bounds apply since the required cubes fit. By spin symmetry its
+mean is zero, and the two squares at separation $s$ give
+\[
+ c\le\frac{\Tr(A B^s A B^{d-s})}{\Tr B^d}
+ \le J^2\big(w_+^{1-\theta}w_-^\theta+
+                w_-^{1-\theta}w_+^\theta\big),\qquad \theta=s/d .
+\]
+Indeed $A$ exchanges parities. In an eigenbasis apply H\"older with weights
+$|A_{ij}|^2$ to the powers $\lambda_i^{d-s}\lambda_j^s$ in each cross term.
+Each row and column sum of the weights is at most $J^2$. Since $\theta$
+stays away from zero and one, both sector fractions are bounded below.
+
+By \eqref{eq:film}, $\log\Tr B^d=F(an,bn,d)-d\gamma_{an,bn}
+\ge c(n/d)^2-Cd/n$. Hence for some fixed small $\delta>0$,
+\[
+        c_1(n/d)^2\le\log Z_\pm(d)\le C_1(n/d)^2
+                     \qquad(d_0\le d\le\delta n).
+\]
+For $E_0\le E\le n^3$, let $d$ be $M n E^{-1/3}$ rounded up to an even
+integer. Take $M$ large, then $E_0$ large, so both $d/2,d$ are in this range.
+The part of $Z_\pm(d)$ above energy $E$ is at most
+\[
+ e^{-dE/(2n)}Z_\pm(d/2)
+       \le\exp\{(-M/2+4C_1/M^2)E^{2/3}\}\le1 .
+\]
+Each retained weight is at most one and $d\le 2M n E^{-1/3}$.
+Thus the number of levels up to $E$ is at least
+$\exp(c_2 E^{2/3})$ after increasing $E_0$ and reducing $c_2$.
+Invert this estimate for $\log j\le c_2 n^2$. For larger indices use
+$\|{-n\log B}\|\le C n^3$, since the crossing matrix has condition number
+$(\coth K)^{ab n^2}$ and the diagonal factors have log condition numbers
+$O(n^2)$. Finitely many small sections are covered by adjusting constants.
+\end{proof}
+
+\section{What a noisy spin observation retains}\label{sec:noise}
+
+The rest of the proof of Theorem~\ref{th:main} must identify the spectrum.
+Weak convergence of observed fields alone can miss entire energy levels.
+For example, tensor a reversible chain with an independent symmetric
+two-state chain having second eigenvalue $e^{-a/n}$, $a>0$. Observing
+only the first component preserves its laws while duplicating the spectrum
+with a shift $a$. The additional binary entropy at time one is strictly
+positive. We first prove a compactness result for noisy measurements and
+then use screening to rule out this loss for the Ising transfer.
+
+\subsection{The field and its covariance}
+
+Work in the bulk on a bounded window or on a fixed rectangular torus of
+positive integer periods with mesh $1/n$. Use the value $b_n\sigma_z$ on
+the cell centred at $z/n$ and denote this field by $\varphi_n$.
+Write $\varphi_n(f)=\int f\varphi_n$. In either geometry the covariance
+kernel satisfies, for almost every pair,
+\begin{equation}\label{eq:covbound}
+   0\le K_n(x,y)=\E\varphi_n(x)\varphi_n(y)
+                     \le C\,\mathrm{dist}(x,y)^{-p_+}.
+\end{equation}
+Use \eqref{eq:pair} inside charts of a small fixed radius. At macroscopic
+separation condition on the exteriors of disjoint cubes around the two
+sites. The two interiors become independent and the conditional means are
+$O(\sqrt{a_n})$. In the same or adjacent cells use $b_n^2\le Cn^{p_+}$.
+The integral operator bound from \eqref{eq:covbound} and the pairing
+inequality give $\|\varphi_n(f)\|_q\le C_q\|f\|_2$ for each finite $q\ge1$
+on a fixed window. In particular \eqref{eq:U} is equivalent to convergence
+on smooth compact tests for the cell fields, by approximating $f$ by its
+sampled step function. Moving tests converging in $L^2$ are allowed.
+For laws of fields we may work on countable dense lists of test integrals,
+using these bounds for extension and diagonal subsequence selection.
+
+\begin{lem}\label{lem:pair}
+The kernels $K_n$ are relatively compact in $L^2$ of the product window.
+\end{lem}
+\begin{proof}
+For a torus, exclude pairs with a coordinate tied modulo the period, and
+work first where every circular coordinate separation exceeds $\eta>0$.
+For any chosen transfer axis of lattice length $l$ the spin pair is
+\[
+ b_n^2\,\frac{\Tr(V_i B^d V_j B^{l-d})}{\Tr B^l},
+\]
+where $d$ is the axial separation and $V_i,V_j$ multiply by the indicated
+slice spins. With $k=\lfloor\eta n/10\rfloor$, the absolute entries of
+$B^k V_i B^k$ are bounded by $C_\eta\sqrt{a_n}$ times the corresponding
+entries of $B^{2k}$. Indeed the quotient is a conditional mean given the
+end layers, so a smaller embedded cube and \eqref{eq:L} apply. The same
+bound holds in operator norm since $B^{2k}$ is entrywise positive with norm
+one. Reserve these factors around both spins. One remaining power has bounded
+trace norm by \eqref{eq:minor}. Changing the other power by one step costs
+$O_\eta(n^{-1})$ in operator norm since
+$\sup_{0\le x\le1}x^m(1-x)\le1/(m+1)$. Change the two powers successively,
+interchanging their roles. The denominator is at least one. Thus a one-cell
+step changes the normalized kernel by $O_\eta(n^{-1})$ in any direction.
+
+For the bulk, fix an axis and take the infinite time limit at each
+transverse size before sending the transverse periods to infinity. The pair becomes
+$b_n^2\langle v,V_i B^d V_j v\rangle$. Since $B^k v=v$, both insertions
+can again be sandwiched, leaving just one power to change. The estimate
+is uniform in sufficiently large transverse size. The cylinder law tends
+locally to the bulk law by conditioning on a growing cube, since the
+plus and minus means coalesce by \eqref{eq:L} and monotone coupling.
+ 
+The mesh bounds yield subsequential convergence away from coordinate ties
+by finite nets and a diagonal argument. Ties have measure zero, and
+$2p_+<3$ gives an integrable majorant for the squares in \eqref{eq:covbound}.
+\end{proof}
+
+\subsection{Compactness of observation densities}
+
+Let $W$ be independent real white noise on the window, understood through
+its coordinates in an orthonormal basis. For a fixed bounded measurable
+function $q$ let $u=q\varphi_n$. The law of $Y=W+u$ with a real spin
+weight $V$ has density relative to the noise law $\gamma$ given by
+\[
+     \mathcal L_n(V)=\E_{\rm spin} V
+              \exp\{W(u)-\|u\|_2^2/2\}.
+\]
+At fixed mesh the signals lie
+in a finite-dimensional space.
+
+\begin{lem}\label{lem:like}
+For $|V|\le1$ the densities are relatively compact in $L^2(\gamma)$,
+uniformly over the weights. Along a convergent field subsequence, fixed
+bounded continuous functions $V$ of finitely many test integrals give
+convergent densities determined by that field law.
+\end{lem}
+\begin{proof}
+For an independent copy $u'$ write $A=\langle u,u'\rangle$.
+First $\sup_n\E e^{t|A|}<\infty$ for every fixed $t>0$.
+On a small cube $D$ of side $l$ the overlap $A_D$ has, for even $j$,
+\[
+ \E|A_D|^j=\|\E(u\one_D)^{\otimes j}\|_2^2
+ \le [(j-1)!!]^2(C l^{3-p_+})^j .
+\]
+Indeed the pairing bound gives a sum of products, each involving disjoint
+pairs, and $\|K_n\|_{L^2(D^2)}\le C l^{3-p_+}$. Hence
+$\|A_D\|_j\le Cj l^{3-p_+}$ also for other integer $j$ by rounding up.
+Take a grid of reciprocal even side denominator, with $l$ so small that
+the exponential series at $8t$ is uniformly bounded on each cube. Colour
+the grid by coordinate parities. Same-colour cubes are separated, including
+across periodic seams. For all sufficiently fine meshes their joint spin
+law is bounded by a fixed multiple of the product law by successive uses
+of \eqref{eq:odds} in both copies. Apply H\"older across the eight colours.
+The finitely many coarser meshes are harmless.
+
+Let $P_k$ project onto the first $k$ noise coordinates and
+$A_k=\langle P_k u,P_k u'\rangle$. By Lemma~\ref{lem:pair},
+\[
+ \E(A-A_k)^2
+   =\|(I-P_k)\E(u\otimes u)(I-P_k)\|_{\rm HS}^2\longrightarrow0
+\]
+uniformly in $n$. Indeed multiplication by $q$ preserves relative compactness,
+and the projections converge strongly. Gaussian integration and projection
+of the likelihood with signal $\sqrt t\,u$ give
+$\E e^{t A_k}\le\E e^{t A}$ for $t>0$, by $L^2$ contraction. Thus
+$e^{A_k}-e^A\to0$ in $L^1$ uniformly. The squared error of projecting
+$\mathcal L_n(V)$ onto the first $k$ readings is
+$\E[VV'(e^A-e^{A_k})]$, uniformly small. In these $k$ coordinates the
+Hermite tail above degree $m$ has squared norm at most
+$4^{-m}\E e^{4A_k}$, since doubling the signal multiplies degree $j$ by
+$2^j$ in the Gaussian exponential generating function. This gives uniform
+approximation by bounded sets in finite dimensions. Finally, expectations
+against continuous bounded functions of finitely many readings identify
+each limiting density for the stated fixed weights, by joint convergence
+with independent noise.
+\end{proof}
+
+We will use a consequence that avoids any lower bound on a density. If
+$p=\mathcal L_n(1)$, $q_0=\mathcal L_n(V)$ with $|V|\le M$ and $p',q_0'$ are their
+conditional expectations on a finite partition of the readings, then
+\begin{equation}\label{eq:posterior}
+  \int |q_0/p-q_0'/p'|p\dd\gamma
+        \le \|q_0-q_0'\|_1+M\|p-p'\|_1 .
+\end{equation}
+Define ratios as zero at zero denominators. Take increasing finite
+partitions by intervals on smooth coordinates generating the noise sigma
+field. Compactness makes the right side small uniformly. The posterior
+means are bounded, so the approximation holds in $L^2(p\dd\gamma)$ as well.
+
+\section{From the bulk to a periodic field}\label{sec:torus}
+
+\begin{prop}\label{prop:lift}
+Under \textup{(L)} and \textup{(S)}, two mesh subsequences with the same
+limiting bulk law have the same limiting spin field on each torus of fixed
+positive integer periods. In particular \textup{(U)} gives full convergence.
+\end{prop}
+
+\subsection{Equivalence of candidate laws}
+
+Take further subsequences on which the torus fields converge to laws
+$\alpha,\beta$. We first prove $C^{-1}\alpha\le\beta\le C\alpha$.
+For fixed $t>0$ observe $W+\sqrt t\,\varphi_n$ and partition the torus into
+small fixed rectangular pieces. For each piece $U$, divide its predecessors
+into nearby pieces with union $V$ and distant ones with union $R$. Choose
+the mesh of this partition and the distance cutoff so that $V\cup U$ lies
+in one chart and $R$ is a positive distance from $U$. Write $p_S$ for the
+marginal density of the readings in $S$ relative to white noise there, and
+$g_S$ for the corresponding bulk density in a common lift of the chart.
+Juxtaposition of sets means union. Then
+\begin{equation}\label{eq:glue}
+        p_{VRU}g_V\asymp p_{VR}g_{VU}
+\end{equation}
+with constants independent of $n,t$. Indeed, given the readings on $V$
+the posterior spin law has only additional real site fields. Even if a cell
+is cut by $V$, the quadratic term in the likelihood is independent of its
+spin. Apply the separated ratio bound to $U,R$ under this posterior and
+integrate the remaining independent noises. This gives the relation with
+$p_V,p_{VU}$ in place of the two bulk densities. The chart comparison
+then gives \eqref{eq:glue}. A lift across a seam translates pieces by
+integer periods, compatible with the mesh.
+
+At fixed $t$, Lemma~\ref{lem:like} gives common limiting bulk densities
+and convergence of the torus densities on each subsequence. Pass to
+\eqref{eq:glue} almost everywhere after extraction for the finite list.
+Where the limiting $g_V$ vanishes so does $p_V$ by chart comparison, hence
+both relevant joint densities vanish almost everywhere over this set.
+Else divide by $g_V$ and proceed inductively over the pieces. The two full
+observation laws have bounded ratios independent of $t$. Divide by $\sqrt t$
+and send $t$ to infinity on each finite list of coordinates. The measure
+inequalities pass to weak limits and then to the generated sigma field.
+
+\subsection{One common approximation for a block update}
+
+We detail the conditioning argument, since weak convergence by itself does
+not pass through a conditional expectation. We use the following observation
+from \cite[(15.2)]{H}. For an increasing test, more independent site
+readings can only decrease the \emph{expected} oscillation between pinning
+a patch plus and minus. Indeed the plus-pinned posterior mean is increasing
+in the readings by association. Their law under plus pins dominates the
+unconditional law by monotone coupling with the same noises. Averaging the
+posterior under the latter therefore gives at most the prior plus-pinned
+mean. Reverse this for minus pins. The argument also holds conditionally,
+for additional exact reveals off the patch and for increased precision
+by independent increments.
+
+Choose finitely many chart centres and radii in $(\rho,2\rho)$ so small
+that each cube with a collar fits in one chart. Centres may be rounded to
+the nearest site. In a bulk lift at a given centre let $P_{b,n}$ condition
+on all spins at lattice radii at least $\lfloor bn\rfloor$ in maximum norm.
+For a bounded increasing Lipschitz function $V$ of integrals against nonnegative
+smooth test functions, the functions
+\[
+                 e_n(b)=\|P_{b,n}V\|_2^2
+\]
+are bounded and nonincreasing. Use countably many tests dense on rational
+interior boxes, including products of nonnegative increasing piecewise
+linear ramps with rational parameters. By Helly selection on both
+subsequences and diagonal extraction we can choose one common continuity
+radius $b$ per centre for all limiting functions. We use the tests with
+support strictly inside the chosen cube. Their linear span suffices for
+bounded continuous cylinder approximation in $L^2$. Split signed tests into
+differences of nonnegative tests with smooth cutoffs, truncate the coordinate
+range and use products of piecewise linear hats, each a difference of ramps.
+
+We claim that $P_{b,n}V$ is approximable to arbitrary accuracy in bulk
+$L^2$ in limsup on \emph{both} subsequences by the same bounded Lipschitz
+function of exterior test integrals in the chart. Fix a small $\alpha_0>0$
+such that $b+\alpha_0$ is also a common continuity radius. Let $O$ be the
+spin exterior at this larger radius. Observe $Y=W+\sqrt t\,\varphi_n$ on
+the collar between $b+\alpha_0/3$ and $b+2\alpha_0$. Keep this continuum collar fixed about the unrounded centre. Only lattice boundaries are rounded. It contains the
+innermost layer of $O$ and uses only $b$-exterior spins for large $n$.
+
+Given $Y$, revealing $O$ affects the interior only through that layer by
+the nearest-neighbour property. Reveal it in $O(\theta^{-2})$ disjoint
+patches of diameter at most $m=\lfloor\theta n\rfloor$. Each increment of
+the conditional mean is bounded by the oscillation at the patch with earlier
+pins. Average out those pins \emph{before} enlarging the patch to a cube of
+radius $m$, by the preceding comparison and monotonicity in the pinned set.
+About its centre a cube of radius $R=\lfloor\alpha_0 n/8\rfloor$ lies inside
+the collar. Full cells there have sufficient one-site precision
+$t b_n^2/n^3\asymp t/\chi_n$. At fixed small $\theta$, choose $t$ large
+enough that this is at least $1/\chi_m$, using \eqref{eq:L}. Discard further
+readings by the same comparison and apply \eqref{eq:screen} with $\ell=m$.
+For any $q>2$ this proves
+\[
+ \E|\E[V\mid Y,O]-\E[V\mid Y]|
+     \le C_{\alpha_0,q}\|V\|_\infty\theta^{q-2}.
+\]
+Boundedness gives a small $L^2$ error. Because $Y$ uses only the smaller
+cube's exterior and independent noise, and $(Y,O)$ includes $O$,
+\begin{align*}
+ \|P_{b,n}V-\E[V\mid Y]\|_2^2
+  &=e_n(b)-\|\E[V\mid Y]\|_2^2\\
+  &\le e_n(b)-e_n(b+\alpha_0)+o_{\theta\downarrow0}(1)
+\end{align*}
+uniformly at large $n$ for fixed $\alpha_0$. First take $\alpha_0$ small
+by continuity, then $\theta$ small and $t$ large but fixed.
+
+At this fixed precision, the numerator and denominator densities of the
+posterior converge in $L^1(\gamma)$ to the same pair on both subsequences.
+Approximate their limiting ratio by a bounded Lipschitz function of
+finitely many smooth collar readings, in $L^1$ of the limiting data law.
+The error passes to the mesh by taking the $L^1$ norm of the numerator
+minus this function times the denominator, and boundedness upgrades the
+approximation to $L^2$. Integrate out the noise at fixed spins and use
+Jensen's inequality. This proves the claim. On the torus, updating the
+strict interior from its conditional law uses exactly the same function of
+the boundary spins. The error involves only the boundary and the exterior
+collar. Chart comparison transfers the approximation. Centre rounding is
+harmless by the test norm bound.
+
+\subsection{A contracting sweep}
+
+Take $J$ centres whose cubes of radius $\rho/3$ cover the torus and use
+the preceding radii. Let $S_n$ be one sweep of these $J$ conditional
+resamplings, acting on functions, and $\nu_n$ the torus law.
+For every fixed $k$ and bounded Lipschitz cylinder $f$, $S_n^k f$ can be
+approximated in $L^2(\nu_n)$ on both subsequences by the same bounded
+Lipschitz cylinder to any prescribed accuracy in limsup. For one update,
+cut out thin strips along its boundary in the tests, with small $L^2$
+cost by \eqref{eq:covbound}. Split the remaining tests into inside and
+outside parts. Approximate by sums of products as above, and apply the
+common approximation to the inside factors. For a fixed word of updates
+iterate backwards using $L^2$ contraction.
+
+A sweep couples any two initial configurations with probability of complete
+agreement at least $\eta>0$ independent of $n$. Suppose they currently
+agree on $A$. At the next interior $B_0$ seek agreement on
+\[
+                  B_0^-\ \cup\ (A^-\cap B_0),
+\]
+where the superscript removes a margin of $\lceil \rho n/(10J)\rceil$
+lattice steps. These sites are separated by that margin from every boundary
+site at which the copies might disagree. Pin the common boundary values.
+By \eqref{eq:odds} on the free block including its boundary, the
+probabilities of every target assignment under the two remaining boundary
+conditions have bounded ratio. Couple the target with the resulting fixed
+overlap probability and complete each sample conditionally. Success gives
+agreement on $A^-\cup B_0^-$. After $J$ successes every centre retains its
+covering core. Thus
+\[
+   \|S_n^k f-\nu_n f\|_\infty\le 2\|f\|_\infty(1-\eta)^k .
+\]
+If $g$ is the common approximation at tolerance $\eps$, its $L^2$ distances
+from the constants $\alpha f,\beta f$ in their respective limiting laws are
+at most $\eps+2\|f\|_\infty(1-\eta)^k$. Bounded ratios between $\alpha$
+and $\beta$ let us take both distances in the same law at fixed cost.
+Let $\eps\downarrow0$ and $k\to\infty$. This proves $\alpha f=\beta f$
+and Proposition~\ref{prop:lift}.
+
+\section{Stationary cylinders and complete energy bands}\label{sec:bands}
+
+Fix the section $an\times bn$ for positive integers $a,b$. Work along
+a subsequence with a limiting bulk law, under (L) and (S).
+For the stationary chain of Section~\ref{sec:finite}, write
+$E_{j,n}$ for the ordered eigenvalues of $-n\log\Kop$ and $\psi_{j,n}$
+for real orthonormal eigenfunctions chosen with definite spin parity.
+On $r$ steps the torus of circumference $Jn>r$ has density
+\[
+       \frac{\Kop^{Jn-r}(i_r,i_0)}
+             {\mu(i_0)\Tr B^{Jn}}
+\]
+relative to the stationary path law. Expand
+$\Kop^d(i,j)/\mu(j)=\sum_k e^{-d E_{k,n}/n}\psi_{k,n}(i)\psi_{k,n}(j)$.
+The $L^1$ difference from one is at most
+$2\sum_{k>1}e^{-(J-r/n)E_{k,n}}$, by Cauchy--Schwarz at the stationary
+endpoints and the bound on the normalizing trace. By \eqref{eq:gap} and
+\eqref{eq:short} this tends to zero exponentially as $J-r/n\to\infty$,
+uniformly in $n$. First take the mesh limit for fixed integer $J$ using
+Proposition~\ref{prop:lift}, then send $J\to\infty$. This gives a unique
+stationary cylinder field for the chosen bulk limit. Reflection and
+translation invariance in time pass by rounding translations and using
+the uniform test bound.
+
+\begin{lem}[Observability in path norm]\label{lem:band}
+For $M,w,\eps>0$ there is a finite list of bounded Lipschitz functions
+of smooth test integrals inside $0<t<w$ such that every real unit vector
+$f$ in the energy band $[0,M]$ satisfies
+\begin{equation}\label{eq:observe}
+ \left\| f(\Sigma_0)-\sum_i a_i F_i(\varphi_n)\right\|_{L^2(\mathrm{path})}
+                \le\eps
+\end{equation}
+for all sufficiently large $n$, with coefficients bounded uniformly in
+$n,f$. The list is fixed while the coefficients may vary.
+\end{lem}
+
+\begin{proof}
+\emph{Reduction to increasing functions.}
+Write $f=\Kop^n g$, $\|g\|_2\le e^M$, and
+$r_x(i)=\Kop^n(i,x)/\mu(x)$. By \eqref{eq:minor}, $r_x(i)$ is bounded
+above and below. For $i'\ge i$, $r_x(i')/r_x(i)$ increases in $x$.
+Indeed the two-layer distribution is log-supermodular by the
+ferromagnetic lattice condition and marginalization, first on the torus
+and then in the stationary limit. Equivalently, change the first layer
+one spin at a time and use monotonicity of its conditional odds given the
+second layer. The extreme ratios are at the all-minus and all-plus columns
+and bracket one by normalization. Thus for $Z(i)=r_+(i)-r_-(i)$,
+\[
+        |r_x(i')-r_x(i)|\le C[Z(i')-Z(i)] .
+\]
+To see the bound, multiply the distance of the ratio from one by the
+upper bound on $r_x(i)$, and use the lower bound at each extreme column.
+Integrating against $|g|\mu$ shows that $C e^M Z\pm f$ are increasing.
+All these functions are uniformly bounded by \eqref{eq:minor}. Hence the
+whole real unit ball of the band is represented by differences of bounded
+increasing functions with a common bound.
+
+\emph{Screening in the cylinder.}
+Fix $0<\tau<w$, $d=\lfloor\tau n\rfloor$, and observe
+$Y=W+\sqrt t\,\varphi_n$ in a band strictly inside $(\tau/3,2\tau/3)$
+containing a neighbourhood of the middle slice. For increasing functions
+$V,U$ bounded by one on layers $0,d$, respectively, we claim
+\begin{equation}\label{eq:mix}
+ \lim_{t\to\infty}\limsup_{n\to\infty}\ 
+        \sup_{V,U}\E|\Cov(V,U\mid Y)|=0 .
+\end{equation}
+We justify carefully the change of geometry in this step.
+
+Consider a patch on the middle slice inside a cube $B_0=Q_m$ of radius
+$m=\lfloor\theta n\rfloor$, recentering coordinates. Take $R=\lfloor c n\rfloor$
+with $c>0$ small depending on $\tau,a,b$, so $Q_{2R}$ fits in the observed
+band and a chart. By the comparison for additional readings it suffices
+to bound the expected oscillation of $V$ for retained data $Y'$ on $Q_R$
+at precision $1/\chi_m$, available for large fixed $t$ depending on $\theta$.
+Let $S=\partial Q_{2R}$, let $\nu$ be the bulk law, and use the increasing
+bulk observable
+\[
+              U_*=\frac{\one_{\{S+\}}}{\nu(S+)}
+                    -\frac{\one_{\{S-\}}}{\nu(S-)} .
+\]
+Although its supremum need not be uniform, $\Delta_0(U_*,Q_R)\le C$ by
+\eqref{eq:odds}. Therefore \eqref{eq:screen} gives
+$\E_\nu\Delta_{Y'}(U_*,B_0)\le C_q(m/R)^q$.
+
+For fixed $Y'$ let $q_\pm(s)=\nu(S=s\mid Y',B_0\pm)$.
+The ratios $q_\pm(s)/\nu(S=s)$ are bounded above and below by averaging
+over the spins of $Q_R$ in \eqref{eq:odds}. The likelihood ratio $q_+/q_-$
+is increasing by the same lattice condition used above. It brackets one
+at its extremes. The difference of the normalized plus-shell probabilities
+and the reversed difference for the minus shell sum to
+$\Delta_{Y'}(U_*,B_0)$. The lower bounds on both normalized probabilities
+therefore bound the oscillation of $\log(q_+/q_-)$ by
+$C\Delta_{Y'}(U_*,B_0)$.
+In passing to the cylinder, both shell probabilities are reweighted by
+the same strictly positive function of $s$ and separately normalized,
+because the conditional interior given $S$ is identical. The log
+oscillation is unchanged. It bounds the total variation up to a fixed
+factor, since the likelihood ratio brackets one and the log range is
+bounded. Conditioning the exterior on $S$ thus bounds the oscillation of
+the remote mean of $V$. Finally the law of $Y'$ in the cylinder is bounded
+by a constant times its bulk law by chart comparison. We have proved
+\[
+                   \E\Delta_Y(V,B_0)\le C_q(m/R)^q .
+\]
+
+Reveal the middle slice in $O(\theta^{-2})$ disjoint patches. At fixed $Y$
+the two ends are independent given this slice, since the posterior adds
+only site fields. Conditional covariance is the sum of the expected products
+of the two martingale increments at each reveal. One increment is bounded
+by two. Bound the other by the oscillation on its patch, average earlier
+pins out and then enlarge to $B_0$ as in the proof of
+Proposition~\ref{prop:lift}. The resulting bound is $C_{\tau,q}\theta^{q-2}$
+for $q>2$. This proves \eqref{eq:mix}. By the increasing decomposition it
+also applies, at fixed $M$, to the same band vector at both ends.
+
+\emph{Approximation by a finite list.}
+For $u(Y)=\E[f(\Sigma_d)\mid Y]$, \eqref{eq:mix} and the lower bound
+$\langle f,\Kop^d f\rangle\ge e^{-\tau M}$ give
+\[
+       \|f(\Sigma_0)-u(Y)\|_2^2\le 2(1-e^{-\tau M}+\eta)
+\]
+for any $\eta>0$ and sufficiently large fixed precision and large $n$.
+Indeed $\E f(\Sigma_0)u(Y)$ differs from the two-end correlation by at
+most $\eta$ and $\|u\|_2\le1$. Choose $\tau$ small first.
+
+At this fixed precision the signed and unsigned reading densities are
+relatively compact as in Lemma~\ref{lem:like}. On the interval of interest
+the stationary path law is a bounded reweighting of a periodic law of
+fixed integer circumference larger than $\tau+2$, by \eqref{eq:minor}
+and the path density at the start of this section. The weight $f(\Sigma_d)$
+is uniformly bounded. Apply \eqref{eq:posterior}. The posterior can be
+approximated by a fixed finite list of bin indicators with bounded
+coefficients. Approximate each indicator in $L^4(\gamma)$ by bounded
+Lipschitz functions of the same smooth readings. The uniform $L^2(\gamma)$
+bound on data densities makes the errors small in the actual path and
+noise $L^2$ norm. Integrating out the independent noise by Jensen gives
+\eqref{eq:observe}. This last step retains the path norm before any
+projection onto the initial layer.
+\end{proof}
+
+\section{Recovering multiplicities from two slabs}\label{sec:tables}
+
+Take a left slab $(-w,0)$ and a right slab $(t,t+w)$, $t>0$, read in
+outward time coordinates. Use the same finite partition on each, formed
+by binning smooth test integrals with thresholds having zero limiting
+marginal mass. Make it invariant under spin reversal by symmetric refinement.
+Use a central bin containing zero and assign both endpoints at $\pm a$ to
+the interval nearer zero. Thus reversal permutes bins even if a threshold
+has positive probability on a finite mesh.
+Let $p_i$ be the bin masses and $p_{ij}$ the joint table. Form
+\begin{equation}\label{eq:table}
+                  M_{ij}=\frac{p_{ij}}{\sqrt{p_i p_j}},
+\end{equation}
+setting rows and columns of null bins to zero.
+
+\begin{prop}\label{prop:recover}
+Under \textup{(L)} and \textup{(S)}, a limiting bulk law determines the
+ordered limiting positive-time transfer weights in each parity sector.
+For a nested generating sequence of the above partitions the ordered
+eigenvalues of the limiting tables increase to these weights, with
+multiplicities and zero padding.
+\end{prop}
+\begin{proof}
+Use the mesh gap $d=\lfloor nt\rfloor$ and define $V_n$ from Euclidean
+bin coordinates into $L^2(\mu)$ by conditional expectation of the
+corresponding linear combination of normalized bin indicators on the
+outgoing slab given its initial slice. Use tests strictly inside the slab,
+so for fixed bins and large $n$ there is no ambiguity at the ends.
+A null bin corresponds to the zero vector. The map is a contraction. Reversibility and the Markov property give
+\[
+                       M_n=V_n^*\Kop^d V_n .
+\]
+All maps respect spin reversal. In particular each table is positive
+semidefinite. Its entries converge to \eqref{eq:table} for the limiting
+cylinder field. Indeed the test laws converge, including a shift of the
+origins by $o(1)$, and entries at disappearing bins tend to zero because
+$p_{ij}\le C_t p_i p_j$ by \eqref{eq:minor}. Retain the zero coordinates
+so that spin reversal acts by a fixed permutation.
+
+Write $x_{j,n}^{\pm}$ for the ordered eigenvalues of $\Kop^d$ in a sector,
+and $m_{j,n}^{\pm}$ for those of the table. In each sector
+$m_{j,n}^{\pm}\le x_{j,n}^{\pm}$ by min--max, padding lists by zeros as needed. Conversely fix an energy cutoff
+$M$ and $\eps\in(0,1)$. Lemma~\ref{lem:band} supplies one finite partition
+for which every band unit vector $f$ is within $\eps$ in path norm of
+a bin function. To see this, use the bounded coefficients, the uniform
+second moments of the finite test list and fine intervals on a large
+compact range. Thresholds can avoid the countably many atoms of each
+test and its negative. The approximating function has norm at most
+$1+\eps$ and pairing at least $1-\eps$ with $f(\Sigma_0)$. Thus
+\[
+        \|V_n^* f\|\ge (1-\eps)/(1+\eps)=:\eta_\eps
+\]
+simultaneously on the whole band. The nonzero spectra of $M_n$ and
+$\Kop^{d/2}V_nV_n^*\Kop^{d/2}$ agree sector by sector. Apply min--max on
+the first $j$ eigenvectors of the chosen sector. If their energies are
+at most $M$, this gives
+\begin{equation}\label{eq:squeeze}
+             \eta_\eps^2 x_{j,n}^{\pm}\le m_{j,n}^{\pm}
+                                      \le x_{j,n}^{\pm}.
+\end{equation}
+Otherwise $x_{j,n}^{\pm}\le e^{-tM/2}$ for large $n$. In either case
+the uniform error is at most $1-\eta_\eps^2+e^{-tM/2}$. First pass to the
+mesh limit for the fixed table, then take $M$ large and $\eps$ small.
+This proves convergence and identifies every ordered weight. No vector
+in a degenerate low-energy eigenspace was singled out.
+
+For nested partitions the spaces of bin functions increase, so the
+compressed eigenvalues increase by min--max. For any such nested generating sequence,
+bounded fixed test functions used in the approximation can be approximated
+in limiting $L^2$ by bin functions. The same finite approximations work at
+fine mesh by convergence on continuity bins. Hence the same bounds apply.
+\end{proof}
+
+Take $t=1$ and write each strictly positive limiting weight as $e^{-E_j}$.
+The same list gives all $t>0$ by taking powers, since $d/n\to t$.
+The uniform upper bound of Lemma~\ref{lem:count} ensures each fixed
+index has finite limiting energy, in both sectors. The estimate \eqref{eq:short} yields locally uniform convergence of traces and
+every fixed derivative on $\Re t>0$, using absolute summability at
+shorter real times. In particular the list gives a diagonal self-adjoint
+energy operator $L$ on the space of finite-energy coordinates, with
+$e^{-tL}$ trace class. The vacuum is simple by \eqref{eq:gap} and even
+by positivity. The parity convention records all sectors before combining
+their traces.
+
+Specialize now to the unit square section $a=b=1$. At $t=1/2$ denote the eigenvalues of the limiting tables by $s_{j,m}$,
+where $m$ indexes refinement and both sectors are included. Set
+$p_{j,m}=s_{j,m}^2/\sum_k s_{k,m}^2$. The top eigenvalue is one. Since
+$0\le s_{j,m}\le e^{-E_j/2}$ in combined order, we obtain, under (U),
+\begin{equation}\label{eq:observable}
+       \Cp=\lim_m\left[-\sum_j p_{j,m}\log p_{j,m}\right].
+\end{equation}
+Indeed $-x\log x\le(2/e)\sqrt x$ on $[0,1]$ with $0\log0=0$, and
+$\sum_j e^{-E_j/2}<\infty$. Dominated convergence gives the entropy
+of $e^{-L}/\cZ(1)$. It equals the limit of $H_n$ by the trace and
+derivative convergence. Under (U) the entire sequence has this limit,
+so Theorem~\ref{th:entropy} and \eqref{eq:film} give \eqref{eq:main}.
+Without (U), the argument up to this last implication identifies a
+subsequential entropy. It does not identify $A_n$ with that entropy
+on an arbitrary subsequence.
+
+\section{Rectangles and the strict cube minimum}\label{sec:shape}
+
+\subsection{Recovering the absolute shape function}
+
+Under the hypotheses of Proposition~\ref{prop:recover} and (U), each
+$\Delta(nD)$ for an integer triple $D$ has a limit as $n\to\infty$, by
+\eqref{eq:double}--\eqref{eq:dilation}. Thus
+\begin{equation}\label{eq:reconstruct}
+           \lim_{n\to\infty}F(nD)
+             =\sum_{k\ge0}8^{-k-1}\lim_{n\to\infty}\Delta(2^knD).
+\end{equation}
+All terms on the right before applying the geometric weights are bounded
+uniformly in $k,n$ at fixed shape, by \eqref{eq:mono} and the cube bound.
+For a rational triple $x=D/q$, compare $\lfloor rx\rfloor$ with
+$\lfloor r/q\rfloor D$ using \eqref{eq:pure}. The error is $O_x(r^{-1})$.
+Lemma~\ref{lem:ext} and density now give local uniform convergence for all
+positive triples, and $f_r\to\cC$ in $C^2$ on compact subsets by compactness.
+The limit is symmetric and homogeneous of degree zero because rescaling
+$x$ simply changes $r$. This proves the remainder of Theorem~\ref{th:main}.
+
+\begin{lem}[Strict curvature without a unique limit]\label{lem:curve}
+Assume just \eqref{eq:film}. On any compact positive box, every pure second
+derivative $\partial_i^2 f_r$ is bounded below by a positive constant for
+all sufficiently large $r$.
+\end{lem}
+\begin{proof}
+Take any $C^2_{\rm loc}$ limit of $f_r$ along $r\to\infty$. Fix two
+transverse coordinates $x,y>0$ and round the transverse lengths down.
+By \eqref{eq:axis}, compactness of the scaled slopes
+$r\gamma_{\lfloor rx\rfloor,\lfloor ry\rfloor}$ and diagonal extraction of
+ordered energies $-r\log\lambda_j(B)$ in $[0,\infty]$, the limiting
+axial section has the form
+\begin{equation}\label{eq:profile}
+                    t b+\log\sum_j e^{-t e_j}.
+\end{equation}
+Infinite energies are omitted. Rounding costs $O(1/r)$ locally, and the
+shorter-time trace bounds justify the sum and all its derivatives on
+$t>0$. At least one $e_j$ is zero. If no finite $e_j$ were positive,
+the sum would be a finite constant. But for $0<t<\min(x,y)$ the section
+is bounded below by $cxy/t^2$ from \eqref{eq:film}. Thus there is a
+positive finite energy, and the pure second derivative is the strictly
+positive variance in the corresponding Gibbs distribution. A failure
+of the uniform assertion would give a convergent sequence of evaluation
+points and a $C^2$ limit violating this conclusion.
+\end{proof}
+
+\subsection{From a single varying length to three}
+
+For the square section, \eqref{eq:profile} is $c(t)=tb+\log\cZ(t)$ under
+the full assumptions. The slope is unique since the trace and the value
+at one are fixed. Euler's identity and symmetry give $c'(1)=0$, so
+$b=\sum_j p_1(j) E_j$. Consequently
+\begin{align}
+ c(t)-c(1)&=(t-1)\sum_j p_1(j)E_j+\log\frac{\cZ(t)}{\cZ(1)}
+       =\sum_j p_1(j)\log\frac{p_1(j)}{p_t(j)},\label{eq:direction}\\
+ c''(t)&=\Var_{p_t}(E)>0.\nonumber
+\end{align}
+All sums are absolutely convergent by the shorter-time estimates.
+These are commuting Gibbs states, so the classical divergence is also
+the operator relative entropy. Notice the order of the arguments. At
+finite $n$ one has instead, using \eqref{eq:axis},
+\begin{equation}\label{eq:finiteKL}
+ F(n,n,nt)-A_n
+   =\KL(\rho_{n,1}\Vert\rho_{n,t})+(t-1)(A_n-H_n).
+\end{equation}
+The coefficient of $t-1$ is exactly the derivative at unit aspect. Its disappearance
+in the limit is a mathematical condition on the sequence.
+
+Sort the lengths and divide by the middle one, giving $(u,1,v)$,
+$0<u\le1\le v$. At $(u,1,1)$ each derivative in a repeated coordinate
+is $-u c'(u)/2$ by symmetry and the radial derivative identity.
+The supporting line in the third coordinate, and the corresponding line
+from $(1,1,v)$ in the first coordinate, yield
+\begin{align}
+ \cC(u,1,v)-\Cp&\ge \mathcal D(u)-\tfrac12 (v-1)u c'(u),\label{eq:tangent}\\
+ \cC(u,1,v)-\Cp&\ge \mathcal D(v)+\tfrac12 (1-u)v c'(v).\nonumber
+\end{align}
+Both added terms are nonnegative. The gap is positive unless $u=v=1$,
+proving \eqref{eq:KL}. Convexity in the middle coordinate also gives
+for $u<v$
+\[
+ \cC(u,1,v)-\Cp\le
+       \frac{v-1}{v-u}\mathcal D(v/u)+\frac{1-u}{v-u}\mathcal D(u/v).
+\]
+Thus one square-section spectrum bounds every rectangular excess from
+both sides. At fixed extreme lengths the maximum over the middle length
+is attained at an endpoint.
+
+\subsection{An exact finite-volume conclusion}
+
+We prove \eqref{eq:finite} under a weaker hypothesis that is useful when
+only square sections are accessible.
+
+\begin{prop}\label{prop:weak}
+Suppose \eqref{eq:film} holds and $F(n,n,\lfloor nt\rfloor)$ converges for
+every positive rational $t$. Then \eqref{eq:finite} holds, even without
+assuming convergence of the general rectangular excess.
+\end{prop}
+\begin{proof}
+Every subsequential $C^2_{\rm loc}$ limit $Q$ of $f_n$ satisfies
+$Q(s,s,st)=c(t)$ for all $s,t>0$ with the same function $c$.
+Indeed compare the integer sides at scale $ns$ with a square of side
+$\lfloor ns\rfloor$ for rational $t$, and use continuity for the rest.
+By Lemma~\ref{lem:curve}, $c''>0$. The radial derivative vanishes at
+every point with two equal lengths. These are all the radial identities
+needed for the two tangents in \eqref{eq:tangent}. In particular each $Q$
+has a strict comparison with the cube, after rescaling the \emph{points of
+tangency} by the middle length. No homogeneity away from those points is
+required.
+
+Put $\Pi=\{z\in\R^3:\sum z_i=0\}$ and $G_n(z)=f_n(e^{z_1},e^{z_2},e^{z_3})$.
+Permutation symmetry gives $\mathrm d(G_n|_\Pi)_0=0$ for every sufficiently
+large $n$, with no approximation error. For every
+limit $G$, permutation symmetry gives equal diagonal entries $c''(1)$ of
+the Hessian at zero, since $c'(1)=0$. The off-diagonal entries are
+$-c''(1)/2$ since $G$ is constant on the full diagonal. Thus
+\[
+             \nabla^2G(0)|_\Pi=\tfrac32 c''(1) I_\Pi .
+\]
+By compactness and the uniform third derivative bound, on a fixed small
+disk in $\Pi$ the Hessians of all large $G_n$ have a common positive
+lower bound there. Integration yields $G_n(z)-G_n(0)\ge\kappa_1 |z|^2$.
+On every fixed compact annulus in $\Pi$ the analogous estimate follows by
+contradiction from the strict comparison for each $Q$.
+
+At the lattice points $z_i=\log(D_i/n)$ the interpolant is exact on these
+compact regions for large $n$. For the remaining points we work directly
+with \eqref{eq:film}. Since $|z|\le\sqrt6(-\min_i z_i)$ on $\Pi$,
+\[
+           F(D)-A_n\ge c e^{-3\min_i z_i}-C .
+\]
+Outside a sufficiently large disk this dominates a positive multiple of
+$|z|^2$. The three regions cover all admissible triples, and the bulk terms
+cancel since the volumes are equal.
+\end{proof}
+This proves Theorem~\ref{th:shape}. In particular no estimate of the speed
+of convergence is needed to settle arbitrarily small integer distortions.
+
+\section{A comparison without bulk uniqueness}\label{sec:averages}
+
+For $R\ge1$ and $T>0$ define
+\[
+ \overline F_{R,T}(x)=\frac1T\int_R^{Re^T}
+              F([r x])\,\frac{\dd r}{r},\qquad
+ [y]_i=\max\{3,\lfloor y_i\rfloor\}.
+\]
+Choose the representative with middle side one. A finite averaging window
+can depend on this choice.
+
+\begin{thm}[Averaged shape gap]\label{th:avg}
+Suppose \eqref{eq:film} holds. For $B_0>1$ there are constants $k,C>0$
+depending on $B_0$ and the bounds in \eqref{eq:film} such that whenever
+$B_0^{-1}\le u\le1\le v\le B_0$,
+\begin{equation}\label{eq:avg}
+ \overline F_{R,T}(u,1,v)-\overline F_{R,T}(1,1,1)
+ \ge k\big[(1-u)^2+(v-1)^2+u(1-u)(v-1)\big]-C/T .
+\end{equation}
+The same holds for the mean of the three directional entropies in
+\eqref{eq:entropy}. For $B_0^{-1}\le t\le B_0$ we have
+\begin{equation}\label{eq:avgkl}
+ \overline F_{R,T}(1,1,t)-\overline F_{R,T}(1,1,1)
+ =\frac1T\sum_{\substack{R\le n<Re^T\\n\ge3}}
+          \frac{\KL(\rho_{n,1}\Vert\rho_{n,t})}{n}
+     +O_{B_0}(T^{-1}).
+\end{equation}
+\end{thm}
+\begin{proof}
+Choose $r_0$ so that Lemmas~\ref{lem:ext} and \ref{lem:curve} apply
+on the indicated box. Set $s=\max\{R,r_0\}$ and $b=Re^T$.
+If $b\le s$, boundedness proves the assertions after increasing $C$.
+Otherwise write
+\[
+  J(x)=T^{-1}\int_s^b f_r(x)\,\frac{\dd r}{r},
+  \qquad \lambda=T^{-1}\log(b/s)=1+O_{B_0}(T^{-1}).
+\]
+Omitting the low scales and rounding each coordinate cost $O_{B_0}(1/T)$
+in total since the latter error is $O_{B_0}(1/r)$. For some $\eta>0$,
+\[
+      \partial_i^2J\ge\lambda\eta,\qquad
+      x\cdot\nabla J(x)=(f_b(x)-f_s(x))/T=O_{B_0}(1/T).
+\]
+For $j(z)=J(z,1,1)$, symmetry gives $j'(1)=O_{B_0}(1/T)$. Integrating
+the curvature bound gives
+\begin{align*}
+ j(u)-j(1)&\ge\tfrac12\lambda\eta(1-u)^2-O_{B_0}(1/T),\\
+ \partial_3 J(u,1,1)&=-\tfrac12u j'(u)+O_{B_0}(1/T)\\
+ &\ge\tfrac12\lambda\eta u(1-u)-O_{B_0}(1/T).
+\end{align*}
+Integrate the last-axis curvature bound up to $v$ to obtain
+\eqref{eq:avg}. By Lemma~\ref{lem:ext}, at large $r$,
+\[
+   \tfrac13\sum_i S_i([rx])
+   =f_r(x)-\tfrac13x\cdot\nabla f_r(x)+O_{B_0}(r^{-1}).
+\]
+The radial term gives the same bounded endpoint difference after integration.
+For \eqref{eq:avgkl} replace the integral by integer weights $1/n$.
+The errors on complete unit intervals are $O_{B_0}(n^{-2})$ before division
+by $T$, by \eqref{eq:pure}, and endpoint intervals cost $O_{B_0}(1)$.
+Apply \eqref{eq:finiteKL} and sum
+$(A_n-H_n)/n=(A_{n+1}-A_n)/3+O(n^{-2})$. The endpoint contribution is
+bounded. This is an average of divergences, with no need for a common
+limiting spectrum.
+\end{proof}
+
+\section{Scope}
+
+The uniform lower bound in Appendix~\ref{app:odd} uses only finite-graph arguments and
+classical Ising results. The entropy criterion requires a bounded cubic excess. The averaged shape
+comparison requires two-sided bounds but no limiting field. The pointwise
+critical result uses the further hypotheses (S) and (U) through the
+observation and recovery arguments. In particular, the bulk convergence
+assertion alone is insufficient for the proof. The entropy formula gives
+neither a numerical value of $\Cp$ nor an effective error for replacing it
+by a trace at one finite size. A bound on the variation with scale would be
+needed for that purpose.
+
+\paragraph{Acknowledgement of methods.}
+The use of noisy data to recover conditional expectations across a gap
+follows the approach of Huang~\cite[Sections 15--16]{H}. Here we use it
+to compare periodic laws and to approximate entire transfer bands in the
+stationary path space.
+
+\section*{Use of AI-assisted tools}
+The author used multiple models from OpenAI's GPT series and AI agents on platforms including Wujie AI and Chengyuan AI. These systems contributed substantially to the development of proof strategies, the drafting of proofs, checks of the replica and scaling arguments, and the preparation and revision of the manuscript. The author designed the research workflow, coordinated the agents, and selected the approaches to pursue. The author takes full responsibility for the mathematical arguments, calculations, and text of this paper.
+
+\appendix
+\section{A positive lower bound independent of bulk scaling}\label{app:odd}
+
+This appendix uses no part of (L), (S) or (U). It gives a quantitative
+obstruction to loss of the entire odd sector even before an upper bound
+on the excess is known. Let $J$ denote spin reversal on a layer, let
+$x_n=\Tr((I-J)\rho_{n,1})/2$, and write $h_2$ for binary entropy in nats.
+
+\begin{prop}\label{prop:odd}
+For every finite $K\ge\crit$ and integer $n\ge3$,
+\[
+             x_n\ge 1/18,\qquad
+             A_n\ge\log(18/17),\qquad H_n\ge h_2(1/18).
+\]
+\end{prop}
+
+\begin{proof}
+For a finite zero-field ferromagnet on $G$, label edges by bits $i_e$.
+Let $q_i$ be the ratio of the partition function with couplings
+$(-1)^{i_e}K_e$ to $Z(G)$. The two-sheet cover $G^i$ changes sheets
+across edges with label one. Put $R_i=Z(G^i)/Z(G)^2$, and let $\tilde j$
+denote a second label $j$ copied to both sheets. We use
+\begin{equation}\label{eq:two}
+           R_i\ge q_i,\qquad
+           R_i(1-q_{\tilde j}(G^i))\le1-q_j^2 .
+\end{equation}
+Here is a direct verification. In the exponential expansion a sourceless
+current $m$ has even degree at every vertex and weight
+$\prod_e K_e^{m_e}/m_e!$, up to normalization. Thus
+$q_i=\E(-1)^{i\cdot m}$. Sum two independent such currents to a multigraph
+$N$, labelling parallel copies. Given $N$ the first current is a uniform
+even subset of the copies, by the factorials. The conditional expectation
+of its sign is one if every cycle has even $i$-sum, and zero otherwise
+by toggling an odd cycle.
+
+Let $\mathcal E_i$ require even total $i$-sum in each connected component
+of $N$. We claim
+\[
+ R_i=\PP(\mathcal E_i),\qquad
+ R_i q_{\tilde j}(G^i)=\E[\one_{\mathcal E_i}(-1)^{j\cdot N}].
+\]
+Orient the copies arbitrarily and choose the starting sheet of each by a
+bit. The terminal bit is the starting bit plus $i_e$ modulo two. For a
+projected even multigraph, even incidence on sheet one implies the other
+sheet equation. The equations for starting bits have the ordinary incidence
+matrix over the two-element field, with right side at each vertex the sum
+of incoming labels. The image consists precisely of vectors of even sum
+per component, as seen on a spanning forest. Thus there are as many
+assignments as for the trivial cover on $\mathcal E_i$ and none otherwise.
+Labelling the copies accounts for the binomial factors in the expansion,
+and the spin prefactors are identical. A pulled-back sign depends only
+on $N$. This proves the claim. Since $N$ decomposes into cycles, the
+all-cycles event implies $\mathcal E_i$. Dropping its component restriction
+in the expectation of the nonnegative $1-(-1)^{j\cdot N}$ proves the
+second inequality in \eqref{eq:two}.
+
+For a seam perpendicular to an axis, $q_i=\Tr(JT^d)/\Tr T^d=1-2x$,
+where $x$ is the odd mass in that direction and $d$ its length. This follows
+by reversing the final identification of the layers. In particular
+$0<x<1/2$ by positive definiteness of $T$ and positivity of the
+signed-coupling partition function.
+Doubling this axis is its two-sheet cover, with $R_i$ the sum of squared
+Gibbs weights. Its new axial odd mass is at most $x^2/R_i$.
+A transverse seam pulls back to a transverse seam. By \eqref{eq:two}
+a transverse mass $y$ becomes at most $2y(1-y)/R_i\le2y/R_i$.
+
+Double the three axes of a cube in order and call the successive ratios
+$R_1,R_2,R_3$. With $x=x_n$ the preceding bounds give
+\[
+ R_1\ge1-2x,\quad R_1R_2\ge R_1-4x,\quad
+ R_1R_2R_3\ge R_1R_2-8x,\quad
+ x_{2n}\le\frac{4x^2}{R_1R_2R_3}.
+\]
+For the last inequality follow the first axis through two transverse
+doublings. If $x_n<1/18$, then $x_{2n}\le4x_n^2/(1-14x_n)<x_n$.
+The ratio is bounded by a fixed number less than one along subsequent
+doublings. Once the mass is sufficiently small the recursion is at most
+$8x^2$, so it decays faster than any power of the side length.
+
+For even $L\ge4$ let $m_L$ be the spin correlation at displacement
+$(L/2)e_1$ in the periodic cube. With $S$ multiplication by one spin
+and $p_u$ the layer Gibbs weights in a parity eigenbasis,
+\[
+ m_L=\sum_{u,v}|S_{uv}|^2\sqrt{p_up_v}
+       \le 2\sqrt{x_L(1-x_L)}.
+\]
+Indeed $S$ interchanges the sectors and $S^2=I$, so Cauchy--Schwarz applies
+to each cross term. On the other hand the finite-set criterion of
+Duminil-Copin and Tassion~\cite[Sections 2.1--2.2, item 4 before Proposition 2.2]{DCT} gives,
+for a free cube $Q_k$ with $k=L/2-1$,
+\[
+ 1\le \sum_{\substack{x\in Q_k,\ y\notin Q_k\\x\sim y}}
+             \tanh K\,\langle\sigma_0\sigma_x\rangle_{Q_k}^{\rm free}.
+\]
+At equality of the coupling with $\crit$, strict failure would persist
+above it by finite-volume continuity. Embed the cube in the torus and
+apply Griffiths. For every face the torus correlation is at most the
+axial one at distance $k$. Use Cauchy--Schwarz in the positive form
+$\Tr(T^{L-k}A^*T^k B)$ on spin insertions, whose diagonal norms agree by
+transverse translation. By Griffiths again the axial correlation times
+$\tanh K$ is at most $m_L$, using one further nearest-neighbour step.
+There are $6(L-1)^2$ outgoing bonds. Thus $m_L\ge1/[6(L-1)^2]$,
+contradicting fast decay along doublings from any $n$, odd or even.
+
+Finally the Perron weight is even and equals $1/\Tr B^n\le1-x_n$.
+Apply \eqref{eq:axis} with nonnegative slope. Entropy dominates that of
+the parity partition and $h_2$ increases on $[0,1/2]$.
+\end{proof}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{DSS} J. Ding, J. Song and R. Sun.
+A new correlation inequality for Ising models with external fields.
+\emph{Probab. Theory Relat. Fields} \textbf{186} (2023), 477--492.
+\href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243}.
+
+\bibitem{Dohm} V. Dohm.
+Critical free energy and Casimir forces in rectangular geometries.
+\emph{Phys. Rev. E} \textbf{84} (2011), 021108.
+\href{https://doi.org/10.1103/PhysRevE.84.021108}{doi:10.1103/PhysRevE.84.021108}.
+
+\bibitem{DCT} H. Duminil-Copin and V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli percolation
+and the Ising model. \emph{Commun. Math. Phys.} \textbf{343} (2016), 725--745.
+\href{https://arxiv.org/abs/1502.03050v3}{arXiv:1502.03050v3}.
+
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre.
+Correlation inequalities on some partially ordered sets.
+\emph{Commun. Math. Phys.} \textbf{22} (1971), 89--103.
+
+\bibitem{Gaite} J. Gaite. Entropic $C$-theorems in free and interacting
+two-dimensional field theories.
+\emph{Phys. Rev. D} \textbf{61} (2000), 045006.
+\href{https://arxiv.org/abs/hep-th/9810107}{arXiv:hep-th/9810107}.
+
+\bibitem{H} T. C. Huang.
+Construction of the three-dimensional Ising conformal field theory.
+\href{https://hexagonmath.org/2612.02399v2}{Hexagon 2612.02399v2}
+(2026). All equation and section numbers refer to the
+\href{https://hexagonmath.org/pdf/2612.02399v2}{338-page version}.
+
+\bibitem{HGS} A. Hucht, D. Gr\"uneberg and F. M. Schmidt.
+Aspect-ratio dependence of thermodynamic Casimir forces.
+\emph{Phys. Rev. E} \textbf{83} (2011), 051101.
+\href{https://doi.org/10.1103/PhysRevE.83.051101}{doi:10.1103/PhysRevE.83.051101}.
+
+\bibitem{GKS} D. G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+
+\bibitem{LMX} X. Li, W. Mei and A. Xia.
+Scaling relations for the three-dimensional Ising model.
+\href{https://arxiv.org/abs/2612.27027v2}{arXiv:2612.27027v2} (2026).
+
+\bibitem{LW} C. Luo and Y. Wang.
+Casimir energy and modularity in higher-dimensional conformal field theories.
+\emph{J. High Energy Phys.} \textbf{07} (2023), 028.
+\href{https://arxiv.org/abs/2212.14866}{arXiv:2212.14866}.
+
+\bibitem{MaR} Q. Ma.
+A positive rational expansion for the free energy of the three-dimensional
+Ising model at all temperatures.
+Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25436677}{doi:10.5281/zenodo.25436677}.
+
+\bibitem{MaW} Q. Ma. An exact equation for the free energy of the
+three-dimensional Ising model.
+Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25590194}{doi:10.5281/zenodo.25590194}.
+
+\bibitem{Newman} C. M. Newman.
+Gaussian correlation inequalities for ferromagnets.
+\emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete} \textbf{33} (1975), 75--93.
+\href{https://doi.org/10.1007/BF00538350}{doi:10.1007/BF00538350}.
+
+\bibitem{Schuler} M. Schuler, S. Whitsitt, L.-P. Henry, S. Sachdev and
+A. M. L\"auchli. Universal signatures of quantum critical points from
+finite-size torus spectra: A window into the operator content of
+higher-dimensional conformal field theories.
+\emph{Phys. Rev. Lett.} \textbf{117} (2016), 210401.
+\href{https://arxiv.org/abs/1603.03042}{arXiv:1603.03042}.
+
+\bibitem{Y} M. A. Yurishchev. Critical finite-size-scaling amplitudes of
+a fully anisotropic three-dimensional Ising model.
+\emph{Phys. Rev. E} \textbf{55} (1997), 3915.
+\href{https://doi.org/10.1103/PhysRevE.55.3915}{doi:10.1103/PhysRevE.55.3915}.
+\end{thebibliography}
+\end{document}
