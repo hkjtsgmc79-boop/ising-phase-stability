@@ -1,0 +1,1355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{rgb}{0.075,0.19,0.32}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Qianli Ma}]{hyperref}
+\urlstyle{same}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Two periodic volumes and Fisher zeros}
+\fancyhead[R]{\small Qianli Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Correlation Length and Fisher Zeros from Two Periodic Volumes of the Three-Dimensional Ising Model}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Correlation Length and Fisher Zeros from\\[3pt]Two Periodic Volumes of the\\[3pt]Three-Dimensional Ising Model\par}
+\vspace{13pt}
+{\large Qianli Ma\textsuperscript{1,2}\par}
+\vspace{6pt}
+{\small \textsuperscript{1}College of Computer Science and Technology, Zhejiang University\\
+\textsuperscript{2}Wujie AI\\[3pt]
+\href{https://orcid.org/0009-0004-8256-0999}{ORCID 0009-0004-8256-0999}\quad
+Preprint v1\quad 25 December 2026\par}
+\end{center}
+\begin{abstract}
+The bulk term cancels in $D_n=8\log Z_n-\log Z_{2n}$ for periodic
+Ising cubes. We prove that the exponential rate of the remaining
+quantity is exactly the inverse spin correlation length, with an
+explicit error of order $(\log n)/n$ locally uniformly at positive
+coupling. A fixed level of $D_n$ gives an integer polynomial in
+$e^{-2K}$. Every physical root lies on the high-temperature side,
+and we give a computable bracket for the critical coupling at each
+root. The change from exponential decay to a positive lower bound
+also forces at least $c_U n$ Fisher zeros, counted with multiplicity,
+in every fixed neighborhood $U$ of criticality for each sufficiently
+large cube. For two different sizes we count distinct zeros after
+cancellation. The proofs use no critical exponent and do not assume
+a thermal singularity of the pressure. An explicit polynomial
+example shows why even a positive density of distinct zeros need not
+force such a singularity.
+\end{abstract}
+
+\section{Introduction and main results}
+
+A spin correlation length measures the cost of transmitting a spin
+over a long distance. A periodic partition function sums over both
+signs and contains no marked spins. Can the transmission cost be
+recovered from two such sums at a single temperature?
+
+Consider the nearest-neighbor ferromagnet on the simple cubic lattice.
+On the torus $\mathbb T_n=(\mathbb Z/n\mathbb Z)^3$, $n\ge3$, write
+\[
+ Z_n(K)=\sum_{\sigma\in\{-1,1\}^{\mathbb T_n}}
+   \exp\left(K\sum_{\{i,j\}:i\sim j}\sigma_i\sigma_j\right),
+ \qquad P_n=n^{-3}\log Z_n,\qquad P=\lim_{n\to\infty}P_n.
+\]
+Each unoriented bond occurs once, $K=\beta J$, and the external
+field is zero. We use natural logarithms, so $P(0)=\log 2$.
+Let $K_c$ be the onset of spontaneous magnetization. Set
+\begin{equation}\label{def:D}
+ D_n=8\log Z_n-\log Z_{2n},\qquad
+ \mu=-\lim_{j\to\infty}\frac{\log G(je_1)}j,
+ \quad G(x)=\langle\sigma_0\sigma_x\rangle_K^{\rm f},
+\end{equation}
+where the superscript denotes the infinite-volume free state.
+
+\begin{theorem}[Two-volume formula]\label{thm:mass}
+For $0<K<\infty$ and $n\ge3$, $D_n>0$ and
+\begin{equation}\label{ineq:main}
+ \frac{e^{-n\mu}}{64}\ \le\ D_n\ \le\
+ 600K^2 n^4e^{-(n-2)\mu}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:interval}
+ \max\left\{0,\frac{-\log(64D_n)}{n}\right\}
+ \ \le\ \mu\ \le\
+ U_n(K):= \frac{\log(600K^2n^4/D_n)}{n-2}.
+\end{equation}
+Both the width and the error in $\mu=-n^{-1}\log D_n+
+O(n^{-1}\log n)$ are uniform on compact subintervals of $(0,\infty)$.
+\end{theorem}
+
+In particular, $D_n=8n^3(P_n-P_{2n})$ has the same exponential rate
+as $G(ne_1)$. After the test $D_n\le1/64$ succeeds at positive coupling,
+Proposition~\ref{prop:relative} gives a uniform relative error
+using a second pair of sizes. In the ordered region $\mu=0$. The connected pair in the plus
+state, with its spontaneous contribution removed, is outside the scope of the formula.
+
+There are two difficulties in \eqref{ineq:main}. A transfer trace
+sees the entire spectrum, and its transverse space grows exponentially
+in $n^2$. A bound for one eigenvalue alone cannot control the trace.
+We control a cross ratio of four matrix entries by the transmission
+across a slab with arbitrary end fields. In the converse direction a
+small trace defect gives information at only one width. We propagate
+it to arbitrarily wide cylinders by a quadratic inequality before
+passing to the lattice.
+
+\subsection{Criticality and complex temperature}
+
+Write $x=e^{-2K}$, $x_c=e^{-2K_c}$ and
+\[
+ B_n(x)=\sum_{\sigma}x^{d(\sigma)}
+       =e^{-3n^3K}Z_n(K),
+\]
+where $d(\sigma)$ is the number of disagreeing bonds. These
+polynomials have integer coefficients, $B_n(0)=2$, $B_n(1)=2^{n^3}$,
+and degree at most $3n^3$. This last bound avoids a bipartiteness
+assumption for odd tori. A Fisher zero means a root in the temperature
+variable $x$. Near $x_c$ the map $K=-\frac12\log x$ is biholomorphic.
+
+\begin{theorem}[Critical coupling from a fixed level]\label{thm:root}
+For $K\ge0$, $K<K_c$ if and only if $D_n(K)\le1/64$ for some $n\ge3$.
+For each $n\ge3$ the equation
+\begin{equation}\label{eq:polynomial}
+                128 B_n(x)^8=129 B_{2n}(x)
+\end{equation}
+has a largest root $x_n$ in $(0,1)$. Write $k_n=-\frac12\log x_n$.
+Then $0<k_n<K_c$ and $k_n\to K_c$. In fact every root in $(0,1)$,
+with associated coupling $k$, satisfies
+\begin{equation}\label{eq:crit}
+ 0<K_c-k\le \frac{v_n(k)}6+
+     \frac{\pi}{3}\sqrt{\frac{v_n(k)}{k}},\qquad
+ v_n(k)=1-\exp[-U_n(k)].
+\end{equation}
+The right side is $O(\sqrt{(\log n)/n})$ uniformly over the roots
+as $n\to\infty$.
+\end{theorem}
+
+It is the variable $x$ that is algebraic. The estimate
+\eqref{eq:crit} concerns the error in a logarithm of this variable.
+No selection by a fitted scaling curve or by a presumed monotonicity
+of $D_n$ is needed.
+
+\begin{theorem}[Fisher zeros of periodic cubes]\label{thm:zeros}
+Let $U$ be any fixed complex neighborhood of $x_c$. Write $N_n(U)$
+and $J_n(U)$ for the numbers of zeros of $B_n$ in $U$ counted with
+multiplicity and without multiplicity, respectively.
+There exist $c_U>0$ and $n_U$ such that for $n\ge n_U$,
+\begin{align}
+ N_n(U)&\ge c_U n, \label{eq:each}\\
+ J_n(U)+J_m(U)&\ge c_U n \qquad(m>n). \label{eq:two}
+\end{align}
+In \eqref{eq:two} one can count only the distinct poles remaining in
+$n^{-3}B_n'/B_n-m^{-3}B_m'/B_m$.
+If $P$ is not real analytic at $K_c$, then
+$\liminf_n N_n(U)/n^3>0$.
+If $P$ is real analytic there, then $J_n(U)\ge c_U n$
+for all sufficiently large $n$ after adjustment of $c_U$.
+\end{theorem}
+
+The two alternatives allow us to prove \eqref{eq:each} without
+settling analyticity. The distinction between them matters.
+A subextensive number of zeros may account for a change of order one
+in the log partition function and disappear altogether from the
+pressure. Section~\ref{sec:example} gives an explicit polynomial
+example with this behavior and a second example with a positive
+density of distinct zeros but the very same analytic pressure.
+
+\subsection{Relation to earlier work}
+
+Borgs and Janke \cite[Eq.~(3)]{BJ} used exactly $\exp(D_n/7)$
+at volume ratio eight to estimate a phase count and locate first-order
+transitions. Ratios of transfer traces also occur in Wosiek's
+criterion \cite{massW}, and Morita and Kawashima
+\cite[Eq.~(18)]{massMK} study the two-dimensional analogue by tensor
+renormalization. Phenomenological renormalization \cite{massN}
+compares finite-system correlation lengths across sizes. Here the
+quantity recovered with explicit upper and lower bounds is the
+\emph{infinite-volume} spin mass. The author's work on spectral
+entropy \cite{MaSpec} already uses these doublings and bounds the
+ordered and critical excess from below by a parity argument.
+In fact the odd-sector weight $\omega$ there is in $[1/18,1/2]$
+for $K\ge K_c$. The first axial sum of squared weights is then
+at most $\omega^2+(1-\omega)^2\le145/162$. This gives the stronger cold
+bound $D_n\ge4\log(162/145)$ by the first doubling alone.
+We give an independent argument which also quantifies the
+mass when the full trace defect is small.
+
+The finite-set criterion in the proof of sharpness
+\cite{DCT} uses correlations in a finite domain.
+Qiu \cite{massQiu} and H\"ubner \cite{massHubBound} give numerical
+coupling brackets by different lattice inequalities.
+Li, Li, Qi and Sun \cite[Theorem~8.1]{massLi} also approximate the
+critical point by largest polynomial roots, using magnetic
+expansion coefficients. H\"ubner \cite{massHubInt} obtains critical
+intervals from field moments. Our input is two ordinary zero-field
+partition sums. We use the susceptibility argument of
+\cite{massHubInt} in a form derived below from classical inequalities.
+The purpose of \eqref{eq:crit} is to make the convergence effective.
+No competitive numerical interval is claimed.
+
+The relation between zeros and phase transitions goes back to
+Yang and Lee \cite{YL} and Fisher \cite{Fisher}.
+There are detailed numerical studies of three-dimensional zeros
+\cite{massAlves,massJK}, zero-free results from correlation decay
+\cite{massLSS}, and precise results on zeros at first-order transitions
+under phase coexistence hypotheses \cite{massBBCKK}.
+The author's surface-tension work \cite{MaT} uses a weighted
+temperature-zero statistic for a boundary problem.
+Our count concerns homogeneous periodic cubes. It uses the
+meromorphic derivative of a difference of pressures and a path
+which keeps the product of the distances to its distinct poles
+under control. It requires neither a limiting rescaled partition
+function nor a nonzero leading thermal amplitude.
+
+\section{A small defect propagates to larger tori}\label{sec:transfer}
+
+We suppress $K>0$. For a periodic rectangular box $B$ let
+$z(B)=\log Z(B)$, and write $z_n$ for the cube.
+In a chosen direction let $T$ be the real symmetric layer transfer
+matrix. Explicitly, if $E(X)$ sums the in-plane bond products on the
+transverse torus, then
+\[
+ T_{XY}=\exp\{K(E(X)+E(Y))/2+K X\cdot Y\}.
+\]
+It has positive entries and is positive definite. Indeed, the matrix
+between the diagonal factors is a tensor power of
+$(e^{Kst})_{s,t=\pm1}$, with eigenvalues $2\cosh K$ and $2\sinh K$
+for one bond. For length $l$, $Z(B)=\operatorname{Tr}T^l$.
+Consequently a doubling $B\mapsto B'$ in this direction costs
+\begin{equation}\label{eq:cost}
+ d(B)=2z(B)-z(B')=-\log\sum_i p_i^2>0,\qquad
+ p_i=\frac{\lambda_i^l}{\sum_j\lambda_j^l},
+\end{equation}
+where $\lambda_i$ are the eigenvalues of $T$.
+The notation $d(B)$ refers to a box, in contrast to $d(\sigma)$
+for a spin configuration. Three successive costs combine with
+weights $4,2,1$ to give $D_n>0$.
+
+\begin{lemma}[Quadratic propagation]\label{lem:quad}
+For $n\ge3$ and $D_n\le1/64$,
+\[
+ D_{2n}\le18D_n^2,\qquad
+ D_{2^j n}\le (18D_n)^{2^j}/18\quad (j\ge0).
+\]
+For all $n\ge3$ one has
+\begin{equation}\label{eq:tail}
+ A_n:=z_n-n^3 P=\sum_{j\ge0}8^{-j-1}D_{2^j n}\ge D_n/8.
+\end{equation}
+Under the smallness assumption $A_n\le D_n/7$.
+\end{lemma}
+
+\begin{proof}
+First fix the transverse directions. Write $U$ for the cost from
+$l/2$ to $l$ and $d$ for the one from $l$ to $2l$.
+With the weights at length $l$,
+\[
+ U=2\log\sum_i\sqrt{p_i},\qquad
+ 1-e^{-d}=2\sum_{i<j}p_ip_j\le
+ 2\left(\sum_{i<j}\sqrt{p_ip_j}\right)^2
+ =\tfrac12(e^U-1)^2.
+\]
+For $U\le1/8$ this gives $d\le0.6U^2$.
+Indeed, $e^U-1\le U/(1-U/2)\le16U/15$ by the power series,
+and $-\log(1-v)\le v/(1-v)$ for $0\le v<1$.
+
+Now start with $B_0$ the cube of side $2n$. Double the sides in
+order to form $B_1,B_2,B_3$. Just before step $i=0,1,2$, halve
+the side about to be doubled in $B_i$, giving a box $H_i$.
+Let $U_i=2z(H_i)-z(B_i)$ and $d_i=2z(B_i)-z(B_{i+1})$.
+The box $H_i$ is obtained from the cube of side $n$ by $2+i$
+doublings, so $z(H_i)\le 2^{2+i}z_n$. Expanding $z(B_i)$ yields
+\begin{equation}\label{eq:transverse}
+ U_i\le 2^iD_n+\sum_{h<i}2^{i-1-h}d_h.
+\end{equation}
+In particular this estimate uses only earlier steps. For $D=D_n\le1/64$
+the successive bounds on $U_i$ are $D$, $2D+0.6D^2\le2.01D$ and
+$4D+0.6(2+2.01^2)D^2\le4.06D$. All are below $1/8$. Hence
+\[
+ D_{2n}=4d_0+2d_1+d_2
+ \le0.6(4+2\cdot2.01^2+4.06^2)D^2<18D^2.
+\]
+The hypothesis persists, which proves the second estimate by
+iteration. Telescoping $P_n-P_{2n}=D_n/(8n^3)$ gives
+\eqref{eq:tail}. When the hypothesis holds the defects never
+increase, so the geometric sum bounds $A_n$ by $D_n/7$.
+\end{proof}
+
+\subsection{From the trace to the spin pair}
+
+By the Griffiths--Kelly--Sherman inequalities (GKS) \cite{GKS},
+$G(x+y)\ge G(x)G(y)$. The limit in \eqref{def:D} therefore exists,
+$G(je_1)\le e^{-j\mu}$ and $0\le\mu\le-\log\tanh K$ by restriction
+to a path. If $|x_i|=\|x\|_\infty$, reflect the transverse coordinates
+and concatenate. Lattice symmetry and GKS give
+\begin{equation}\label{eq:axial}
+ G(x)^2\le G(2x_i e_i)\le e^{-2\mu\|x\|_\infty}.
+\end{equation}
+
+Suppose $D_n\le1/64$. Let $m=2^j n$ and use a periodic $m$ by $m$
+transverse section. Order the transfer eigenvalues
+$\lambda_0>\lambda_1\ge\cdots>0$, using Perron--Frobenius.
+For the first doubling of the $m$-cube,
+$\sum p_i^2\ge e^{-D_m}$ by \eqref{eq:cost}.
+Thus $p_0\ge e^{-D_m}$ and
+\[
+ (\lambda_1/\lambda_0)^m\le (1-p_0)/p_0
+    \le e^{D_m}-1\le2D_m\le (18D_n)^{m/n}.
+\]
+Let $v$ be the normalized Perron vector and $S$ multiplication by
+one spin on a layer. The vector $Sv$ has norm one and is orthogonal
+to $v$, since spin flip fixes $v$ and changes the sign of $Sv$.
+On the infinite cylinder the axial pair at distance $s$ is therefore
+\[
+ \langle Sv,(T/\lambda_0)^s Sv\rangle
+       \le (\lambda_1/\lambda_0)^s\le (18D_n)^{s/n}.
+\]
+For fixed $s$ take any finite free box containing both points.
+Choose a dyadic multiple $m$ wide enough to embed the box, add the
+extra bonds on a torus by GKS, then send the longitudinal period
+to infinity at this fixed width. The last bound is independent of
+$m$. Exhausting the free lattice and only then letting $s\to\infty$
+gives
+\begin{equation}\label{eq:sharp-lower}
+        \mu\ge -n^{-1}\log(18D_n)\qquad(D_n\le1/64).
+\end{equation}
+When $D_n>1/64$ the lower bound in \eqref{ineq:main} is automatic.
+This proves that bound in full.
+
+\section{From spin transmission to a trace bound}\label{sec:slab}
+
+The two transverse periods need not be equal during the doublings.
+We use the periodization inequality of Liu, Panis and Slade
+\cite[Theorem~2.1, (2.7)]{LPS}. Their upper bound for equal periods
+holds in all dimensions. We give the switching argument for rectangles.
+
+\begin{lemma}[Periodization]\label{lem:period}
+Let $\mathcal T$ have integer periods at least three and let $\pi$
+project the lattice onto $\mathcal T$. At zero field,
+\[
+        G_{\mathcal T}(0,x)\le\sum_{\pi y=x}G(y).
+\]
+\end{lemma}
+
+\begin{proof}
+A current assigns nonnegative integers $m_e$ to edges, with weight
+$\prod_e K_e^{m_e}/m_e!$. Its sources are the vertices of odd degree.
+Expanding the exponentials and summing spins expresses a pair as
+the sum with those two sources divided by the sum with none
+(the vacuum sum). Repeated sources cancel modulo two.
+
+Suppose $x\ne0$. Use a vacuum current on a free lattice cube of
+radius $2|\mathcal T|$ and a current with sources $0,x$ on the torus.
+Starting at the origin, build a tree of representatives of torus
+vertices. Process reached representatives in order of discovery,
+testing their neighbors in a fixed order. Skip neighbors whose
+classes are represented. Otherwise admit the neighbor if the sum
+of the lattice count on the edge and the torus count on its projection
+is positive. There are at most $|\mathcal T|-1$ discoveries.
+The class of $x$ is reached since the torus current connects its
+sources and every occupied edge from a reached class to an
+unreached one passes its test.
+
+Each tested projection occurs only once. Tests are made from an
+already chosen representative toward an unrepresented class, and
+the lift from that endpoint is unique. On the tree path to the
+selected lift $y$ of $x$, switch one copy between the two currents
+on each paired edge. More precisely, fix the tree and test outcomes.
+For a paired edge of total count $k$, its weight is $K^k/k!$ per
+coloring of $k$ labelled copies by the two graphs. Reverse the
+color of the first copy. All tested sums are unchanged, so that
+running the exploration again recovers the same path.
+Now the lattice sources are $0,y$ and the torus current is a vacuum.
+For each $y$ discard the exploration restrictions on the switched
+side, sum over $y$, and divide by both vacuum sums. GKS bounds
+the free cube pairs by $G$. For $x=0$ the origin suffices.
+\end{proof}
+
+\subsection{An estimate summed over the two ends}
+
+Fix transverse periods $b,c$ and longitudinal distance $d\ge1$.
+For $\mu>0$ send the longitudinal period to infinity. By
+\eqref{eq:axial} all nontrivial longitudinal translates vanish
+in the sum, by absolute summability. On the resulting infinite
+cylinder the sum of the correlations from a fixed site in layer
+zero to all sites in layer $d$ is at most
+\[
+ \sum_{v\in\mathbb Z^2} e^{-\mu\max(d,\|v\|_\infty)}
+ =e^{-d\mu}\left[(2d+1)^2+\frac{8d}{e^\mu-1}
+               +\frac{8}{(2\sinh(\mu/2))^2}\right].
+\]
+Indeed the transverse classes together enumerate the entire plane,
+and there are $8j$ sites on shell $j\ge1$.
+
+For a doubling from length $n$ to $2n$ let $F$ be the slab of
+layers $1,\ldots,n-1$ with these transverse periods and free ends.
+Let $S(b,c)$ be the sum of the zero-field pairs between its two
+ends. The slab embeds in the longer torus, so GKS gives the same
+upper bound per starting site. Put $d=n-2$ and $t=d\mu$. For $t>0$,
+\[
+ S(b,c)\le \min\{(bc)^2,\ bc\,n^2e^{-t}(4+8/t+8/t^2)\}.
+\]
+The first bound always holds, including $t=0$.
+
+
+\subsection{A cross ratio with signed end fields}
+
+Put $L=T^n$ for this section. Apart from separate factors in $X$
+and $Y$, $L_{XY}$ is the partition sum on $F$ with end fields
+$KX$ and $KY$. These factors cancel in
+\[
+             \log\frac{L_{XX}L_{YY}}{L_{XY}L_{YX}}.
+\]
+Interpolate each end field along the segment from $KY$ to $KX$.
+The expression is the integral over the unit square of the mixed
+derivative of the log partition function. Each term is a covariance
+between the two ends, multiplied by two field differences of
+absolute value at most $2K$. For these possibly signed fields FKG
+gives a nonnegative covariance and Ding--Song--Sun
+\cite[Corollary~1.3]{DSS} bounds it by the zero-field pair.
+This use of arbitrary signs is essential. It yields
+\[
+ \log\frac{L_{XX}L_{YY}}{L_{XY}L_{YX}}
+   \le 4K^2 S(b,c).
+\]
+Exponentiate, multiply by $L_{XY}L_{YX}$ and sum over $X,Y$.
+The logarithm of $(\operatorname{Tr}L)^2/\operatorname{Tr}L^2$
+satisfies the same bound. In units of $n^2$ the successive areas
+are $1,2,4$. With weights $4,2,1$ their sum is $12$ and the sum
+of their squares is $28$. Therefore
+\[
+ D_n\le4K^2n^4 e^{-t}\min\{28e^t,12(4+8/t+8/t^2)\}.
+\]
+Interpret the second entry as $+\infty$ at $t=0$. Use the first for $0\le t\le5/3$ and the second thereafter.
+Each selected entry is less than $150$. This proves \eqref{ineq:main}.
+
+The logarithm in the upper endpoint of \eqref{eq:interval} is
+nonnegative by \eqref{ineq:main}. Taking logarithms proves
+\eqref{eq:interval}. For the stated uniformity put $u=-\log D_n$.
+On $K_0\le K\le K_1$, $K_0>0$,
+\[
+ -\log(600K_1^2n^4)\le u\le\log64-n\log\tanh K_0.
+\]
+Thus $u/(n-2)-u/n=O(1/n)$ uniformly.
+This completes the proof of Theorem~\ref{thm:mass}.
+
+
+The same exponential rate holds for the one-volume excess,
+\[
+ -n^{-1}\log(z_n-n^3P)=\mu+O((\log n)/n)
+\]
+on the same compact sets. Indeed, when $D_n\le1/64$ use
+$D_n/8\le A_n\le D_n/7$. Otherwise $1/512<A_n\le
+n^3(\log2+3K)$ and $\mu=O((\log n)/n)$ by \eqref{eq:interval}.
+
+\subsection{Relative accuracy after a successful test}
+
+The additive error can be larger than the mass one wants to detect.
+Using two defects, hence four partition sums, gives a relative
+bound independent of the initial size.
+
+\begin{proposition}\label{prop:relative}
+Suppose $K>0$, $n\ge3$ and $D_n\le1/64$.
+Let $q\ge8$ be a power of two, $h=\log(32/9)$ and $\ell$ the
+smallest power of two such that $\ell h\ge2\log q$.
+With $T_*=-\log D_{qn}$ we have
+\[
+ L:=\frac{T_*-\log18}{q}\le n\mu\le
+ U:=\frac{T_*}{q-\ell},\qquad
+ \frac UL-1\le\frac{\ell+(\log18)/h}{q-\ell}
+ =O((\log q)/q).
+\]
+\end{proposition}
+
+\begin{proof}
+First, on every fixed transverse torus the transfer eigenvalues obey
+$\lambda_1/\lambda_0\le e^{-\mu}$. To see this, take a unit second
+eigenvector $v_1$ and set $f(X)=v_1(X)/v(X)$ with $v$ the Perron
+vector. Under the infinite cylinder law, $f$ has zero mean and
+its covariance at layer distance $j$ equals
+$(\lambda_1/\lambda_0)^j$ by the transfer representation.
+For a large enough constant $c$, both $c\sum_i X_i\pm f(X)$ are
+increasing. Add the two FKG inequalities pairing opposite signs
+on the two layers. The covariance of $f$ is bounded above by
+$c^2$ times the sum of the spin pairs between those layers.
+By periodization this is $O_{K,b,c'}((1+j)^2 e^{-j\mu})$ for
+transverse periods $b,c'$ and $\mu>0$. Taking $j$th roots gives
+the assertion, trivial when $\mu=0$.
+
+For $3\le m<M$ consider a doubling from length $M$ with transverse
+periods $b,c'\in\{M,2M\}$. Put
+$s_a=\sum_{i>0}(\lambda_i/\lambda_0)^a$ and write $d_a$ for the
+doubling cost at length $a$. Then
+\[
+ \log(1+s_a)\le d_a=2\log(1+s_a)-\log(1+s_{2a})
+ \le 2\log(1+s_a).
+\]
+Pressure decreases separately in each side by the transfer norm
+inequality. Thus $d_m\le2mbc'(P_m-P_{2M})\le8(M/m)^2 A_m$.
+Since $s_M\le e^{-(M-m)\mu}s_m$, summing the three costs gives
+\[
+ D_M\le14\big(\exp[8(M/m)^2 A_m]-1\big)e^{-(M-m)\mu}.
+\]
+Take $m=\ell n$ and $M=qn$. We have $\ell\le q/2$ by checking
+$q=8$ and doubling, and $\ell<4(\log q)/h$.
+Lemma~\ref{lem:quad} gives $A_{\ell n}\le e^{-\ell h}/126$.
+Hence the exponent inside the parentheses is at most
+$4/63<\log(15/14)$ and the prefactor is at most one. This proves
+the upper bound. The lower bound follows from \eqref{eq:sharp-lower}
+at $qn$. Finally $T_*-\log18\ge qh$ by quadratic propagation,
+which gives the stated relative width.
+\end{proof}
+
+
+\section{The critical coupling}\label{sec:crit}
+
+By sharpness \cite[Theorem~2.1]{DCT}, $\mu>0$ below $K_c$
+at positive coupling. If $\mu>0$, \eqref{eq:axial} gives a finite
+susceptibility $\chi=\sum_xG(x)$. For any free box, the second
+field derivative of the pressure per site is at most $\chi$ at
+zero field by GKS, and at positive fields by the
+Griffiths--Hurst--Sherman inequality \cite{GHS}. Integrating twice
+from zero and taking the volume limit gives
+$P(K,h)-P(K,0)\le\chi h^2/2$ for $h>0$.
+The right derivative at zero is the spontaneous magnetization
+\cite{FV}, hence positive mass is impossible for $K>K_c$.
+The uniform limit in Theorem~\ref{thm:mass} makes $\mu$ continuous
+on $(0,\infty)$, so $\mu(K_c)=0$ as well.
+
+By \eqref{eq:sharp-lower} the small-defect test implies positive
+mass, including at equality in the test. Conversely the upper bound
+in \eqref{ineq:main} tends to zero at positive mass. The case $K=0$
+has $D_n=0$ directly. In particular $D_n>1/64$ throughout $K\ge K_c$.
+
+Set $\delta=\log(129/128)<1/64$. The aligned weights cancel, so
+$D_n=\delta$ is precisely \eqref{eq:polynomial}. Continuity from
+$K=0$ to $K_c$ gives at least one crossing. The polynomial is
+nonzero at $x=1$, and every root in $(0,1)$ lies in $(x_c,1)$.
+The first crossing in $K$ is the largest root in $x$.
+Since $\mu$ is nonincreasing by GKS, \eqref{ineq:main} is uniformly
+small on $[0,K_*]$ for every $0<K_*<K_c$ as $n$ increases.
+This proves convergence of all choices of roots. At every such
+coupling $k$ we have
+\begin{equation}\label{eq:rootmass}
+ \frac{-\log(18\delta)}{n}\le\mu(k)\le
+ \frac{\log(600k^2 n^4/\delta)}{n-2}=U_n(k).
+\end{equation}
+
+\subsection{A finite upper bound on the distance to criticality}
+\label{sec:massupper}
+A susceptibility estimate gives a computable upper bound at every size. For $0<K<K_c$ we claim
+\begin{equation}\label{eq:massupper}
+ K_c-K\le \frac{v}6+\frac{\pi}{3}\sqrt{\frac vK},
+ \qquad v=1-e^{-U},\qquad U\ge\mu(K).
+\end{equation}
+In particular, insert the upper endpoint of the mass interval at any
+threshold root. This yields a finite bracket whose width is
+$O(\sqrt{(\log n)/n})$. The bracket is a statement about linear size,
+without a bound on the cost of evaluating the partition polynomials.
+
+\begin{lemma}[Local exit bound]\label{lem:exit}
+Let $G_F$ denote the free zero-field pair on a finite ferromagnetic
+graph $F$, and let $H$ be an induced subgraph containing $w$.
+Suppose $S\subset H$ meets every path from $w$ to the outside
+before the path leaves $H$. Then for $v\in F$,
+\begin{equation}\label{eq:exit}
+ G_F(w,v)\le {\bf1}_{v\in H}G_H(w,v)
+                +\sum_{z\in S} G_H(w,z)G_F(z,v),
+\end{equation}
+with the first term omitted if $v\notin H$.
+\end{lemma}
+
+\begin{proof}
+Here is the switching argument for this form of the Simon--Lieb
+inequality \cite{Lieb,Current}. Use the currents of Lemma~\ref{lem:period}.
+
+Multiply the source sum on $F$ by the sourceless sum on $H$.
+The union contains a path from $w$ to $v$ for $w\ne v$.
+Inside $H$, $w$ is connected to some $z\in S$ or to $v$ itself.
+Bound the indicator by the sum over these targets. For a fixed
+target choose a path to it in $H$ using only the uncolored union.
+For each edge of a fixed total multiplicity, the factorials give
+exactly the multiplicity of possible colorings of labelled copies
+times the uncolored weight. Switch colors along the path using a
+fixed copy of each edge. The sources become $w,z$ on $H$ and
+$z,v$ on $F$. Dropping the connection event gives the term stated,
+also when $z=v$. Divide by both sourceless sums. The case $w=v$
+is immediate.
+\end{proof}
+
+Write $\chi=\sum_x G(x)$ and $S_R=\sum_{\|x\|_\infty=R}G(x)$.
+For $R\ge1$, the exit inequality applied in the full lattice to a
+cube of radius $R$ and iterated towards $je_1$ gives
+$G(je_1)\le S_R^{\lfloor(j-1)/R\rfloor}$ for $j>R$,
+since each step moves by at most $R$.
+Thus $S_R\ge e^{-R\mu}$ and
+$\chi\ge(1-e^{-\mu})^{-1}$. It remains to bound $K_c-K$ from above
+using $\chi$. We give a short version of the susceptibility argument
+of H\"ubner~\cite[Sec.~4, Lemma~6]{massHubInt}, who gives a sharper
+bound for $K\ge 1/5$.
+
+Fix $K<K'<K_c$ and vary $t\in[K,K']$. Use even tori of side $L$,
+writing $\chi_L=\sum_xG_L(x)$, $b_L=\sum_xG_L(x)^2$ at $t$.
+The zero-field Aizenman--Graham inequality in the form
+of~\cite[Eq.~(5.31)]{massAF}, with coupling sum six, gives
+\[
+ (1+12t b_L)\chi_L'(t)\ge 6\chi_L(t)^2.
+\]
+The infrared bound gives, at nonzero torus frequencies $q$,
+\[
+ 0\le\widehat G_L(q)\le
+ \min\left\{\chi_L,\frac1{t\lambda(q)}\right\},\qquad
+ \lambda(q)=2\sum_{i=1}^3(1-\cos q_i).
+\]
+Here the transform is the unnormalized sum. To check the convention,
+replace the exponent, up to an additive constant, by
+$-\tfrac t2\sum_{\{x,y\}}(\sigma_x-\sigma_y-u_x+u_y)^2$.
+The sum over spins is maximal at $u=0$ by Gaussian domination
+\cite{massFSS}. Indeed, the Gaussian on each bond crossing a reflection
+plane is a positive definite kernel, so the square of the partition
+function is at most the product for the two reflected halves. A
+maximizer exists modulo constants by coercivity. A maximizer with
+fewest edges having unequal $u$ must be constant, since reflection
+across such an edge would yield two maximizers with strictly smaller
+average count. Second variation at zero on a nonconstant Fourier mode
+gives the displayed bound.
+
+Both $\chi_L$ and $b_L$ converge uniformly on this interval. In fact,
+choose $R$ so that $S_R(K')<1/2$. The same local exit argument on
+all sufficiently large tori gives a uniform exponential tail, and
+uniqueness below $K_c$ gives uniform local convergence by taking
+subsequences of convergent couplings. The infrared bound thus passes
+to the limit at every nonzero frequency. Since $\lambda(q)\ge
+4|q|^2/\pi^2$ on $[-\pi,\pi]^3$, Parseval gives
+\[
+ b(t)\le\int_{\mathbb R^3}
+   \min\left\{\chi(t),\frac{\pi^2}{4t|q|^2}\right\}^2
+    \frac{d^3q}{(2\pi)^3}
+ =\frac{\pi\sqrt{\chi(t)}}{12t^{3/2}}.
+\]
+Consequently $tb_L\le \pi\sqrt{\chi_L}/(12\sqrt K)+o(1)$ uniformly.
+Integrate the finite differential inequality with $u=\chi_L(t)$,
+enlarge the upper endpoint to infinity, and let $L\to\infty$. This gives
+\[
+ K'-K\le \int_{\chi(K)}^\infty
+ \left(\frac1{6u^2}+\frac{\pi}{6\sqrt K\,u^{3/2}}\right)\,du.
+\]
+Taking $K'\uparrow K_c$ proves~\eqref{eq:massupper}.
+
+Apply \eqref{eq:massupper} to \eqref{eq:rootmass}. Since all roots
+eventually have $k\ge K_c/2$ and $1-e^{-U}\le U$ for $U\ge0$,
+this completes Theorem~\ref{thm:root}. The bracket is computable
+by real-root isolation and outward rounding. In general, evaluating
+$D_n$ by subtracting two rounded extensive logarithms can lose all
+accuracy on the hot side.
+
+
+\subsection{A lower bound on the distance}
+
+At the same measured coupling one can use the complementary
+mean-field bound
+\begin{equation}\label{eq:distancebelow}
+ K_c-K\ \ge\ \frac{1}{6\chi(K)}
+          \ \ge\ \frac{2K}{3}\tanh^2\!\left(\frac{\mu(K)}2\right),
+ \qquad 0<K<K_c.
+\end{equation}
+For the first inequality, on the periodic cube the zero-field
+Lebowitz inequality \cite{Leb} gives
+\[
+ \operatorname{Cov}(\sigma_0\sigma_x,\sigma_u\sigma_v)
+ \le G_L(0,u)G_L(x,v)+G_L(0,v)G_L(x,u).
+\]
+Indeed multiply the four-source sum by a vacuum sum. The component
+of $0$ in the union must contain another source. As in
+Lemma~\ref{lem:exit}, switching to each possible partner and
+dropping the connecting event gives the three pairings. Subtract
+the pairing with $x$. Coincident indices follow directly.
+Summing over $x$ and unordered edges gives $\chi_L'\le6\chi_L^2$.
+Integrate the reciprocal inequality from $K$ to $K'<K_c$, then
+let $L$ tend to infinity. As $K'\uparrow K_c$, the shell lower
+bound and continuity of $\mu$ imply $\chi(K')\to\infty$.
+
+For the second inequality we use the standard spectral
+representation, cf.\ \cite[Proposition~4.6, (4.24)--(4.25)]{ADC}.
+Here it follows directly from the finite transfer matrices. Take the infinite cylinder with square
+cross-section of side $b$. Let $h_j^{(b)}$ be its sum of correlations
+from the origin to layer $j$. By translation invariance it equals
+the correlation of the two layer spin sums divided by $b^2$.
+The transfer representation and the eigenvalue estimate in the
+proof of Proposition~\ref{prop:relative} give
+\[
+ h_j^{(b)}=\sum_i w_i t_i^{|j|},
+ \qquad w_i\ge0,\qquad 0<t_i\le e^{-\mu}.
+\]
+The Perron term vanishes by spin reversal. For each geometric
+sequence the ratio of its alternating to its ordinary sum over
+$j\in\mathbb Z$ is $((1-t_i)/(1+t_i))^2\ge\tanh^2(\mu/2)$.
+
+By periodization $h_j^{(b)}\le\sum_{y\in\mathbb Z^2}G((j,y))$.
+The reverse inequality in the limit inferior follows by embedding
+arbitrarily large free boxes and using GKS on finite partial
+sums. Thus dominated convergence in $j$ gives
+$\widehat G(\pi,0,0)\ge\chi\tanh^2(\mu/2)$. The infrared bound at
+this same frequency is $1/(4K)$. This proves \eqref{eq:distancebelow}.
+
+At a root put $a_n=-\log(18\delta)/n>0$.
+Together with \eqref{eq:rootmass} we obtain the finite interval
+\[
+ k+\frac{2k}{3}\tanh^2(a_n/2)\le K_c
+ \le k+\frac{v_n(k)}6+\frac{\pi}{3}\sqrt{\frac{v_n(k)}k}.
+\]
+In particular the distance of the threshold from criticality is
+at least $c/n^2$ for all large $n$. The two sides have different
+orders and do not determine a critical exponent.
+
+
+\begin{corollary}[Conditional rate]\label{cor:rate}
+Assume that $\mu(K_c-t)=t^{\nu+o(1)}$ for $t\downarrow0$
+with $0<\nu<\infty$. Then for any sequence of physical roots,
+$K_c-k=n^{-1/\nu+o(1)}$.
+\end{corollary}
+\begin{proof}
+The two sides of \eqref{eq:rootmass} imply
+$\log\mu(k)/\log n\to-1$. Divide by
+$\log\mu(k)/\log(K_c-k)\to\nu$.
+\end{proof}
+This implication gives no finite onset for the power law.
+The bound \eqref{eq:crit} is independent of it.
+
+\section{A continuation estimate that counts distinct poles}
+\label{sec:path}
+
+On one side of criticality a difference of logarithms is exponentially
+small. On the other it is separated from zero. To continue its
+derivative, one can clear its poles by a polynomial. The cost of
+dividing back at a prescribed point could be large. The availability
+of a whole real interval on either side permits a path on which this
+cost is at most exponential in the number of distinct poles.
+
+\begin{lemma}[Path estimate]\label{lem:path}
+Let $D$ be real on $[-1/10,2]$ and $D'$ have a meromorphic
+continuation $F$ through the closed disk $|s|\le4$. Assume that
+the real part of the integral of $F$ between real endpoints in the
+interval equals the change of $D$ along any path in the disk avoiding
+the poles. Let
+\[
+ H(s)=F(s)\prod_{j=1}^m\frac{s-\zeta_j}{12}
+\]
+be holomorphic there, with $|\zeta_j|\le6$. Suppose that
+$0<\epsilon\le1$ and
+\[
+ |H|\le A\quad (|s|\le4), \qquad
+ |H|\le A\sqrt{\epsilon}\quad(5/4\le s\le7/4).
+\]
+If $D(u_-)-D(u_+)\ge b>0$ whenever
+$u_-\in[-1/10,-1/20]$ and $u_+\in[13/10,17/10]$, then
+\begin{equation}\label{eq:path}
+ b\le2A\,\epsilon^{\alpha/2}1500^m,
+ \qquad \alpha=1-\frac{\log14}{\log16}>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Compose $H$ with $s=3/2+(z+z^{-1})/8$ on $1\le|z|\le16$.
+The inner circle maps to the short real segment and the whole
+annulus lies over $|s|<4$. Every $s$ in the rectangle
+\[
+ -1/10\le\Re s\le17/10,\qquad 0\le\Im s\le1/10
+\]
+has a preimage with $1\le|z|\le14$. Indeed the roots have product
+one, and the larger modulus is at most
+$8|s-3/2|+1\le8\sqrt{2.57}+1<14$. The three-circles theorem gives
+$|H|\le A\epsilon^{\alpha/2}$ throughout the rectangle.
+
+For an interval $I$ of length $l$ and $q\in\mathbb R$,
+\[
+ \frac1l\int_I\log\frac{12}{|t-q|}\,dt\le\log(24e/l).
+\]
+The integral is largest at the midpoint, where direct integration
+gives equality. Average the sum of these logarithms for
+$q=\Re\zeta_j$ over each of the two endpoint intervals. Choose
+$u_-$ and $u_+$ where the sums are at most their respective averages.
+Use the imaginary parts on $[1/20,1/10]$ to choose a height $v$
+in the same way. All three lengths are at least $1/20$, and
+$480e<1500$.
+
+Join $u_-$ vertically to $u_-+iv$, horizontally to $u_++iv$,
+and vertically to $u_+$. On the vertical pieces use the real
+coordinate differences as lower bounds on distance, and on the
+horizontal piece use the imaginary differences. Thus
+$\prod_{j=1}^m(|s-\zeta_j|/12)\ge1500^{-m}$ along the entire path.
+There is no pole on the path and the length is at most two.
+Integration in real part gives \eqref{eq:path}.
+\end{proof}
+
+We use this lemma for real linear combinations of logarithms
+of positive polynomials on a real segment, possibly with a
+holomorphic term real there. The integral property follows by
+differentiating the logarithm of the \emph{absolute value} along
+the path. A common zero makes no contribution when its total
+weighted multiplicity is zero. All other poles of the logarithmic
+derivative are simple. In particular a zero of high multiplicity
+requires just one factor in $H$.
+
+For reference, if the sum of the absolute residues is at most $M$,
+clearing all distinct poles in $|s|\le6$ bounds the resulting
+partial fractions by $M$ on $|s|\le4$. Each factor has modulus at
+most $10/12$. For an inside pole its own factor cancels the denominator
+at a cost $1/12$, and a pole outside has distance at least two.
+An extra holomorphic summand contributes at most its original bound.
+
+\section{Two volumes and shrinking disks}\label{sec:pair}
+
+We use $1/4<x_c<1$, since comparison with a square-lattice layer
+gives $K_c\le\frac12\log(1+\sqrt2)$ \cite{DCT}.
+In the next proposition the center need not be known to be critical.
+
+\begin{proposition}[A finite zero count]\label{prop:count}
+Let $n\ge3$, $1/4<x_0<1$, $0<a\le\min(1/32,(1-x_0)/3)$,
+$x=x_0+as$, and
+\[
+ D(s)=8\log B_n(x)-\log B_{2n}(x).
+\]
+Suppose $D(s)\ge d$ on $[-1/10,-1/20]$ and
+$0\le D(s)\le\epsilon$ on $[1,2]$, with
+$0<\epsilon<d\le1/64$. The number $m$ of distinct poles of
+$D'$ in $|s|\le6$ satisfies
+\begin{equation}\label{eq:finitecount}
+ m\ge
+ \frac{(\alpha/2)\log(1/\epsilon)
+             -\log(2\cdot10^5 n^3/(d-\epsilon))}
+      {\log1500}.
+\end{equation}
+They give distinct zeros in the union for $n,2n$ in
+$|x-x_0|\le6a$.
+\end{proposition}
+
+\begin{proof}
+The absolute residues sum to at most $48n^3$. For a polynomial
+$B$ of degree $q$ with nonnegative coefficients, the first two
+derivatives of $\log B$ in $\log x$ are the mean and variance of
+the degree under weights proportional to the monomials at $x$.
+Hence on $[1,2]$, $|D''|\le10^5 n^6$ using
+$(a/x)^2\le16$ and $16[8(9+3)+576+24]<10^5$.
+A forward difference of length $\sqrt{\epsilon}/n^3$ bounds
+$|D'|$ on $[5/4,7/4]$ by $10^5 n^3\sqrt{\epsilon}$
+for $n\ge3$. Apply Lemma~\ref{lem:path} with
+$A=10^5 n^3$ and $b=d-\epsilon$.
+\end{proof}
+
+Take $x_0=x_c$, $d=1/64$ and $K_a=-\frac12\log(x_c+a)$.
+Theorem~\ref{thm:mass} and monotonicity of $\mu$ permit
+\begin{equation}\label{eq:eps}
+ \epsilon=600K_c^2 n^4
+       \exp[-(n-2)\mu(K_a)].
+\end{equation}
+For fixed admissible $a$, $\mu(K_a)>0$, so the count is at least
+$\alpha n\mu(K_a)/(2\log1500)-O(\log n)$. The disk maps into
+$|K-K_c|\le48a$ because $\Re x>1/16$ on it.
+All radii hereafter are in $x$ unless specified otherwise.
+
+\subsection{A disk centered at an algebraic root}
+
+Let $\widehat x_n$ be the \emph{smallest} root of
+\eqref{eq:polynomial} in $(0,1)$ and write
+$\widehat k_n=-\frac12\log\widehat x_n$. At all smaller positive
+$x$ we have $D_n>\delta$ by continuity, absence of further roots
+and $D_n(K_c)>\delta$. This explains the change of root convention.
+The largest root alone need not certify a whole interval on its left.
+
+Here are two ways to apply Proposition~\ref{prop:count} with
+$x_0=\widehat x_n$ and $d=\delta$. For admissible $a$ it
+suffices to bound $\mu(t)$ from below at
+$t=-\frac12\log(\widehat x_n+a)$. Given such a bound $L$, use
+\begin{equation}\label{eq:measured}
+ \epsilon=600\,n^4\exp[-(n-2)L],
+\end{equation}
+since $K_c<1$. When $\epsilon<1/512$ we may replace the quantity
+inside the second logarithm of \eqref{eq:finitecount} by
+$4\cdot10^7n^3$, since $\delta\ge1/129$.
+
+\paragraph{Two measured levels.}
+For $3\le l<n$ take $a=\widehat x_l-\widehat x_n$ if it satisfies
+the positive size restrictions. Then
+$L=-\log(18\delta)/l$ works by \eqref{eq:rootmass}. For
+$l=\lfloor n/\log^2 n\rfloor$ the lower bound at $l$ eventually
+exceeds the upper bound at $n$, so $a>0$ by monotonicity of the
+mass. The radius tends to zero and \eqref{eq:measured} gives at
+least $c\log^2 n$ distinct paired zeros for large $n$. This test
+alone makes no assertion that its disk contains $x_c$.
+
+\paragraph{One measured level and a certified radius.}
+Write $C(t)=1/6+\pi/(3\sqrt t)$. Taking $U=\mu(t)$ in
+\eqref{eq:massupper} yields
+\begin{equation}\label{eq:massdistance}
+ K_c-t\le C(t)\sqrt{\mu(t)},\qquad
+ L=\left(\frac{\widehat k_n-t}{C(t)}\right)^2\le\mu(t).
+\end{equation}
+The first inequality holds for $0<t<K_c$, since
+$1-e^{-\mu}\le\min(1,\mu)$. The second uses $0<t\le\widehat k_n$.
+Let $E_n$ be the right side of \eqref{eq:crit} at $\widehat k_n$.
+The additional test $2E_n\le6a$ certifies inclusion of $x_c$
+because $\widehat x_n-x_c\le2(K_c-\widehat k_n)$.
+Taking $a=(\log n)/\sqrt n$ eventually passes both the geometric
+and the inclusion tests. Since $t\to K_c>0$ and
+$\widehat k_n-t\ge a/2$, \eqref{eq:measured} again gives at least
+$c\log^2 n$ distinct paired zeros. This version uses only the
+polynomials for $n$ and $2n$. Strict inequalities with outward
+rounding suffice for all the tests.
+
+\subsection{Any two sizes}
+
+The periodic pressure per site is decreasing and convex in any one
+period. Indeed, with the other periods fixed one divides
+$f(t)=t^{-1}\log\sum_i\lambda_i^t$ by the transverse area. At real
+$t>0$ put $p_i=\lambda_i^t/\sum_j\lambda_j^t$
+and $\mathcal H=-\sum_i p_i\log p_i$. Differentiating gives
+\[
+ f'(t)=-\mathcal H/t^2,\qquad
+ f''(t)=2\mathcal H/t^3+
+        \operatorname{Var}_p(\log\lambda_i)/t\ge0 .
+\]
+For $n<m\le2n$, interpolate one coordinate at a time between $n$
+and $2n$, keeping the other two at integer values. In the resulting
+upper bound on $P_m$ the all-$2n$ corner has weight
+$((m-n)/n)^3$ and all other pressures are at most $P_n$.
+For $m>2n$ use monotonicity. Thus for all $m>n$,
+\begin{equation}\label{eq:convex}
+ P_n-P_m\ge
+ \min(1,(m-n)/n)^3\,D_n/(8n^3).
+\end{equation}
+
+Use $x=x_c+as$ and now put
+\[
+ D(s)=n^{-3}\log B_n(x)-m^{-3}\log B_m(x)=P_n-P_m .
+\]
+On the cold interval it exceeds $1/(512n^6)$ by
+\eqref{eq:convex}. On $[1,2]$, $0\le D\le P_n-P\le\epsilon$ for
+\eqref{eq:eps} sufficiently small by Lemma~\ref{lem:quad}.
+The sum of absolute residues of the derivative is at most six.
+We need derivative control which remains uniform even as
+$m/n\to\infty$.
+
+Write $y=\log x$, $g_j(y)=j^{-3}\log B_j(e^y)$.
+Both $g_n$ and $g_m$ are convex and $g_n''\le9n^3$.
+For $s\in[5/4,7/4]$ displace $s$ by $\pm h$,
+$h=\sqrt\epsilon/n^3$. The two absolute displacements $u$ in $y$
+lie between $ah$ and $4ah$. The derivative of $g_m$ lies between
+its two secants. Each differs from the corresponding secant of
+$g_n$ by at most $\epsilon/u$, and the latter differs from
+$g_n'$ by at most $9n^3u$. Multiplying by $a/x\le4a$ proves
+\[
+                |D'(s)|\le C n^3\sqrt{\epsilon}
+\]
+with an absolute constant. Thus for $\epsilon\le1/(1024n^6)$
+Lemma~\ref{lem:path} with $b=1/(1024n^6)$ gives, for the number
+$j$ of distinct uncancelled poles in $|s|\le6$,
+\begin{equation}\label{eq:pairgeneral}
+ j\log1500\ge(\alpha/2)\log(1/\epsilon)-O(\log n).
+\end{equation}
+All constants are independent of $m$ and of the admissible $a$.
+For fixed $a$ this proves \eqref{eq:two} on choosing $6a$ small
+enough. In particular in every interval $[N,2N]$ of sufficiently
+large sizes at most one $n$ has $J_n(U)<c_U n/4$. Two such sizes
+would contradict \eqref{eq:two}.
+
+\begin{corollary}[Shrinking neighborhoods]\label{cor:shrink}
+For any $0<\gamma<1/2$, each cube in $[N,2N]$, with at most
+one exception, has at least $c N^{2\gamma}$ distinct zeros in
+$|x-x_c|\le6N^{-1/2+\gamma}$ for all large $N$.
+Under the assumption of Corollary~\ref{cor:rate}, for
+$0<\gamma<1/\nu$ the corresponding radius $6N^{-1/\nu+\gamma}$
+gives at least $N^{\nu\gamma-\eta}$ such zeros for every $\eta>0$
+and all sufficiently large $N$, again with at most one exception.
+\end{corollary}
+\begin{proof}
+With $a=N^{-1/2+\gamma}$, \eqref{eq:massdistance} at $K_a$
+and $K_c-K_a\ge a/2$ give $\mu(K_a)\ge c a^2$.
+Thus $\log(1/\epsilon)$ in \eqref{eq:eps} is at least
+$c' N^{2\gamma}$ throughout the interval. In the second case
+$n\mu(K_a)=N^{\nu\gamma+o(1)}$ uniformly. Apply
+\eqref{eq:pairgeneral} to any two sizes in the interval, absorbing
+the fixed factors in the second assertion by first using a smaller
+$\eta$.
+\end{proof}
+
+These conclusions concern distances and counts. They do not give
+a limiting distribution at the scale of the first zero.
+
+\section{Each individual cube}\label{sec:single}
+
+A pair estimate leaves open an exceptional sequence of individual
+sizes. We resolve the multiplicity count on every sufficiently large
+cube by separating the two possible behaviors of the real pressure.
+Put
+\[
+ p(x)=P(-\tfrac12\log x)+\tfrac32\log x
+          =\lim_{n\to\infty} n^{-3}\log B_n(x).
+\]
+This limit is uniform on compact positive intervals near $x_c$,
+since the derivatives in $\log x$ have absolute value at most three.
+
+\subsection{Removing roots of small total multiplicity}
+
+Choose $R>0$ with the closed disk of radius $R$ about $x_c$ in
+$U$ and away from $0$ and $1$. Suppose a subsequence has $o(n^3)$
+zeros in this disk, with multiplicities. Factor $B_n$ into linear
+factors. On the real interval $I=[x_c-R/3,x_c+R/3]$ the inside
+zeros contribute
+\[
+ n^{-3}\sum_{\rm inside}\log|x-\zeta|\ \longrightarrow\ 0
+                  \quad\text{in } L^1(I).
+\]
+Indeed, the integral of the absolute logarithm for one root is
+bounded independently of its height above the axis. The positive
+part is bounded by the diameter estimate, and the negative part is
+dominated by $\log^-|x-\Re\zeta|$.
+
+For outside roots subtract the value at $x_c$ in each logarithm.
+The remaining contribution is the real part of
+\[
+ F_n(z)=n^{-3}\sum_{\rm outside}
+       \log\left(1+\frac{z-x_c}{x_c-\zeta}\right),
+                 \qquad |z-x_c|<R/2 .
+\]
+Use the Taylor branch at the center. The bound
+$|F_n|\le3\log2$ follows from the degree. The constants left over,
+including the normalized logarithm of the leading coefficient, are
+bounded by integrating on $I$. Pass to a subsequence where these
+constants converge and $F_n$ converges locally uniformly by Montel's
+theorem. The real trace plus the limiting constant agrees with $p$
+almost everywhere on $I$, hence everywhere by continuity.
+Thus $P$ is real analytic at $K_c$. Contraposition proves the
+positive volume-density assertion of Theorem~\ref{thm:zeros}.
+
+\subsection{If the pressure is analytic}
+
+Suppose now that $p$ extends holomorphically across $x_c$. Choose
+a fixed admissible $a$ so small that $x=x_c+as$, $|s|\le7$,
+lies in this extension and in $U$. On the real axis let
+\[
+ E(s)=\log B_n(x)-n^3p(x)=A_n(K).
+\]
+On the cold interval $E>1/512$ by \eqref{eq:tail}. On $[1,2]$
+we have $0\le E\le e^{-c_a n}$ for large $n$ by
+\eqref{eq:eps} and Lemma~\ref{lem:quad}. The polynomial
+degree bound and analyticity give $|E''|\le C_a n^6$ there.
+The forward difference with step $e^{-c_a n/2}/n^3$ therefore
+bounds $|E'|$ by $C_a' n^3e^{-c_a n/2}$ on $[5/4,7/4]$.
+
+Continue $E'$ as $aB_n'(x)/B_n(x)-n^3a p'(x)$. Clearing the
+distinct poles in $|s|\le6$ bounds the resulting function by
+$C_a'' n^3$ on $|s|\le4$, including the analytic part. Apply
+Lemma~\ref{lem:path} with $b=1/1024$ and $\epsilon=e^{-c_a n}$.
+There must be at least $c'_a n$ distinct poles, all from $B_n$.
+This proves the alternative and completes Theorem~\ref{thm:zeros}.
+
+\begin{corollary}
+For each fixed $U$, $J_n(U)\to\infty$ along all integer sizes.
+\end{corollary}
+\begin{proof}
+Only the nonanalytic case requires proof. If the number of distinct
+roots in the closed disk of radius $R$ stays bounded along a
+subsequence, pass to a further one on which their number is fixed
+and all their locations converge. Jensen's formula and positivity
+of the coefficients give, for the disk $B(x_c,\rho)$,
+\[
+ N_n(B(x_c,\rho))\log2
+ \le\log\frac{B_n(x_c+2\rho)}{B_n(x_c)}
+ \le3n^3\log(1+2\rho/x_c).
+\]
+Use a slightly larger outer radius and then a limit if needed.
+Thus all roots converging to the center together have $o(n^3)$
+multiplicity, by letting $\rho$ decrease after the limsup. Every
+other root stays outside some fixed smaller disk. This contradicts
+positive volume density in that disk.
+\end{proof}
+
+
+\section{Analytic pressure with a positive density of distinct zeros}
+\label{sec:example}
+
+What if one could strengthen the linear count to a positive density
+of distinct zeros? Even this would not by itself disprove real
+analyticity. We construct two families with the same limiting pressure
+and the same exponential rate of the high-temperature excess.
+The first has linearly many zeros near a transition of the excess.
+The second has a positive density of distinct zeros there.
+
+Watanabe \cite{massWat} studies a related separation of limiting
+real-field pressure and finite zeros for antiferromagnets on random
+lifts. We work directly with temperature polynomials, retaining
+several constraints of a bipartite Ising cube. No local Hamiltonian
+is asserted for the example.
+
+\begin{proposition}\label{prop:counter}
+Fix $0<p<1/2$, set $x_*=(p/(1-p))^{1/6}$ and let $n$ run through
+sufficiently large powers of two. Take either $m=n$ or $m=n^3/16$.
+There are reciprocal polynomials $\widetilde B_n$ of degree $3n^3$
+with positive even integer coefficients at every even degree, no
+odd powers, $\widetilde B_n(0)=2$ and $\widetilde B_n(1)=2^{n^3}$.
+For $x=e^{-2K}$ write
+\[
+ 3Kn^3+\log\widetilde B_n(x)=n^3\widetilde P(K)+\widetilde E_n(x),
+ \qquad
+ \widetilde P(K)=3K+\tfrac34\log(1+x^2)+\tfrac14\log(1+x^6).
+\]
+The excess stays bounded for all real $K$. For fixed $0<x\le1$,
+\[
+ \lim_n\widetilde E_n(x)=
+ \begin{cases}
+  \log2& x<x_*,\\
+  \log(3/2)&x=x_*,\\
+  0&x>x_*.
+ \end{cases}
+\]
+On $x_*<x<1$ the excess is positive for large $n$ and
+$-\lim_n n^{-1}\log\widetilde E_n(x)$ exists in $(0,\infty)$
+and is the same for both choices of $m$.
+Every sufficiently small fixed disk about $x_*$ contains
+$\Theta(m)$ distinct zeros.
+\end{proposition}
+
+\begin{proof}
+Put $y=x^6$, $A_l=(1+y)^l$, $k_l=\lfloor pl\rfloor$ and
+\[
+ T_l=\sum_{j=0}^{k_l}\binom lj(y^j+y^{l-j}),\qquad
+ V_l=\binom l{k_l}(y^{k_l}+y^{l-k_l}).
+\]
+For $S=T_l$ or $V_l$ put
+$Q_l(S)=A_l^2+A_l S-2^l S(1)y^l$. Use
+\[
+ \widetilde B_n(x)=(1+x^2)^{3n^3/4}
+  (1+y)^{n^3/4-2m-2n}\,Q_m(T_m)\,Q_n(V_n).
+\]
+Each $Q_l$ is reciprocal of degree $2l$ with value $4^l$ at one.
+The subtraction affects only the middle coefficient, where
+$\binom{2l}l\ge4^l/(2l+1)$ more than covers it since
+$2^{-l}T_l(1)$ is exponentially small by the binomial tail bound.
+All coefficients of $Q_m(T_m)$ are even, since
+$A_m\equiv T_m\equiv1+y^m\bmod 2$. The two constant terms are
+two and one respectively. Multiplication by the full range of
+even powers in the first factor fills the gaps between powers
+of $x^6$. This proves the coefficient, degree and state-count claims.
+
+The two contributions to the excess are $\log(Q_l(S)/A_l^2)$.
+For $y>0$,
+\[
+ 0\le \frac{S}{A_l}-\frac{2^l S(1)y^l}{A_l^2}
+ \le\frac{S}{A_l}\le1.
+\]
+The first inequality follows term by term from $1+y\ge2\sqrt y$
+and $y^j+y^{l-j}\ge2y^{l/2}$. In fact, the subtracted term is
+at most $(2\sqrt y/(1+y))^l$ times $S/A_l$.
+
+Write $q=y/(1+y)$. The fraction $T_l/A_l$ is the probability of
+the two tails of a binomial variable with parameters $l,q$, and
+$V_l/A_l$ is the probability of their two inner endpoints.
+The law of large numbers and the central limit theorem give the
+three limits, with $V_l/A_l=O_p(l^{-1/2})$ at $q=p$ by Stirling's
+formula. Away from the threshold the stated convergence is
+exponential on compact subsets of $(0,x_*)$ and $(x_*,1]$.
+For $p<q<1/2$ both fractions equal
+$\exp[-l I(p,q)+o(l)]$, where
+\[
+ I(p,q)=p\log(p/q)+(1-p)\log((1-p)/(1-q))>0.
+\]
+Indeed the term at $k_l$ gives the lower bound and the binomial
+tail has at most $2(l+1)$ times that mass, by reflection and
+unimodality for large $l$. The subtraction is relatively negligible.
+The $n$-factor thus enforces rate $I(p,q)$ even if $m/n\to\infty$.
+In particular, $\widetilde E_{2n}/\widetilde E_n\to0$ there,
+so $8\widetilde E_n-\widetilde E_{2n}$ has the same rate.
+
+To count zeros, choose $a>0$ so small that $|x-x_*|\le6a$ lies
+in the given disk, the disk misses the zeros of the two fixed
+bases $1+x^2,1+x^6$, and $0<x_*-6a<x_*+6a<1$. Apply
+Lemma~\ref{lem:path} to the first contribution alone,
+$D(s)=\log(Q_m(T_m)/A_m^2)$ at $x=x_*+as$.
+The real gap is at least $(\log2)/2$ eventually, while
+$|D|\le e^{-c_a m}$ on $[1,2]$. The rational derivative has
+sum of absolute residues $O(m)$, and $D''=O_a(m^2)$ on that
+segment by the degree and variance bound. A forward difference
+of length $e^{-c_a m/2}/m$ gives
+$|D'|=O_a(m e^{-c_a m/2})$ on the shorter interval.
+Clearing the distinct poles gives the disk bound $O_a(m)$, so
+there are at least $c'_a m$ poles, all from the numerator.
+The two variable factors have combined degree $12(m+n)$ in $x$,
+giving the upper bound.
+\end{proof}
+
+The bulk pressure is real analytic even for the second family.
+The inside zeros then cannot be discarded in absolute value as in
+Section~\ref{sec:single}. Their effect on the real trace can still
+be analytic.
+
+
+\section{Discussion}
+
+The two-volume formula determines a spatial decay rate through a
+difference of unmarked free energies. Its finite accuracy concerns
+exact partition sums. It does not make their enumeration efficient.
+The critical interval is obtained without a scaling ansatz and the
+conditional power in Corollary~\ref{cor:rate} is a separate conclusion.
+
+The polynomial example preserves a low-temperature twofold excess,
+an exponentially small hot excess and either $\Theta(n)$ or $\Theta(n^3)$ distinct zeros near the threshold. It imposes neither nearest-neighbor gluing nor the spin
+correlation inequalities. For the actual lattice, the remaining
+issue is how the zeros contribute after division by volume.
+For example, a conjugate pair at displacements $\rho e^{\pm i\theta}$
+from a real expansion point contributes
+$-2\cos(k\theta)/(k\rho^k)$ to the order-$k$ logarithmic coefficient.
+Counts alone discard precisely this angular information.
+
+\section*{Use of AI-assisted tools}
+The author used models from OpenAI's GPT series and AI agents in
+this research. These systems contributed substantially to the
+development of proof strategies, the drafting of proofs, checks of
+the transfer, susceptibility and complex-variable arguments, and
+the preparation and revision of the manuscript. The author designed
+the research workflow, coordinated the agents, and selected the
+approaches to pursue. The author takes full responsibility for the
+mathematical arguments, calculations, and text of this paper.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{ADC} M. Aizenman and H. Duminil-Copin,
+Marginal triviality of the scaling limits of critical 4D Ising and
+$\phi_4^4$ models, \emph{Ann. of Math.} \textbf{194} (2021), 163--235,
+\url{https://arxiv.org/abs/1912.07973}.
+
+\bibitem{massAF} M. Aizenman and R. Fern\'andez,
+On the critical behavior of the magnetization in high-dimensional Ising models,
+\emph{J. Stat. Phys.} \textbf{44} (1986), 393--454, in particular (5.31).
+
+\bibitem{Current} M. Aizenman,
+Geometric analysis of $\phi^4$ fields and Ising models. Parts I and II,
+\emph{Commun. Math. Phys.} \textbf{86} (1982), 1--48.
+
+\bibitem{massAlves} N. A. Alves, J. R. Drugowich de Felicio and U. H. E. Hansmann,
+Partition function zeros and leading-order scaling correction of the 3D Ising model
+from multicanonical simulations, \emph{J. Phys. A} \textbf{33} (2000), 7489--7498.
+
+\bibitem{massBBCKK} M. Biskup, C. Borgs, J. T. Chayes, L. J. Kleinwaks and R. Koteck\'y,
+Partition function zeros at first-order phase transitions: a general analysis,
+\url{https://arxiv.org/abs/math-ph/0304007}.
+
+\bibitem{BJ} C. Borgs and W. Janke,
+New method to determine first-order transition points from finite-size data,
+\emph{Phys. Rev. Lett.} \textbf{68} (1992), 1738--1741.
+See also Eq.~(3) of the preprint FUB-HEP 6/91.
+
+\bibitem{DSS} J. Ding, J. Song and R. Sun.
+A new correlation inequality for Ising models with external fields.
+\emph{Probab. Theory Relat. Fields} \textbf{186} (2023), 477--492.
+\href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243}.
+
+\bibitem{DCT} H. Duminil-Copin and V. Tassion,
+A new proof of the sharpness of the phase transition for Bernoulli
+percolation and the Ising model, \emph{Commun. Math. Phys.}
+\textbf{343} (2016), 725--745. Correction, \textbf{359} (2018), 821--822.
+
+\bibitem{Fisher} M. E. Fisher,
+The nature of critical points,
+in \emph{Lectures in Theoretical Physics}, vol.~VII C,
+University of Colorado Press (1965).
+
+\bibitem{FV} S. Friedli and Y. Velenik,
+\emph{Statistical Mechanics of Lattice Systems: A Concrete Mathematical
+Introduction}, Cambridge University Press (2017), Chapter 3.
+
+\bibitem{massFSS} J. Fr\"ohlich, B. Simon and T. Spencer,
+Infrared bounds, phase transitions and continuous symmetry breaking,
+\emph{Commun. Math. Phys.} \textbf{50} (1976), 79--95.
+
+\bibitem{GHS} R. B. Griffiths, C. A. Hurst and S. Sherman,
+Concavity of magnetization of an Ising ferromagnet in a positive
+external field, \emph{J. Math. Phys.} \textbf{11} (1970), 790--795.
+
+\bibitem{massHubInt} K. H\"ubner,
+Critical intervals from field moments of the Ising model,
+preprint (2026), \url{https://hexagonmath.org/2612.06063v1}.
+
+\bibitem{massHubBound} K. H\"ubner,
+Two finite certificates for the critical coupling of the simple-cubic Ising model,
+preprint (2026), \url{https://hexagonmath.org/2612.04854v1}.
+
+\bibitem{massJK} W. Janke and R. Kenna,
+Density of partition function zeroes and phase transition strength,
+\emph{Comput. Phys. Commun.} \textbf{147} (2002), 443--446.
+
+\bibitem{GKS} D. G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}.
+
+\bibitem{Leb} J. L. Lebowitz,
+GHS and other inequalities, \emph{Commun. Math. Phys.}
+\textbf{35} (1974), 87--92.
+
+\bibitem{massLi} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
+An exact solution to the three-dimensional Ising model: the arithmetic construction,
+preprint (2026), \url{https://arxiv.org/abs/2612.31314v1}.
+
+\bibitem{Lieb} E. H. Lieb,
+A refinement of Simon's correlation inequality,
+\emph{Commun. Math. Phys.} \textbf{77} (1980), 127--135.
+
+\bibitem{massLSS} J. Liu, A. Sinclair and P. Srivastava,
+Fisher zeros and correlation decay in the Ising model,
+\url{https://arxiv.org/abs/1807.06577}.
+
+\bibitem{LPS} Y. Liu, R. Panis and G. Slade,
+The torus plateau for the high-dimensional Ising model,
+\url{https://arxiv.org/abs/2405.17353v2}.
+
+\bibitem{MaSpec} Q. Ma,
+Spectral entropy and the shape of critical Ising tori in three dimensions,
+preprint (2026), \href{https://github.com/hkjtsgmc79-boop/ising-phase-stability/commit/bdac6e9c898e3f17ea511756e59b0338ffdb2582}{GitHub archive, version 1, commit \texttt{bdac6e9}}.
+
+\bibitem{MaT} Q. Ma,
+Surface tension in the three-dimensional Ising model:
+Lee--Yang zeros, Fisher zeros, and tunneling,
+preprint (2026), \url{https://doi.org/10.5281/zenodo.25590151}.
+
+\bibitem{massMK} S. Morita and N. Kawashima,
+Tensor renormalization group calculations of partition-function ratios,
+\emph{J. Phys. Soc. Jpn.} \textbf{95} (2026), 044001,
+\url{https://arxiv.org/abs/2512.03395v2}.
+
+\bibitem{massN} M. P. Nightingale,
+Scaling theory and finite systems,
+\emph{Physica A} \textbf{83} (1976), 561--572.
+
+\bibitem{massQiu} Z. Qiu,
+Upper and lower bounds for the critical point of the three-dimensional Ising model,
+preprint (2026), \url{https://arxiv.org/abs/2611.31872}.
+
+\bibitem{massWat} Y. Watanabe,
+Critical zeros of Ising antiferromagnets on random lifts with the same limiting pressure,
+preprint (2026), \url{https://hexagonmath.org/2612.06472v1}.
+
+\bibitem{massW} J. Wosiek,
+Locating analytically critical temperatures in some statistical systems,
+\emph{Phys. Rev. B} \textbf{49} (1994), 15023.
+
+\bibitem{YL} C. N. Yang and T. D. Lee,
+Statistical theory of equations of state and phase transitions.
+I. Theory of condensation,
+\emph{Phys. Rev.} \textbf{87} (1952), 404--409.
+\end{thebibliography}
+\end{document}

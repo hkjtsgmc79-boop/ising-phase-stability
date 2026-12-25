@@ -1,31 +1,32 @@
 cff-version: 1.2.0
-message: "Please cite the v1 preprint archived on Zenodo."
-title: "Stability of the Ising Phases at Every Noncritical Coupling"
+message: Please cite this preprint using the version and archive link below.
+title: Correlation Length and Fisher Zeros from Two Periodic Volumes of the Three-Dimensional
+  Ising Model
 authors:
+- family-names: Ma
+  given-names: Qianli
+  orcid: https://orcid.org/0009-0004-8256-0999
+  affiliation: College of Computer Science and Technology, Zhejiang University / Wujie
+    AI
+version: '1'
+date-released: '2026-12-25'
+url: https://github.com/hkjtsgmc79-boop/ising-phase-stability/tree/archive/two-scale-fisher-v1
+keywords:
+- three-dimensional Ising model
+- periodic boundary conditions
+- correlation length
+- Fisher zeros
+- critical coupling
+preferred-citation:
+  type: unpublished
+  title: Correlation Length and Fisher Zeros from Two Periodic Volumes of the Three-Dimensional
+    Ising Model
+  authors:
   - family-names: Ma
     given-names: Qianli
-    affiliation: "Zhejiang University and Wujie AI"
-    orcid: "https://orcid.org/0009-0004-8256-0999"
-version: "v1"
-date-released: "2026-12-22"
-doi: "10.5281/zenodo.25516299"
-url: "https://doi.org/10.5281/zenodo.25516299"
-repository-code: "https://github.com/hkjtsgmc79-boop/ising-phase-stability"
-license: CC-BY-4.0
-preferred-citation:
-  type: generic
-  status: preprint
-  title: "Stability of the Ising Phases at Every Noncritical Coupling"
-  authors:
-    - family-names: Ma
-      given-names: Qianli
-      orcid: "https://orcid.org/0009-0004-8256-0999"
-  publisher:
-    name: Zenodo
+    orcid: https://orcid.org/0009-0004-8256-0999
+    affiliation: College of Computer Science and Technology, Zhejiang University /
+      Wujie AI
   year: 2026
-  date-published: "2026-12-22"
-  version: "v1"
-  pages: 5
-  doi: "10.5281/zenodo.25516299"
-  url: "https://zenodo.org/records/25516299"
-  license: CC-BY-4.0
+  version: '1'
+  url: https://github.com/hkjtsgmc79-boop/ising-phase-stability/tree/archive/two-scale-fisher-v1
