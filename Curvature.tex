@@ -1,0 +1,741 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsfonts,amssymb,amsthm}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{20,57,80}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Conformal Curvature Corrections and a Common Free-Energy Constant in the Three-Dimensional Ising Model},pdfauthor={Qianli Ma}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Qianli Ma}}
+\fancyhead[R]{\small\itshape Curvature corrections for the Ising field}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\crit}{K_{\rm c}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sph}{\mathrm{sph}}
+\newcommand{\sfld}{\Phi_{\sph}}
+\newcommand{\F}{F_{\sph}}
+\newcommand{\De}{\Delta_{\mathrm{E}}}
+\newcommand{\Ds}{\Delta_{\mathrm{S}}}
+\newcommand{\ball}{\mathsf B}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\textsc{Mathematical physics}\hfill Preprint v1 \quad 25 December 2026}\par
+\vspace{4pt}\hrule height 0.45pt
+\vspace{17pt}
+{\LARGE\bfseries\color{ink} Conformal Curvature Corrections and a\\[3pt]
+Common Free-Energy Constant in the\\[3pt]
+Three-Dimensional Ising Model\par}
+\vspace{13pt}
+{\large Qianli Ma}\par
+\vspace{4pt}
+{\small College of Computer Science and Technology, Zhejiang University\\
+Wujie AI\\
+\href{https://orcid.org/0009-0004-8256-0999}{ORCID 0009-0004-8256-0999}}
+\end{center}
+\begin{abstract}
+For a positive magnetic source on the round three-sphere we study the logarithm of the moment generating function of the critical Ising spin field. Assuming specified scaling limits and a density comparison across a gap, we prove a large-source expansion through order one. The second moment of the homogeneous magnetic covariance multiplies the quadratic form of the conformal Laplacian. The constant term is the same for every strictly positive $C^4$ profile. An additional relative mixing hypothesis yields an inverse-radius error bound. We obtain an integrable error by varying the field against a fixed plus boundary, then using a local conformal change of variables to remove the first derivative of the source. We give bounds for recovering two bulk coefficients from the uniform spherical transform. Three even moments of one fixed flat test also recover the spin dimension, magnetic amplitude and second-moment length in the limit of large order. Independently of the scaling assumptions, we prove two bounds on nonuniform pressure on finite ferromagnetic graphs and a gradient expansion with an explicit remainder for periodic positive fields on the cubic lattice.
+\end{abstract}
+
+\section{The constant after the bulk and curvature terms}\label{sec:main}
+
+Let $\sfld$ be the zero-field critical spin on the unit round sphere $S^3$, with the spin normalization specified in Section~\ref{sec:inputs}. A smear uses ordinary volume. Angle brackets denote the \emph{average} over the sphere, of volume $V=2\pi^2$. For spin dimension $\Delta$ put
+\[
+ z=3-\Delta,\qquad q=3/z,\qquad p=q-1=\Delta/z,\qquad
+ \W_R[f]=V^{-1}\log \E\exp\{R^z\sfld(f)\}.
+\]
+The homogeneous magnetic pressure increment in flat space at field $t>0$ is $At^q$. Write $g$ for the connected spin covariance density in the unit magnetic field on $\R^3$ and $\mu_j=\int_{\R^3}|w|^j g(w)\dd w$. We use the sign of the log partition function throughout.
+
+\begin{theorem}[A common constant]\label{thm:main}
+Assume the three inputs in Section~\ref{sec:inputs}. There is a finite real number $\F$ such that for every strictly positive $f\in C^4(S^3)$, with $u=f^{1/(2z)}$,
+\begin{equation}\label{eq:main}
+ \W_R[f]=A R^3\av{u^6}
+ -\frac{z^2\mu_2}{3} R\,\Y(u)+\F+o(1),\qquad
+ \Y(u)=\av{|\nabla u|^2+\tfrac34 u^2},
+\end{equation}
+as $R\to\infty$. More precisely, set
+\begin{equation}\label{eq:C}
+ C_f(R)=\W_R[f]-A R^3\av{f^q}+\frac{z^2\mu_2}{3}R\,\Y(f^{1/(2z)}).
+\end{equation}
+Then $\int_0^\infty |C_f'(R)|\dd R$ and $\int_0^\infty |C_f(R)-C_1(R)|\dd R/R$ are finite. For strictly positive $C^2$ profiles we also give a uniform bound in $R$ on $|C_f(R)|$.
+\end{theorem}
+
+The coefficient $3/4$ is one eighth of the scalar curvature of the unit three-sphere. Thus the two local terms have a geometric interpretation. For the metric $u^4$ times the round metric, $V\av{u^6}$ is the volume and $8V\Y(u)$ is the integral of scalar curvature, by the conformal transformation law and integration by parts. Hogervorst \cite[(1.1)]{Ho} gives the cubic, linear and constant terms for the logarithm of a three-sphere partition function with a local cutoff, relating the first two terms to volume and scalar-curvature counterterms. The same powers are therefore natural in a local expansion. The question is whether a contribution depending on the shape of the source can survive at order one.
+
+Our argument first controls the change of a local magnetization when an exterior field is altered. A pointwise bound of order $L^{-3}$ at distance $L$ leads to a logarithm in the integral needed here. Keeping a single boundary condition throughout a field integral gives summability with weight $L^2$. A conformal chart adapted to the source at each observation point then makes the local perturbation quadratic. The resulting estimate applies both to variation of the scale and to variation of the source, which proves the assertion about the constant.
+
+There is a close formal precedent for the coefficient. In the Adler--Zee formula, as presented by Herzog and Nishioka \cite[Section 5.1, (5.2)--(5.3)]{HN}, the scalar-curvature coefficient in the effective action includes a second spatial moment of the stress-tensor trace correlation, with prefactor $1/[4d(d-1)(d-2)]$, and a separate metric-variation term. In $d=3$ a formal substitution of $z^2 g$ for the separated connected trace correlation at unit magnetic coupling gives $z^2\mu_2/24$ from the moment alone. This matches the magnitude in \eqref{eq:main} after using the curvature integral above. The sign reverses in passing from the effective action to the log partition function. The substitution does not determine contact or metric-variation terms. We derive the coefficient directly for the specified spin generating function without a stress-tensor prescription.
+
+Fardelli, Fitzpatrick, Katz and Xin \cite{FFKX} use curvature corrections to extract infinite-volume quantities for a magnetic deformation of the $(2+1)$-dimensional Ising theory on a spatial $S^2$, comparing fuzzy-sphere and truncated conformal space methods. Here the observable is a Euclidean $S^3$ transform with a variable source. Aoun, Ott and Velenik \cite{AOV} study slowly varying Ising fields with fixed magnetization, including the role of interfaces. Here the fields are prescribed and the estimates for gradients require a strictly positive lower bound. The sphere free energy in the $F$-theorem literature \cite{KPS} and numerical estimates of the entropic $F$-function of the Ising theory \cite{HZH} concern related questions of normalization. The constant in \eqref{eq:main} is defined from a log \emph{ratio} in the magnetic deformation divided by $V$. We make no identification with either of those quantities, with a torus residual free energy, or with the critical pressure on the infinite lattice. The amplitude $A$ belongs to the magnetic isotherm, independently of any singular amplitude for a change of temperature.
+
+Section~\ref{sec:graph} is unconditional. Sections~\ref{sec:inputs}--\ref{sec:period} set out the conditional inputs, the screening estimate and its periodic application. Section~\ref{sec:uniform} handles uniform sources on the sphere. Section~\ref{sec:Ctwo} treats $C^2$ profiles by a two-point argument, while Sections~\ref{sec:local} and~\ref{sec:finish} prove the common limit directly from the local first variation. Section~\ref{sec:probe} applies the local estimate to a flat test and separates three sources of approximation error.
+
+\section{Two paths through nonnegative fields}\label{sec:graph}
+On a finite graph let $Z(h)$ sum the weights
+\[
+ \exp\left\{\sum_{\{i,j\}}K_{ij}\sigma_i\sigma_j+\sum_i h_i\sigma_i\right\},
+ \qquad K_{ij}\ge0,\quad \sigma_i\in\{-1,1\}.
+\]
+Write $m_i(t)$ and $K_t(i,j)$ for the mean at $i$ and the covariance of $i,j$ at the \emph{uniform} field $t$. The subscript $t$ on $K_t$ distinguishes it from a coupling. We use positive association \cite{FKG} and the Griffiths--Hurst--Sherman inequality \cite{GHS,Leb}. In nonnegative fields each covariance is nonnegative and decreases weakly as any of the fields increases.
+
+\begin{theorem}[Pressure deficit]\label{thm:path}
+Let $h_i\ge0$ and put
+\[
+ D(h)=\sum_i\int_0^{h_i}m_i(t)\dd t-\log\frac{Z(h)}{Z(0)}.
+\]
+For each unordered pair write $a=\min(h_i,h_j)$ and $b=\max(h_i,h_j)$. Then
+\begin{equation}\label{eq:path}
+ \sum_{i<j}\int_a^b(t-a)K_t(i,j)\dd t
+ \ \le D(h)\le\
+ \sum_{i<j}\int_a^b(b-t)K_t(i,j)\dd t.
+\end{equation}
+The approximation $\sum_{i<j}(b-a)^2[K_a(i,j)+K_b(i,j)]/4$ has absolute error at most $\sum_{i<j}(b-a)^2[K_a(i,j)-K_b(i,j)]/4$.
+\end{theorem}
+
+\begin{proof}
+Along the path $h\wedge t$ from $0$ to $h$, the log derivative is the sum of the current means at sites $i$ where $h_i>t$. Raising each lower field to $t$ increases the mean at such an $i$ by at least $\sum_{h_j<t}(t-h_j)K_t(i,j)$, since the covariances are smallest at the endpoint. Integration gives the lower bound.
+
+For the upper bound, continue from $h$ along $h\vee t$ to the constant $\max_i h_i$. The log increment along this path minus $\sum_i\int_{h_i}^{\max h}m_i(t)\dd t$ equals $D(h)$. At any site with $h_i<t$, the gain in mean over the constant $t$ is at most $\sum_{h_j>t}(h_j-t)K_t(i,j)$ by the same covariance monotonicity. The path derivatives are needed only away from finitely many levels. Finally replace $K_t$ by $K_b$ in the lower integral and by $K_a$ in the upper. Taking the midpoint of these new bounds gives the stated error.
+\end{proof}
+
+In fact the width in \eqref{eq:path} per pair is $\int_a^b(t-a)(b-t)(-\dd K_t(i,j))$ by integration by parts. Thus the average of the two path integrals saves a factor of two in the error bound over the endpoint rule. The endpoint rule has a useful cancellation under translations.
+
+\subsection{A lattice gradient formula}
+
+Fix any finite isotropic ferromagnetic coupling on the nearest-neighbour cubic lattice. Denote the log partition function per site at constant field $t$ by $P(t)$. On $\R^3/\Z^3$ let $f\in C^2$ have minimum $c>0$ and write $L=\norm{\nabla f}_\infty$, $H=\norm{\nabla^2 f}_{\infty,\mathrm{op}}$. For an integer $N\ge1$, let $P_N[f]$ be the infinite-volume pressure for $h_i=f(\theta+i/N)$, averaged over uniform phase $\theta$. In this subsection and Section~\ref{sec:period} use $\av{\cdot}$ for the phase average. Define
+\[
+ B_j(t)=\sum_{x\in\Z^3}|x|^j K_t(0,x),
+\]
+with the infinite-volume homogeneous covariance and Euclidean distances.
+
+\begin{theorem}[Periodic field]\label{thm:lattice}
+Under these hypotheses,
+\begin{equation}\label{eq:lattice}
+ \left|\av{P(f)}-P_N[f]
+ -\frac{\av{B_2(f)|\nabla f|^2}}{12N^2}\right|
+ \le\frac{LH}{2N^3} B_3(c).
+\end{equation}
+The same estimate at a fixed phase uses that phase's pressure and averages of both local terms over its $N^3$ grid.
+\end{theorem}
+
+\begin{proof}
+Tiling by period boxes and bounding the change of log partition function by the sum of deleted couplings gives the pressure limit. Positive uniform fields have a unique bulk state by Lee--Yang analyticity and ferromagnetic order \cite{LY}. In a free box, for $t\ge c$ and $i\ne j$,
+\begin{equation}\label{eq:tail}
+ K_t(i,j)\le(\cosh c)^{-1-|i-j|_1}.
+\end{equation}
+Indeed the random-current switching identity \cite[Appendix A.3]{OV} expresses the covariance as the spin pair expectation times the probability that $i$ misses the ghost in the union of two independent currents with sources $\{i,j\}$ and $\varnothing$. On this event the first current contains an ordinary self-avoiding path from $i$ to $j$. Choose one from that current alone. Every ghost edge from the path must be empty in the second current. Given its edge parities the multiplicities in the second current are independent, and each such edge is empty with probability either zero or $1/\cosh t$. This proves \eqref{eq:tail} and gives a summable tail for each $B_j(c)$.
+
+Apply Theorem~\ref{thm:path} in free boxes. The uniform means integrated from zero give the local pressure difference, by bounded convergence at $t>0$. The pair estimates pass to the bulk by \eqref{eq:tail}, deleting a boundary fraction for each fixed displacement. Write $v=x/N$, $k(\theta)=K_{f(\theta)}(0,x)$ and
+\[
+ d_+=f(\theta+v)-f(\theta),\qquad d_-=f(\theta)-f(\theta-v).
+\]
+Counting both orientations, the endpoint expression per site is $\tfrac14\sum_x\av{d_+^2 k}$. Its error is bounded by $\tfrac18\sum_x\av{d_+^2 |k(\theta)-k(\theta+v)|}$. Monotonicity fixes the sign before translating the second term, so
+\begin{align*}
+ \av{d_+^2 |k(\theta)-k(\theta+v)|}
+ &=\av{\big(d_+|d_+|-d_-|d_-|\big)k(\theta)}\\
+ &\le 2LH|v|^3 K_c(0,x).
+\end{align*}
+Here $|d_\pm|\le L|v|$ and $|d_+-d_-|\le H|v|^2$. Replacing $d_+^2$ by $(v\cdot\nabla f)^2$ costs at most $LH|v|^3$ before weighting. The two errors add to the right side of \eqref{eq:lattice}. Cubic symmetry divides the second moment equally among three directions, giving $1/12$. The translations used above also preserve the grid at fixed phase.
+\end{proof}
+
+\section{Critical inputs and normalizations}\label{sec:inputs}
+
+We now specialize to the infinite nearest-neighbour cubic lattice at its critical coupling $\crit$. Each bond occurs once in the exponent. Let $\mu_0$ be the infinite-volume zero-field free state. Use a mesh $1/n$ and the Gaussian test to fix a spin unit,
+\[
+ s_n^2=\Var_{\mu_0}\sum_{i\in\Z^3}e^{-|i/n|^2}\sigma_i,\qquad
+ X_n(F)=s_n^{-1}\sum_i F(i/n)\sigma_i.
+\]
+The continuum theorems are implications from the following hypotheses. We specify the particular statements needed because they draw on recent preprints.
+
+\paragraph{Critical field.}
+We assume the critical convergence and conformal covariance of Huang \cite[Theorem 1.1, Sections 3.5 and 34--36]{H} in the following form. The joint moments of $X_n$ on compact smooth tests converge to those of a centered spin-flip symmetric field $\Phi$, with covariance $C_\Phi |x-y|^{-2\Delta}$ for $1/2<\Delta<3/4$ and $C_\Phi>0$. For a conformal map $\chi$ of local length factor $\lambda$, sources pull back as $\lambda^z F\circ\chi$ in the joint laws. This includes dilations and Möbius maps away from their poles. In particular in stereographic coordinates centred at a chosen point of $S^3$ we use
+\begin{equation}\label{eq:stereo}
+ \Omega(w)=(1+|w|^2/4)^{-1},\qquad
+ \sfld(f)\ \stackrel{\rm law}=\ \Phi(\Omega^z f\circ\chi).
+\end{equation}
+Indeed the volume factor is $\Omega^3$ and the spin factor $\Omega^{-\Delta}$. The spherical covariance uses chord distance with the same $C_\Phi$.
+
+\paragraph{Magnetic field.}
+At uniform field $t/s_n$ for each fixed $t>0$ assume the following limits, in the normalization of Goel \cite[(1.1), Theorems 1.1--1.3, Corollary 7.1 and Proposition 8.1]{G}. With $m$ the homogeneous mean, $A>0$ and $M=qA$ we use
+\begin{align}
+ n^3[P(t/s_n)-P(0)]&\longrightarrow At^q,
+ &\frac{n^3}{s_n}m(t/s_n)&\longrightarrow Mt^p,\label{eq:bulk}\\
+ \Gamma_{n,t}:=\frac{n^3}{s_n^2}\sum_{x\in\Z^3}K_{t/s_n}(0,x)\delta_{x/n}
+ &\ \Longrightarrow\ g_t(w)\dd w,
+ &g_t(w)&=t^{2p}g(t^{1/z}w).\label{eq:pair}
+\end{align}
+Convergence is weak as finite measures, including convergence of total mass to $\int g_t=pMt^{p-1}$. The density $g$ is radial, nonnegative and continuous off the origin. Thus $g_t$ decreases weakly with $t$ by GHS, first as measures and then at every nonzero point. The main theorem uses no mixing rate. Corollary~\ref{cor:rate} adds a separate hypothesis. While the stronger magnetic estimates in \cite{G} imply finiteness of spatial moments, we will obtain the required third moment from an integral bound on boundary influence.
+
+\paragraph{Density comparison.}
+Write $\Lambda_a=[-a,a]^3\cap\Z^3$ and let $\mu^+_{\Lambda_{4a}}$ have all spins on $\partial\Lambda_{4a}=\Lambda_{4a+1}\setminus\Lambda_{4a}$ fixed to plus. We assume a finite $J$ such that, for each integer $a\ge1$,
+\begin{equation}\label{eq:density}
+ \mu^+_{\Lambda_{4a}}(E)\le e^J\mu_0(E)
+ \qquad\text{for all events determined by spins in $\Lambda_a$.}
+\end{equation}
+This is Proposition 3.3 of Li, Mei and Xia \cite{LMX} under their bubble hypothesis (UB), $\sum_{x\in\Lambda_a}G_0(x)^2\lesssim a^3 G_0(a e_1)^2$ with $G_0(x)=\mu_0(\sigma_0\sigma_x)$. We retain that hypothesis when invoking their result. Equations (3.20) and (4.1) there place the largest density ratio at the all-plus configuration inside. Their separating-layer entropy inequality (4.2) bounds its logarithm from above. We keep $J=\log C$ as an input for any admissible density bound $C$ and use
+\begin{equation}\label{eq:S}
+ S=512J/z .
+\end{equation}
+The integrated screening estimate and Corollary~\ref{cor:eval} are explicit in this parameter. We supply no numerical value for the optimal $J$.
+
+\subsection{Tilts and approximation}
+
+Write $\E_F$ for expectation under the tilt by $\exp\Phi(F)$ divided by its expectation. We record details about the extension of the inputs. A bounded compactly supported Riemann integrable test can be squeezed between smooth tests with small difference in the limiting covariance norm. For the lattice approximation, the second moment of the error is bounded by the second moment of the nonnegative smooth difference by positivity of spin pairs. Smooth envelopes can be chosen uniformly bounded, with a common compact support and arbitrarily small $L^1$ difference, by upper and lower Riemann sums with smoothed edges. The covariance kernel is locally integrable. For nonnegative tests the log transform is bounded above by half the variance times the square of the argument, by integrating GHS twice from zero. For signed tests use spin-flip symmetry and domination of even moments by those with absolute test, by Griffiths' inequalities \cite{KS}. These estimates give uniform exponential integrability at every fixed strength. They justify convergence of compact tilts and of polynomial insertions, as well as small changes of regions covered by vanishing boundary strips.
+
+In the continuum the same argument extends to bounded integrable sources by cutoff and approximation. Indeed the kernel restricted to $|x-y|\le1$ is integrable in the difference variable and its complement is bounded. This justifies \eqref{eq:stereo} and changes of chart by cutting away poles first. The mean under $0\le F\le t$ is a measure with density between zero and $Mt^p$, by comparison on nonnegative tests with \eqref{eq:bulk}. Covariances of nonnegative smears are nonnegative, ordered by GHS as the field increases, and dominated by the zero-field pair measure. On $S^3$ the same statements on covariance follow by \eqref{eq:stereo}. One can test on rectangles first and extend by domination. All derivatives with respect to bounded variations of the spherical source below are therefore derivatives of smeared exponential moments.
+
+\section{An integrated bound for the influence of the exterior}\label{sec:screen}
+
+Let $\ball_L=\{y\in\R^3:|y|<L\}$ and $X_\ve=\Phi(\one_{\ball_\ve})/|\ball_\ve|$. Put
+\begin{equation}\label{eq:Dstar}
+ D_*(L)=\limsup_{\ve\downarrow0}\ \sup_\psi
+ \left[\E_{\one_{\ball_L}+\psi}X_\ve-\E_{\one_{\ball_L}}X_\ve\right],
+ \qquad T(L)=\int_{|w|>L}g(w)\dd w ,
+\end{equation}
+where $\psi$ ranges over nonnegative, bounded, compactly supported Riemann integrable fields vanishing in $\ball_L$. The supremum permits a different upper bound for each $\psi$. This definition avoids evaluating the spin distribution at an individual point.
+
+\begin{lemma}[Integrated screening]\label{lem:screen}
+The function $D_*$ is nonnegative and nonincreasing. We have
+\begin{equation}\label{eq:screen}
+ T(L)\le D_*(L),\qquad
+ \int_0^\infty L^2D_*(L)\dd L\le S,\qquad \mu_3\le 3S .
+\end{equation}
+If two bounded, integrable nonnegative fields agree on $\ball_L$ and are at least $c>0$ there, the absolute difference of their $X_\ve$ means has upper limit at most $c^pD_*(c^{1/z}L)$ as $\ve\downarrow0$. One may also use increasing compact exhaustions of bounded exterior fields with finite limiting local means, including constant exteriors.
+\end{lemma}
+
+\begin{proof}
+A nonnegative exterior addition increases the mean by an amount decreasing in the background, by FKG and GHS. This proves monotonicity in $L$. For two exteriors compare both to zero exterior. The larger gain bounds the absolute difference. Reduce the common interior to $c$ and dilate space by $c^{1/z}$ to obtain the asserted comparison, initially for compact fields.
+
+For $d>0$ and mesh $1/n$ put $a=\lfloor nd/8\rfloor$, $U_n=\Lambda_{\lfloor nd/16\rfloor}$, $V_n=\Lambda_a$, $Y_n=s_n^{-1}\sum_{i\in V_n}\sigma_i$. Define
+\[
+ H_{n,d}(t)=\log\mu^+_{\Lambda_{4a}}(e^{tY_n})-\log\mu_0(e^{tY_n}).
+\]
+By \eqref{eq:density} and boundary monotonicity $0\le H_{n,d}(t)\le J$ for $t\ge0$ and large $n$. Its derivative is the gain in the mean of $Y_n$ due to the fixed plus boundary, in the presence of the tilt on $V_n$. It is nonnegative by FKG and nonincreasing by GHS, taking the boundary pin as the limit of positive fields. In particular
+\begin{equation}\label{eq:H}
+ 0\le H'_{n,d}(t)\le J/t\quad(t>0),\qquad
+ \int_0^\infty H'_{n,d}(t)\dd t\le J .
+\end{equation}
+
+Consider a ball of radius $d$ in rescaled coordinates with constant interior field $t/s_n$ and any nonnegative addition outside it. Average the rescaled spin $(n^3/s_n)\sigma_i$ over a concentric ball of radius $\ve<d/32$. Translate the entire configuration of fields and tests so its centre runs over $U_n$. Each translated gain is the same by translation invariance. The small test lies inside $V_n$ and the large ball contains $\Lambda_{4a+1}$ since $\sqrt{3}(1/2+1/16)<1$. Reduce the background field to $t/s_n$ on $V_n$ alone, increasing the gain. By the spatial Markov property and FKG, conditioning the surrounding layer $\partial\Lambda_{4a}$ to plus gives an upper bound on the resulting mean after the addition. This uses the same layer for every translated centre. Each site of $V_n$ occurs in the translated averages with total weight at most one before division by $\#U_n$. Consequently the gain is bounded by
+\begin{equation}\label{eq:translation}
+ \frac{n^3}{\#U_n}\, H'_{n,d}(t).
+\end{equation}
+The discrete average used here tends to the average in $X_\ve$ at any fixed $\ve$. For a larger prescribed interior the same bound holds by GHS.
+
+First, \eqref{eq:H} gives a limiting pointwise cost at most $512J/(td^3)$. This justifies the use of a positive constant background outside a compact region when the entire field is bounded below by $t>0$. At fixed mesh use the homogeneous exterior state, or exhaust the exterior at that mesh. The two prescriptions agree by positive-field uniqueness and a finite local change of density. Truncating the field outside $\ball_d$ changes the local average by at most \eqref{eq:translation}. Pass to the continuum at fixed truncation and then send $d$ to infinity. This proves compatibility of local means, including the uniform value $Mt^p$, with increasing compact truncations. Arbitrary bounded integrable exteriors are handled by the approximation of Section~\ref{sec:inputs}. The bound for two exteriors extends by monotonicity before shrinking the test. Bounded measurable integrable additions are covered by compact $L^1$ approximation with a common bound, keeping the exterior support constraint.
+
+For the integral improvement, fix $d=1$ throughout. For each $t>0$, fixed test radius and fixed compact exterior, the gain has a limit, hence is bounded by $512\liminf_n H'_{n,1}(t)$. The bound is independent of the exterior and of the small radius. Take the supremum and then the upper limit in the test radius on the left. Scaling gives
+\[
+ t^p D_*(t^{1/z})\le512\liminf_n H'_{n,1}(t).
+\]
+Integrate in $t$ using Fatou and \eqref{eq:H}. Substituting $t=L^z$ with $z(1+p)=3$ proves the second bound of \eqref{eq:screen}. Integrating the pointwise cost alone would have lost a logarithm.
+
+Finally, restore unit field on a bounded subset of the exterior of $\ball_L$. The gain is at least the response integrated against the covariance at full unit field by GHS. This comparison holds on the lattice. Pass to the limit on bounded annuli by \eqref{eq:pair}, then shrink the central average using translation continuity of $g$ in $L^1$ and exhaust the exterior. Thus $T\le D_*$. Tonelli gives $\mu_3=3\int_0^\infty L^2 T(L)\dd L$.
+\end{proof}
+
+In particular $\mu_2$ is finite and strictly positive since $g$ is a nonnegative density of positive mass. We will use
+\begin{equation}\label{eq:mu}
+ \int |w|^j g_t(w)\dd w=t^{p-1-j/z}\mu_j,\qquad 0\le j\le3.
+\end{equation}
+The exponent for $j=3$ is exactly $-2$.
+
+\section{Periodic pressure at the critical scale}\label{sec:period}
+
+We give a continuum consequence of the two paths before turning to the sphere. Keep the flat torus data of Theorem~\ref{thm:lattice}. Fix $\ell>0$ and take integers $N=N(n)$ with $N/n\to\ell$.
+\begin{proposition}\label{prop:period}
+The limit $\Pcal_\ell[f]=\lim_{n\to\infty} n^3(P_N[f/s_n]-P(0))$ exists and satisfies
+\begin{equation}\label{eq:period}
+ \left|A\av{f^q}-\Pcal_\ell[f]-
+ \frac{\mu_2}{12\ell^2}\av{f^{p-1-2/z}|\nabla f|^2}\right|
+ \le\frac{3S LH}{2c^2\ell^3}.
+\end{equation}
+For $k\ge1$ an integer, $0<\alpha\le1/8$, let $U$ be the central cube of side $(1-2\alpha)k\ell$ in a cube of side $k\ell$. With
+\[
+ T_{k,\alpha}=(k\ell)^{-3}\av{\log\E\exp\Phi\big(\one_U f(\theta+\cdot/\ell)\big)}
+\]
+we have
+\begin{equation}\label{eq:corridor}
+ 0\le\Pcal_\ell[f]-T_{k,\alpha}
+ \le 6\alpha M\norm{f}_\infty^q+(20/\alpha)^3 J/(k\ell)^3.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At fixed mesh tile space by cells of side $kN$ and turn on the sources on their central cubes one after another, leaving corridors of width $\alpha kN$ on each side, with inward rounding. The gain in log transform over separate cubes is nonnegative by association. In estimating the gain per new cube split it into disjoint patches, each in a translate of $\Lambda_a$ with $a=\lfloor\alpha kN/8\rfloor$ and centre in the cube. For large $n$, a grid with spacings at most $a$ needs at most $(20/\alpha)^3$ such patches. Each surrounding $\Lambda_{4a+1}$ avoids the other active cubes.
+
+The extra log increment of a patch due to the other cubes decreases in the field on earlier patches of the same cube. This follows by integrating mixed covariances over the two field parameters and using GHS. Set this earlier background to zero. The spatial Markov property bounds the expectation of the patch exponential in the exterior field by its expectation under the plus boundary at $4a$. Thus the extra logarithm is at most $J$ by \eqref{eq:density}. Restoring corridors costs at most their volume times $\norm{f}_\infty m(\norm{f}_\infty/s_n)/s_n$. The total log transform per site tends to the pressure difference as the tiling grows at fixed mesh, by deleting boundary bonds. Phase averaging and compact convergence, followed by \eqref{eq:bulk}, give \eqref{eq:corridor} for the lower and upper limits. The omitted fraction is at most $6\alpha+o(1)$. With $\alpha$ fixed, take $k$ arbitrarily large and then $\alpha$ arbitrarily small to obtain existence.
+
+Pass \eqref{eq:path} itself to the limit. In the scaled variables the two bounds for $A\av{f^q}-\Pcal_\ell[f]$ are the integrals
+\[
+ \int_c^{\max f}\!\dd t \int_{\R^3}g_t(w)
+ \av{\one_{\{f(\theta)<t<f(\theta+w/\ell)\}}
+ \,b(\theta,w,t)}\dd w ,
+\]
+where $b=t-f(\theta)$ for the lower bound and $b=f(\theta+w/\ell)-t$ for the upper. The orientation shown counts each crossing once. Indeed the corresponding lattice expressions use $\Gamma_{n,t}$ and $N/n$ in place of $g_t(w)\dd w$ and $\ell$. For almost all $t$ the level set has measure zero. The averaged weights are continuous in displacement by $L^1$ translation continuity and converge uniformly on compact displacement sets. Apply \eqref{eq:pair}, then dominated convergence in $t$ using the total mass at $c$. The local pressure term converges by \eqref{eq:bulk} and monotonicity. Repeat the endpoint and translation estimates of Theorem~\ref{thm:lattice} with $v=w/\ell$ and use \eqref{eq:mu} and $\mu_3\le3S$. This argument requires no convergence of third moments in \eqref{eq:pair}.
+\end{proof}
+
+\section{The uniform sphere and two bulk coefficients}\label{sec:uniform}
+
+Let $Y=\sfld(1)$, $W(t)=\log\E e^{tY}$, and write
+\[
+ m_R=\frac{W'(R^z)}{V R^\Delta},\qquad
+ P_R=\frac{W(R^z)}{V R^3},\qquad b=\frac{z\mu_2}{4}.
+\]
+In flat coordinates put $\Omega_R(w)=\Omega(w/R)$ and $h_R=\Omega_R^z$. Rotations make the tilted spherical mean constant per unit volume. By \eqref{eq:stereo} and a dilation, $\Phi(h_R)$ has law $R^zY$ and the mean measure in this flat tilt is $m_R\Omega_R^\Delta\dd w$. In particular $\lim_{\ve\downarrow0}\E_{h_R}X_\ve=m_R\le M$. The bound follows from $h_R\le1$.
+
+\begin{proposition}[Uniform remainder]\label{prop:uniform}
+For $C_1$ of \eqref{eq:C},
+\begin{equation}\label{eq:uniform}
+ \int_0^\infty|C_1'(R)|\dd R\le 10zS=5120J,\qquad
+ |M-m_R-b/R^2|\le 10 S/R^3.
+\end{equation}
+In particular $\F:=\lim_{R\to\infty} C_1(R)$ exists, with $|\F|\le5120J$.
+\end{proposition}
+
+\begin{proof}
+Define $c_0=(4/5)^z$, $l(v)=2\sqrt{v^{-1/z}-1}$ and $T_v(r)=v^{p-1}T(v^{1/z}r)$. Raising the floor of $h_R$ from zero to one gives the bounds
+\begin{equation}\label{eq:floor}
+ \int_0^1 T(Rl(v))\dd v\le M-m_R
+ \le c_0^pD_*(4R/5)+\int_{c_0}^1 T_v(Rl(v))\dd v .
+\end{equation}
+Indeed at level $v$ the changing field lies outside the level ball of radius $Rl(v)$. Its effect on the mean of the central test is at least that given by the uniform covariance at one and at most that at $v$. For the upper estimate treat the first change up to $c_0$ separately. It affects only the exterior of $\ball_R$, on whose interior the field is already at least $c_0$. Apply Lemma~\ref{lem:screen}.
+
+For precision, the comparison can be made on the lattice with $h_R$ first cut off at radius $D>R$, and field strengths divided by $s_n$. For $v>0$ the floor path has a homogeneous exterior and a finite perturbation. It can be obtained by raising the floor in expanding boxes first, using the uniform field in the same box for the GHS upper comparison. Alternatively work in free boxes with the initial cutoff. At fixed $n$ the upper integral on $[c_0,1]$ passes to infinite volume by \eqref{eq:tail} at field $c_0/s_n$, and the lower bound follows by retaining bounded parts and Fatou. Uniform-field endpoint means converge by \eqref{eq:bulk}. At fixed $D$ the compact initial tilt passes by Section~\ref{sec:inputs} and the intermediate positive floor by the truncation argument after \eqref{eq:translation}. For $v\ge c_0$ the level ball is unchanged by the cutoff. The measures in \eqref{eq:pair} are bounded there by those at $c_0$, giving tightness and domination. Removing the initial cutoff and shrinking the central test now gives \eqref{eq:floor}, using $L^1$ translation continuity of the homogeneous densities. The lower bound may always retain just the region $|w|>Rl(v)$.
+
+In the lower integral put $\rho=l(v)$. In the upper integral put $s=v^{1/z}$ and $\rho=2\sqrt{s(1-s)}$ on $4/5\le s\le1$. The respective integrals in \eqref{eq:floor} become
+\[
+ \frac z2\int_0^\infty \rho(1+\rho^2/4)^{-z-1}T(R\rho)\dd\rho,\qquad
+ \frac z2\int_0^{4/5} \rho\,\frac{s^{2-z}}{2s-1}T(R\rho)\dd\rho .
+\]
+The first weight multiplying $\rho$ differs from one by at most $\min(1,\rho^2)$. The second is at most $1+2\rho^2$ since $s^{2-z}\le1/s$ and $(1-s)(2s+1)/[s(2s-1)]\le8s(1-s)$ there. The integral with unit weight on the full half-line is $b/R^2$, since $2\int rT(r)\dd r=\mu_2$. Hence
+\begin{equation}\label{eq:E0}
+ |M-m_R-b/R^2|\le E_0(R):=
+ D_*(4R/5)+\frac4{R^2}\int_0^\infty r T(r)\min(1,r^2/R^2)\dd r.
+\end{equation}
+By \eqref{eq:screen}, $\int_0^\infty R^2 E_0(R)\dd R\le ((5/4)^3+8)S<10S$, using $\int_0^\infty\min(1,r^2/R^2)\dd R=2r$. Monotonicity gives $L^3D_*(L)\le3S$ and $\min(1,x^2)\le x$ for $x\ge0$, so $R^3E_0(R)\le(3(5/4)^3+4)S<10S$. Finally
+\[
+ C_1'(R)=zR^2(m_R-M+b/R^2),\qquad C_1(0)=0.
+\]
+This proves the assertion, including absolute convergence of the integral defining the limit.
+\end{proof}
+
+\begin{corollary}[Evaluation at two radii]\label{cor:eval}
+At every $R>0$,
+\begin{equation}\label{eq:eval}
+ \left|A-\frac{4P_{2R}-P_R}{3}\right|\le\frac{5120J}{6R^3},
+ \qquad
+ \left|\mu_2-\frac{16R^2}{3z}(m_{2R}-m_R)\right|
+ \le\frac{60S}{zR}.
+\end{equation}
+The second-moment length in this convention satisfies $\xi_2^2=\mu_2/(6pM)$.
+\end{corollary}
+\begin{proof}
+The first error has numerator $|C_1(2R)-2C_1(R)|$ over $6R^3$. Bound the variations on $[0,R]$ and $[R,2R]$ together by \eqref{eq:uniform}. For the second error the two bounds from \eqref{eq:uniform} add with factor $1+1/8$.
+\end{proof}
+
+These estimates concern the \emph{continuum} transform. For example, given its moments, write $Z_m(t)=\sum_{j=0}^m t^j \E Y^j/j!$. For $t>0$, spin-flip symmetry, nonnegative even coefficients and the variance bound give
+\[
+ 0\le e^{W(t)}-Z_m(t)\le 2^{-m}e^{2t^2\Var Y},\qquad
+ 0\le t(e^{W(t)})'-tZ_m'(t)\le2^{-m}e^{8t^2\Var Y}.
+\]
+Evaluate the series at $2t$ and $4t$, respectively, using $j4^{-j}\le2^{-m}$ for $j>m$. Since $Z_m(t)\ge1$, these give enclosures for the logarithm and its derivative by division. Neither this truncation nor \eqref{eq:corridor} provides a lattice mesh for computing the input continuum moments.
+
+\section{A bound for positive twice differentiable profiles}\label{sec:Ctwo}
+
+Let $c=\min f>0$, $d=\max f$, $L=\norm{\nabla f}_\infty$ and $H=\norm{\nabla^2 f}_{\infty,\mathrm{op}}$ in the unit round metric.
+\begin{proposition}\label{prop:Ctwo}
+For $f\in C^2(S^3)$ as above and all $R>0$,
+\begin{equation}\label{eq:Ctwo}
+ |C_f(R)|\le 5120J+120S\left(\frac Hc+\frac{LH+L^2}{c^2}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $p_R(t)=W(R^zt)/(VR^3)$. On the sphere of physical radius $R$ at uniform field $t$, denote by $K_{R,t}$ the covariance row integrated with the second volume element, projected to angular separation $\theta$. Rotational invariance makes the initial point uniform and the tangent direction uniform conditionally on $\theta$. This also defines the row by disintegration without a pointwise field. Its mass is $p_R''(t)$. With $d_R=2R\sin(\theta/2)$ the chord distance, we have
+\begin{equation}\label{eq:ward}
+ B_R(t):=\int d_R^2\dd K_{R,t}
+ =2R^2\big[p_R''(t)-p\,p_R'(t)/t\big].
+\end{equation}
+To see this, conjugate $w\mapsto e^\lambda w$ by stereographic projection. The metric factor is $a_\lambda=e^\lambda\Omega_R(e^\lambda w)/\Omega_R(w)$ and $\partial_\lambda a_0=\cos\theta$, with the pole of the harmonic at $w=0$. The source $t a_\lambda^z$ has mean density $a_\lambda^\Delta p_R'(t)$ by transport. Differentiation at zero gives eigenvalue $p\,p_R'(t)/t$ for the degree-one harmonics of the covariance operator. This is the row integral against $\cos\theta$, proving \eqref{eq:ward}. The differentiation is valid on smears by the integrable zero-field covariance bound.
+
+We have $p_R'(t)=t^p m_{Rt^{1/z}}=Mt^p-bR^{-2}t^{p-2/z}+e(t)$, with $|e(t)|\le10S/(R^3t)$ by \eqref{eq:uniform}. Integrating \eqref{eq:ward} over $[c,d]$ cancels the first term and gives the coefficient $4b/z=\mu_2$ for the next one. The error is bounded by $2R^2(|e(c)|+|e(d)|+p\int_c^d |e(t)|\dd t/t)$. Thus
+\begin{equation}\label{eq:wardbound}
+ \left|\int_c^d[B_R(t)-\mu_2 t^{p-1-2/z}]\dd t\right|\le50S/(cR).
+\end{equation}
+
+For $r=|w|$ let $\theta=2\arctan(r/(2R))$, so $d_R=r\sqrt{\Omega_R(w)}$. As measures of $\theta$,
+\begin{equation}\label{eq:lower}
+ K_{R,t}\ \ge\ K^0_{R,t}:=\text{pushforward of }\Omega_R(w)^z g_t(w)\dd w .
+\end{equation}
+Indeed the flat source $t\Omega_R^z$ is at most $t$, so GHS gives a lower covariance bound by the full uniform covariance. This comparison follows first for compact cutoffs by \eqref{eq:pair}, then for the full tilt. In transporting the second volume element the remaining factor is $\Omega_R^z$. For the first point average over a shrinking cap at the projection centre and test against a continuous nonnegative function of chord distance. The spherical row is independent of the centre and the flat bound passes by translation continuity of $g_t$ and bounded convergence. This proves \eqref{eq:lower}. The squared chord moment of the lower measure differs from $\mu_2t^{p-1-2/z}$ by at most $\mu_3 t^{-2}/R$, using $0\le1-\Omega_R^{z+1}\le\min(1,r^2/R^2)\le r/R$. Combining this with \eqref{eq:wardbound} gives
+\begin{equation}\label{eq:positive}
+ 0\le\int_c^d\dd t\int d_R^2\dd(K_{R,t}-K^0_{R,t})\le53S/(cR).
+\end{equation}
+
+Apply the two paths to $D=\av{p_R(f)}-\W_R[f]/R^3$. They give the crossing integrals as in Section~\ref{sec:period}, with a uniform point $x$ of the unit sphere, a uniform tangent direction, second point $y$ at angle $\theta$, and measure $K_{R,t}$. The weights on $f(x)<t<f(y)$ are $t-f(x)$ and $f(y)-t$. To justify the paths directly, the increments of $f\wedge t$ and $f\vee t$ divided by the level increment are bounded by one and converge to the corresponding indicators almost everywhere for almost every level. The integrable zero-field pair and finite exponential moments justify differentiation, while GHS applies to each interpolation by compact approximation. The normalization by $R^3$ is included by using physical volume at the second point.
+
+At fixed $\theta$ either weighted crossing average is at most
+\[
+ \E_{x,y}\big[\one_{\{f(x)<t\}}(f(y)-f(x))\big]
+ \le H\theta^2/2\le2H d_R^2/R^2.
+\]
+Pairs with both values below $t$ cancel by exchange symmetry. The linear term of geodesic Taylor expansion averages to zero over directions, and $\theta\le\pi d_R/(2R)$. Hence replacing the measure in either path by \eqref{eq:lower} costs at most $106SH/(cR^3)$ by \eqref{eq:positive}.
+
+For $K^0_{R,t}$ repeat the endpoint calculation of Theorem~\ref{thm:lattice} along unit-speed great circles. Geodesic flow preserves the law of the initial point and unit tangent since it rotates an orthonormal two-frame. Thus the same signed-square difference is bounded by $2LH\theta^3$, and the Taylor error by $LH\theta^3$. As $\theta\le r/R$, the combined cost is at most $LH\mu_3/(2c^2 R^3)$. Direction averaging leaves
+\[
+ \frac1{12}\av{|\nabla f(x)|^2
+       \int\theta^2\Omega_R(w)^z g_{f(x)}(w)\dd w}.
+\]
+For $v=r/R$ one has $0\le v^2-\theta^2\Omega_R^z\le2v^3$. For $v\le1$ use $\arctan(v/2)\ge v/2-v^3/24$ and $1-\Omega_R^z\le z v^2/4$, and for $v>1$ use $v^2\le v^3$. The last replacement therefore costs at most $L^2\mu_3/(6c^2R^3)$. We obtain
+\[
+ \left|R^3D-\frac{\mu_2 R}{12}\av{f^{1/z-2}|\nabla f|^2}\right|
+ \le106SH/c+3S c^{-2}(LH/2+L^2/6).
+\]
+For the local pressure term apply \eqref{eq:uniform} at $Rf(x)^{1/z}$, with residual bounded by $5120J$. Its linear term is $-z^2\mu_2 R\av{f^{1/z}}/4$. The chain rule gives \eqref{eq:Ctwo}.
+\end{proof}
+
+\section{Local response at a stationary point of the source}\label{sec:local}
+
+To determine the limit of $C_f(R)$ an order-one bound is insufficient. We next estimate a first variation with an error integrable over scale. We use $\De$ and $\Ds$ for the Euclidean and spherical Laplacians with the sign $\operatorname{div}\nabla$.
+
+\begin{lemma}\label{lem:local}
+Suppose that $G$ is a bounded, integrable, nonnegative continuous profile on $\R^3$, of class $C^4$ near zero, with $G(0)=1$ and $\nabla G(0)=0$. Take $B,T_4\ge1$, $0<\rho\le1$, $B\rho^2\le1/4$, such that for every unit vector $e$ and $|s|\le\rho$,
+\[
+ \left|\frac{\mathrm d^2}{\mathrm ds^2}G(se)\right|\le2B,\qquad
+ \left|\frac{\mathrm d^4}{\mathrm ds^4}G(se)\right|\le24T_4.
+\]
+There is a common nonnegative, nonincreasing function $E$ for all such profiles with these bounds, satisfying
+\begin{align}
+ &\limsup_{\ve\downarrow0}
+ \left|\E_{G(\cdot/R)}X_\ve-M-\frac{\mu_2}{6R^2}\De G(0)\right|\le E(R),\label{eq:local}\\
+ &\int_0^\infty R^2 E(R)\dd R\le
+ K_*:=\big(2\rho^{-3}+15B^{3/2}+6\max(T_4,B/\rho^2)\big)S,\qquad
+ \lim_{R\to\infty}R^3E(R)=0 .\label{eq:K}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On $\ball_{\rho R}$ one has $|G(y/R)-1|\le B|y|^2/R^2\le1/4$. Replace the entire exterior by one, at a cost bounded in upper limit by
+\[
+ E_1(R)=2^{-p}D_*(2^{-1/z}\rho R)
+\]
+by Lemma~\ref{lem:screen}. The new source is $1+v$ with $v=(G(\cdot/R)-1)\one_{\ball_{\rho R}}$. Go from one to this source by the path
+\[
+ F_\alpha=1+\max(-\alpha,\min(\alpha,v)),\qquad 0\le\alpha\le1/2.
+\]
+Its derivative is $\operatorname{sgn}(v)$ on $|v|>\alpha$ and zero elsewhere for almost every level. All intermediate covariances lie between the homogeneous ones at $1+\alpha$ and $1-\alpha$. Replacing the response by the unit-field covariance therefore has error bounded, after shrinking the test, by
+\begin{equation}\label{eq:E2}
+ E_2(R)=\int_0^{1/2}\!\dd\alpha\int_{|y|\ge R\sqrt{\alpha/B}}
+       [g_{1-\alpha}(y)-g_{1+\alpha}(y)]\dd y .
+\end{equation}
+Indeed, at fixed mesh the path changes only finitely many sites of the homogeneous state. Enlarge the support of the absolute derivative to the exterior in \eqref{eq:E2} by the quadratic estimate. The main linear term has field increment $v$. The homogeneous integrals pass by \eqref{eq:pair}, since the boundaries of the balls have zero limiting mass, and the levels are dominated by the total susceptibility at $1/2$. For a central average this argument first uses translates of the balls centred at each test site. Equivalently, the product of normalized counting measure on the test and the displacement measure converges weakly, and the translated boundary is null for the limit. The endpoint means converge by the positive-background comparison following \eqref{eq:translation}. Finally shrink the central average by $L^1$ translation continuity. These steps do not require differentiating a point spin.
+
+The linear term is $\int v(y)g(y)\dd y$. Average $v$ with its reflection through zero. Inside $\ball_{\rho R}$ the error upon removing the quadratic Taylor polynomial is at most $T_4 |y/R|^4$. Outside the ball the omitted quadratic term costs at most $B|y/R|^2$. Thus the error is at most
+\[
+ E_3(R)=\max(T_4,B/\rho^2)
+ \int\min\big(|y|^2/R^2,|y|^4/R^4\big)g(y)\dd y .
+\]
+The full quadratic integral equals $\mu_2\De G(0)/(6R^2)$ by rotation invariance.
+
+Each $E_i$ decreases weakly in $R$, using GHS for the sign in \eqref{eq:E2}. With weight $R^2\dd R$ the first integral is bounded by $2\rho^{-3}S$. For the second, Tonelli and \eqref{eq:mu} give
+\[
+ \int_0^\infty R^2E_2(R)\dd R=
+ \frac{B^{3/2}\mu_3}{3}\int_0^{1/2}
+ \alpha^{-3/2}\big[(1-\alpha)^{-2}-(1+\alpha)^{-2}\big]\dd\alpha
+ \le5 B^{3/2}\mu_3 ,
+\]
+since the difference is at most $8\alpha$. For the third, splitting at $R=|y|$ gives $2\max(T_4,B/\rho^2)\mu_3$. Taking $E=E_1+E_2+E_3$ and using $\mu_3\le3S$ proves the integral bound. Integrating over $[R/2,R]$ and using monotonicity proves the last assertion.
+\end{proof}
+
+\section{Removing the first derivative by a conformal map}\label{sec:finish}
+
+We now prove the common limit in Theorem~\ref{thm:main}. Use the path $f_s=1+s(f-1)$, $0\le s\le1$, and write $h=f_s$ temporarily. Fix $x\in S^3$ and an orthonormal tangent frame there. In the associated stereographic chart $\chi_x$ with $\chi_x(0)=x$ let
+\[
+ a=\nabla\log h(x),\qquad \beta=-a/(2z),\qquad
+ D(w)=1-2\beta\cdot w+|\beta|^2|w|^2,\qquad
+ v(w)=\frac{w-\beta|w|^2}{D(w)}.
+\]
+The map $w\mapsto v$ is inversion, translation by $-\beta$ and inversion again. Its length factor is $1/D$, and $|v|^2=|w|^2/D$. With $Q(w)=D(w)+|w|^2/4$, the relative source in these coordinates is
+\begin{equation}\label{eq:chart}
+ G(w)=Q(w)^{-z}\frac{h(\chi_x(v(w)))}{h(x)} .
+\end{equation}
+There is no singularity in the map to $S^3$ at a possible pole of $v$. In the frame at $x$ its embedding coordinates are
+\[
+ \chi_x(v(w))=\frac{(w-\beta|w|^2,\ D(w)-|w|^2/4)}{Q(w)} .
+\]
+The denominator is strictly positive and grows quadratically at infinity. Thus $G$ is bounded and integrable since $2z>3$. The derivative bounds for Lemma~\ref{lem:local} can be taken uniformly over $x$, frames and $s$ by compactness and strict positivity of $h$. For instance take $B,T_4$ from upper bounds on the derivatives on $|w|\le1$ and put $\rho=\min(1,(4B)^{-1/2})$.
+
+The stereographic chart has unit length factor and vanishing derivative of that factor at zero. There, $Dv=I$, $\De v=-2\beta$, and $\De\log Q=2|\beta|^2+3/2$. Consequently $G(0)=1$, $\nabla G(0)=a+2z\beta=0$ and, for $u=h^{1/(2z)}$,
+\begin{align}
+ \De G(0)
+ &=\Ds\log h(x)-2a\cdot\beta-z(2|\beta|^2+3/2)\notag\\
+ &=\Ds\log h(x)+|a|^2/(2z)-3z/2
+ =2z\left(\frac{\Ds u(x)}{u(x)}-\frac34\right).\label{eq:lap}
+\end{align}
+
+Write the mean measure of the unit-sphere spin tilted by $R^z h$ as $R^\Delta m_{R,h}(x)\dd\vol(x)$. This density exists by comparison with the uniform maximum source. The pullback to \eqref{eq:chart} has strength $R^z h(x)=\lambda^z$, where $\lambda=R h(x)^{1/z}$. Dilating to the flat source $G(\cdot/\lambda)$ supplies a factor $\lambda^\Delta$ in the original mean density since the chart has isometric differential at zero. At each Lebesgue point of the spherical mean this statement can be applied to shrinking averages. For fixed $x$ the chart is held fixed as the radius shrinks. Images of small balls differ from the corresponding tangent balls by relative volume tending to zero, and the transformed mean is locally bounded by the homogeneous comparison. Lemma~\ref{lem:local} and \eqref{eq:lap} therefore give, for fixed $s,R$ and almost every $x$,
+\begin{equation}\label{eq:variation}
+ \left|m_{R,h}(x)-Mt_h^p-
+ \frac{z\mu_2}{3R^2}t_h^{p-2/z}
+ \left(\frac{\Ds u(x)}{u(x)}-\frac34\right)\right|
+ \le t_h^p E(Rt_h^{1/z}),\qquad t_h=h(x).
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+At fixed $h$ the derivative of $\W_R[h]$ in $R$ is $zR^2\av{h m_{R,h}}$. The two displayed terms of the mean in \eqref{eq:variation} integrate to $3AR^2\av{h^q}$ and $-z^2\mu_2\Y(u)/3$, respectively, since $h^{q-2/z}=u^2$ and $\av{u\Ds u}=-\av{|\nabla u|^2}$. Hence
+\begin{equation}\label{eq:BV}
+ |C_h'(R)|\le zR^2\av{h^q E(Rh^{1/z})},\qquad
+ \int_0^\infty |C_h'(R)|\dd R\le zK_* .
+\end{equation}
+The substitution in the last inequality uses $q=3/z$.
+
+For the variation in $s$ put $k=f-1$. Then $\partial_s\W_R[h]=R^3\av{k m_{R,h}}$ and $\partial_s u=uk/(2zh)$. By integration by parts,
+\[
+ \partial_s\Y(u)=\frac1z\av{k h^{1/z-1}
+ \left(-\frac{\Ds u}{u}+\frac34\right)} .
+\]
+Since $1/z-1=p-2/z$, both main terms in \eqref{eq:variation} cancel in $\partial_s C_{f_s}(R)$. With $c_*=\min(1,\min f)$ and $d_*=\max(1,\max f)$, integration of the remaining bound gives
+\[
+ |C_f(R)-C_1(R)|\le R^3\norm{f-1}_\infty d_*^p E(R c_*^{1/z}).
+\]
+By \eqref{eq:K} this tends to zero, and its integral against $\dd R/R$ is at most $\norm{f-1}_\infty d_*^p c_*^{-q}K_*$. The uniform limit was proved in Proposition~\ref{prop:uniform}, and the $C^2$ bound in Proposition~\ref{prop:Ctwo}.
+\end{proof}
+
+The preceding estimates give no uniform rate of convergence to $\F$ in terms of $J$ alone. In particular the integral in \eqref{eq:K} controls the total variation without specifying the size of its tail at a given large radius. The proof of profile independence uses $c_*>0$ and makes no assertion about sources with zeros or changes of sign.
+
+\subsection{A rate under an additional mixing estimate}\label{sec:rate}
+
+We give a quantitative version of the common limit. In addition to Section~\ref{sec:inputs}, suppose that at uniform lattice field $1/s_n$ the conditional mean of $\sigma_i$, given any spin assignment on the boundary of a cube of radius $l$ about $i$, differs from its unconditional mean by at most
+\begin{equation}\label{eq:mix}
+ C\sqrt{a_n}\,e^{-c l/n},\qquad
+ a_n=n^{-3}\sum_{j\in\Lambda_n}\mu_0(\sigma_0\sigma_j),\qquad l\ge Cn .
+\end{equation}
+This is the single-site consequence of the relative mixing estimate of Goel \cite[Theorem 1.2, (1.2) and end of Section 3]{G}. Take the event $\sigma_i=1$ against a boundary assignment, with $R=n$, $t=1$, $a=1$ and $U=\partial\Lambda_l(i)$, so that $q_U=1$ for $l>n$ in Goel's notation. Exponentiating the log ratio gives \eqref{eq:mix} with adjusted constants. Ordinary decay for one pair of spins would not justify conditioning on this entire layer.
+
+\begin{corollary}\label{cor:rate}
+With \eqref{eq:mix}, $D_4=\sup_{L>0} L^4 D_*(L)$ and $\mu_4$ are finite. For a strictly positive $C^4$ profile take $B,\rho,T_4$ as in Section~\ref{sec:finish} and put
+\[
+ K_4=2^{4/z-p}\rho^{-4}D_4+
+ \big[128B^2+\max(T_4,B/\rho^2)\big]\mu_4.
+\]
+Then at every $R>0$,
+\[
+ |C_f(R)-\F|\le zK_4\av{f^{-1/z}}/R.
+\]
+For $f=1$ write $\W_R[1]=R^3P_R$ and use the constants for this profile. Then
+\begin{gather*}
+ \left|\F-\frac{16\W_R[1]-10\W_{2R}[1]+\W_{4R}[1]}7\right|
+ \le\frac{85zK_4}{28R},\\
+ \left|A-\frac{4m_{2R}-m_R}{3q}\right|\le\frac{5K_4}{12qR^4},\qquad
+ \left|\mu_2-\frac{16R^2(m_{2R}-m_R)}{3z}\right|\le\frac{17K_4}{3zR^2}.
+\end{gather*}
+These bounds require control of the additional constants, which are not specified by $J$.
+\end{corollary}
+
+\begin{proof}
+For large $L$ take $l=\lfloor nL/4\rfloor$ around any site in the small central test of \eqref{eq:Dstar}, with $\ve<L/8$. This cube and its boundary lie in the constant-field region for large $n$. By the spatial Markov property the two means are mixtures of the same conditional means, to which \eqref{eq:mix} applies. Moreover $s_n^2\ge c' n^6 a_n$ by retaining sites $i\in\Lambda_n$ and differences $j-i\in\Lambda_n$ in the Gaussian variance. Thus the factor $n^3/s_n$ in the rescaled mean costs at most $C'/\sqrt{a_n}$. Passing to the continuum first for each exterior gives $D_*(L)\le C'' e^{-c' L}$ for large $L$. At small $L$ use $L^3D_*(L)\le3S$. Now $T\le D_*$ gives finiteness of $\mu_4$.
+
+We claim $E(R)\le K_4/R^4$ in Lemma~\ref{lem:local}. This is direct for $E_1,E_3$. In $E_2$ write $r=R\sqrt{\alpha/B}$. Using $T_t(r)=t^{p-1}T(t^{1/z}r)$, the inner integral is at most
+\[
+ 8\alpha T(r/2)+T((1-\alpha)r)-T((1+\alpha)r).
+\]
+Indeed the two prefactors differ by at most $8\alpha$, the smaller is at most one, and the two radii lie between $(1-\alpha)r$ and $(1+\alpha)r$. For a mass element of $g$ at radius $s$, the first term costs at most $\int_0^{4Bs^2/R^2}8\alpha\dd\alpha=64B^2s^4/R^4$. The difference of tails requires $r\le2s$ and $|r-s|\le\alpha r\le8Bs^3/R^2$. This interval has $\alpha$-length at most $64B^2s^4/R^4$, since $\dd\alpha=2Br\dd r/R^2$. This proves the claim.
+
+Integrate \eqref{eq:BV} from $R$ to infinity, using $q-4/z=-1/z$. For the constant profile the error in $m_R=M-b/R^2+O(R^{-4})$ is at most $K_4/R^4$ by \eqref{eq:variation}. The combination of three values of $\W_R[1]$ preserves the constant and annihilates both $R^3$ and $R$. The stated bounds follow by substitution.
+\end{proof}
+
+\section{Three moments of a fixed flat test}\label{sec:probe}
+
+The next application uses a single source independent of $\Delta$. The corresponding spherical source has a zero at a pole, so we need a separate argument. We do not assign the constant $\F$ to this test.
+
+Put $f_0(x)=(1+|x|^2)^{-3}$, $X=\Phi(f_0)$, $W_0(t)=\log\E e^{tX}$ and define
+\begin{align*}
+ I(s)&=\int_{\R^3}(1+|x|^2)^{-s}\dd x
+ =\pi^{3/2}\Gamma(s-3/2)/\Gamma(s)\quad(s>3/2),\\
+ M_0&=M I(3q),\qquad
+ b_0=\frac{3q}{2q-1}I(q+2)\mu_2,\\
+ r&=1/q,\quad c=r(1+\log(M_0/2)),\quad
+ d=\frac{zb_0}{2}(2/M_0)^{1/3}.
+\end{align*}
+
+\begin{proposition}[Fixed test]\label{prop:probe}
+Under the hypotheses of Section~\ref{sec:inputs}, for integers $n\ge8$ let $b_n^*=\E X^{2n}/(2n)!$, $y_n=(\log b_n^*)/(2n)$ and
+$Y_n=y_n+(\log n)/(4n)$. With $U_0=10^{12}J$ and $D_0=1000J^{2/3}$,
+\begin{equation}\label{eq:probe}
+ \left|Y_n-(c-r\log n-d n^{-2/3})\right|
+ \le e_n:=\frac{7+U_0+D_0^2/(3n^{1/3})}{2n}.
+\end{equation}
+The same bound holds for $b_n^*$ supplied within a factor of two.
+\end{proposition}
+
+\begin{proof}
+We first show that
+\begin{equation}\label{eq:bounded}
+ L(v):=W_0(e^v)-rM_0e^{qv}+zb_0e^{qv/3}
+ \quad\text{satisfies}\quad \int_{\R}|L'(v)|\dd v\le U_0.
+\end{equation}
+Fix $x$, put $\ell=(1+|x|^2)^{1/2}$, $u=x/\ell$, and write the spatial variable as $x+\ell v'$.
+Apply the map $v'=(w-\beta|w|^2)/D(w)$ of Section~\ref{sec:finish} with $\beta=3u/z$. The relative source becomes
+\[
+ G(w)=D(w)^{3-z}
+ \big[1+2(u-\beta)\cdot w+(1-2u\cdot\beta+|\beta|^2)|w|^2\big]^{-3}.
+\]
+The second quadratic is positive since its leading coefficient exceeds $|u-\beta|^2$ by $1-|u|^2$. The profile extends continuously by zero at a possible pole and is bounded and integrable at each fixed $x$. At the origin,
+\[
+ \nabla G(0)=2z\beta-6u=0,\qquad
+ \tfrac16\De G(0)=p|u|^2-3(1-|u|^2).
+\]
+Indeed the log Laplacians of the two quadratics there are $2|\beta|^2$ and $6(1-|u|^2)+2|u-\beta|^2$.
+
+The bounds in Lemma~\ref{lem:local} can be chosen uniformly. On a complex line $w=s e$ with $e$ a real unit vector and $|s|\le1/16$, using $s^2$ for the continued squared norm, the quadratics differ from one by at most $1/5$ and $1/20$. Here $|\beta|\le4/3$, $|u-\beta|\le1/3$, and the second leading coefficient is at most one. Thus $|G(se)|<2$. Cauchy's estimate on discs of radius $1/32$ allows
+$B=2048$, $T_4=2^{21}$ and $\rho=1/128$ in that lemma, giving $K_*\le 2.1\cdot10^8 S$.
+
+For $t=e^v$ let $m(t,x)$ be the mean density in the tilt $tf_0$. The scale after the two changes is $R=(tf_0(x))^{1/z}\ell=t^{1/z}\ell^{1-2q}$. By the shrinking-average argument for \eqref{eq:variation}, the mean at $x$ is the new central mean times $(R/\ell)^\Delta$ at Lebesgue points. Consequently
+\begin{align*}
+ Q(t,x)&=tf_0(x)m(t,x)-M(tf_0(x))^q\\
+ &\hspace{12mm}{}-\mu_2 t^{q/3}(p|x|^2-3)(1+|x|^2)^{-(q+2)}
+\end{align*}
+satisfies $|Q(t,x)|\le \ell^{-3}R^3 E(R)$. Integrating the subtracted curvature density uses
+$\int(p|x|^2-3)(1+|x|^2)^{-q-2}\dd x=-3q I(q+2)/(2q-1)$, so $L'(v)=\int Q(t,x)\dd x$.
+
+The apparent logarithmic divergence from $\ell^{-3}$ disappears by dilation. The transform is unchanged on replacing $f_0(x)$ by $e^{z\lambda} f_0(e^\lambda x)$. Differentiation gives zero for the integral of the first term of $Q$ times $z-6+6/\ell^2$. The derivative tests are dominated locally in $\lambda$ by multiples of $f_0$, so the exponential bounds justify differentiation. Both other terms satisfy the same identity because inserting $\ell^{-2}$ multiplies each integral by $1-1/(2q)$, by $I(s+1)/I(s)=(s-3/2)/s$. Therefore
+\[
+ L'(v)=\frac6{6-z}\int\ell^{-2}Q(t,x)\dd x,\qquad
+ \int |L'|\le\frac{6z}{6-z} I(5/2)K_*\le U_0 ,
+\]
+using Tonelli on the deterministic bound $\ell^{-5}R^3E(R)$, $\dd v=z\dd R/R$ at fixed $x$ and $I(5/2)=4\pi/3$. Since $L(-\infty)=0$, this gives $|L|\le U_0$.
+
+\paragraph{The coefficient estimate.}
+Write $k=2n$ and $G_n=\inf_{t>0}(W_0(t)-k\log t)$. The minimizing $t$ is determined by $t W_0'(t)=k$, since $W_0$ is convex and $W_0'(t)>0$ for $t>0$. Under the tilt by $tX$ the variable $T=tX$ has mean $k$ and variance $t^2 W_0''(t)\le k$. The inequality follows from GHS, which makes $W_0''$ nonincreasing for positive $t$ and passes by compact approximation. Spin flip gives the exact identity
+\[
+ b_n^*e^{-G_n}=2\E_{tf_0}\left[\one_{\{T>0\}}\,e^{-T}T^k/k!\right].
+\]
+For $T>0$ the integrand is maximized at $k$. With probability at least $3/4$ one has $|T-k|\le2\sqrt k$ by Chebyshev. Since $k\ge16$, this interval lies in $[k/2,3k/2]$, where $\log(1+x)-x\ge-x^2$ for $x=T/k-1$. The integrand is then at least $e^{-4}$ times its maximum. Stirling's bounds $\sqrt{2\pi k}\le k!/(k/e)^k\le e^{1/(12k)}\sqrt{2\pi k}$ give
+\begin{equation}\label{eq:saddle}
+ \big|\log b_n^*+\tfrac12\log n-G_n\big|\le6.
+\end{equation}
+
+Substitute $t=(2n/M_0)^r y^z$. After subtracting $2n(c-r\log n)-2d n^{1/3}$, the objective is
+\[
+ 2nr(y^3-1-3\log y)-2d n^{1/3}(y-1)+L(\log t).
+\]
+The bracket is at least $2(y-1)^2$ by $\log y\le y-1$. Evaluate at one for the upper bound and minimize the lower quadratic for the other bound. The error is at most $U_0+d^2/(3n^{1/3})$ since $r\ge3/4$. For $d\le D_0$ use $\mu_2\le(3S)^{2/3}(pM)^{1/3}$ by H\"older, $I(3q)\ge I(4)>1$, $I(q+2)<I(3)<3$, $b_0\le9\mu_2$ and $3S<700J$. This proves \eqref{eq:probe}, including room for $\log 2$ input error.
+\end{proof}
+
+\paragraph{Elimination and error separation.}
+Set $a=2^{-2/3}$. For $N\ge8$ use only moments of orders $2N,4N,8N$. Make the substitutions below by interval arithmetic, starting with $\mathcal I_n=[Y_n-e_n,Y_n+e_n]$. The resulting enclosures are
+\begin{align*}
+ r&\in-\frac{a\mathcal I_N-(1+a)\mathcal I_{2N}+\mathcal I_{4N}}{(1-a)\log2},
+ &d&\in\frac{N^{2/3}(2\mathcal I_{2N}-\mathcal I_N-\mathcal I_{4N})}{(1-a)^2},\\
+ c&\in\mathcal I_N+r\log N+dN^{-2/3}.
+\end{align*}
+These follow by solving the three linear equations for their exact main terms. Intersect with $3/4\le r\le5/6$ and $0\le d\le D_0$ before continuing. Recover
+\[
+ \Delta=3(1-r),\quad q=1/r,\quad z=3r,\quad
+ M_0=2e^{c/r-1},\quad M=\frac{M_0}{I(3q)},\quad A=rM,
+\]
+\[
+ \mu_2=\frac{2d}{z}\left(\frac{M_0}{2}\right)^{1/3}
+ \frac{2q-1}{3q I(q+2)},\qquad \xi_2^2=\frac{\mu_2}{6pM}.
+\]
+For fixed model parameters the widths are $O(N^{-1})$ for $\Delta$, $O(\log N/N)$ for $\log A$ and $O(N^{-1/3})$ for $\mu_2$ and $\xi_2$, by smoothness at positive parameters.
+
+Multiplying the observed random variable by a common positive constant shifts all the $Y_n$ equally and cancels from the formulas for $r,d$. If the multiplier is $\lambda>0$, the inferred $A$, $\mu_2$ and $\xi_2$ scale by $\lambda^q$, $\lambda^{q/3}$ and $\lambda^{-q/3}$, respectively. Absolute recovery requires the original unit. The weights for $r$ also annihilate $n^{-2/3}$. If uncorrected $y_n$ replace $Y_n$, the difference $\widehat r(y)-\widehat r(Y)$ is
+\[
+ \frac{(a/2-1/4)\log N-(a/2)\log2}{4N(1-a)\log2}.
+\]
+This term cannot be absorbed in a uniform $O(N^{-1})$ error.
+
+There are three distinct approximation steps. For a nonzero nonnegative lattice weight supported on $\Lambda_l$, each infinite-lattice even moment of its spin sum lies between the corresponding plus-box moment on $\Lambda_{4l}$ divided by $e^J$ and the plus-box moment itself. The first inequality is \eqref{eq:density}. For the second, expand in spin products and impose plus pins by positive fields using Griffiths' inequalities. Thus the shift of a log coefficient divided by $2n$ on replacing the infinite lattice by this box lies in $[0,J/(2n)]$. In the estimate of $r$ the resulting absolute error is at most
+\[
+ \frac{(a+1/4)J}{2N(1-a)\log2}
+\]
+since $a+1/4\ge (1+a)/2$. This controls a boundary change at fixed mesh.
+
+For $f_0$ one can also remove the spatial cutoff uniformly in the moment order. For a positive integer $m$, let $U_m$ be the full sum $X_m(f_0)$ at mesh $1/m$ of Section~\ref{sec:inputs}, and $U_{m,D}$ its restriction to $\Lambda_{mD}$ for an integer $D\ge2$, both in the infinite zero-field state. For every $n\ge1$,
+\[
+ 0\le\log\frac{\norm{U_m}_{2n}}{\norm{U_{m,D}}_{2n}}
+ \le \eta_D:=\log(1+261/(D-1)^3).
+\]
+Indeed split the omitted sites into cells $x=i/m\in j+[-1/2,1/2)^3$, $j\in\Z^3$. For $l=|j|_\infty\ge D$ we have
+$f_0(x)\le (7/4)^3(l-1/2)^{-6} f_0(x-j)$.
+For nonnegative weights the even-moment norm is increasing in every weight by Griffiths. The shifted cell lies in the retained cube, and translation by $mj$ preserves the law. Thus its contribution in norm is bounded by the displayed factor times $\norm{U_{m,D}}_{2n}$. Sum by the triangle inequality, using $24l^2+2\le26l^2$, $l/(l-1/2)\le4/3$ and $\sum_{l\ge D}l^{-4}\le1/[3(D-1)^3]$. The full series is absolutely summable at every fixed mesh.
+
+The cutoff shifts each $Y_n$ by a number in $[-\eta_D,0]$ and therefore costs at most $(1+a)\eta_D/[(1-a)\log2]$ in the estimate of $r$. Taking $D$ of order $N^{1/3}$ makes this and the boundary contribution $O_J(N^{-1})$. The comparison between the full infinite-lattice moments and the continuum moments at growing order remains separate. Proposition~\ref{prop:probe} controls the final continuum inversion and supplies no certified starting mesh.
+
+\section*{Use of AI-assisted tools}
+The author used models from OpenAI's GPT series and AI agents. These systems contributed substantially to the development of proof strategies, the drafting of proofs, checks of the screening, conformal and moment arguments, and the preparation and revision of the manuscript. The author designed the research workflow, coordinated the agents, and selected the approaches to pursue. The author takes full responsibility for the mathematical arguments, calculations, and text of this paper.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2.2pt}\setlength{\parsep}{0pt}
+\bibitem{AOV} Y. Aoun, S. Ott and Y. Velenik.
+Fixed-magnetization Ising model with a slowly varying magnetic field.
+\href{https://doi.org/10.1007/s10955-024-03346-0}{\emph{J. Stat. Phys.} \textbf{191} (2024), 125}.
+\bibitem{FFKX} G. Fardelli, A.~L. Fitzpatrick, E. Katz and Y. Xin.
+3d Ising field theory with magnetic deformation: Fuzzy sphere meets TCSA.
+\href{https://arxiv.org/abs/2609.10670}{arXiv:2609.10670} (2026).
+\bibitem{FKG} C.~M. Fortuin, P.~W. Kasteleyn and J. Ginibre.
+Correlation inequalities on some partially ordered sets.
+\href{https://doi.org/10.1007/BF01651330}{\emph{Commun. Math. Phys.} \textbf{22} (1971), 89--103}.
+\bibitem{G} D. Goel.
+Any magnetic field opens a 3D Ising mass gap and pins down critical exponents.
+\href{https://hexagonmath.org/pdf/2612.03270v1}{Hexagon 2612.03270v1} (2026).
+We use the numbering of this version.
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman.
+Concavity of magnetization of an Ising ferromagnet in a positive external field.
+\href{https://doi.org/10.1063/1.1665211}{\emph{J. Math. Phys.} \textbf{11} (1970), 790--795}.
+\bibitem{HN} C.~P. Herzog and T. Nishioka.
+The edge of entanglement: Getting the boundary right for non-minimally coupled scalar fields.
+\href{https://arxiv.org/abs/1610.02261v3}{arXiv:1610.02261v3} (2016).
+\bibitem{Ho} M. Hogervorst.
+RG flows on $S^d$ and Hamiltonian truncation.
+\href{https://arxiv.org/abs/1811.00528v2}{arXiv:1811.00528v2} (2018).
+\bibitem{HZH} L. Hu, W. Zhu and Y.-C. He.
+Entropic $F$ function of three-dimensional Ising conformal field theory via fuzzy sphere regularization.
+\href{https://doi.org/10.1103/PhysRevB.111.155151}{\emph{Phys. Rev. B} \textbf{111} (2025), 155151}.
+\bibitem{H} T.~C. Huang.
+Construction of the three-dimensional Ising conformal field theory.
+\href{https://hexagonmath.org/pdf/2612.02399v2}{Hexagon 2612.02399v2} (2026).
+\bibitem{KS} D.~G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\href{https://doi.org/10.1063/1.1664600}{\emph{J. Math. Phys.} \textbf{9} (1968), 466--484}.
+\bibitem{KPS} I.~R. Klebanov, S.~S. Pufu and B.~R. Safdi.
+$F$-theorem without supersymmetry.
+\href{https://arxiv.org/abs/1105.4598}{arXiv:1105.4598} (2011).
+\bibitem{Leb} J.~L. Lebowitz. GHS and other inequalities.
+\href{https://doi.org/10.1007/BF01646608}{\emph{Commun. Math. Phys.} \textbf{35} (1974), 87--92}.
+\bibitem{LY} T.~D. Lee and C.~N. Yang.
+Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model.
+\href{https://doi.org/10.1103/PhysRev.87.410}{\emph{Phys. Rev.} \textbf{87} (1952), 410--419}.
+\bibitem{LMX} X. Li, W. Mei and A. Xia.
+Scaling relations for the three-dimensional Ising model.
+\href{https://arxiv.org/abs/2612.27027v2}{arXiv:2612.27027v2} (2026).
+\bibitem{OV} S. Ott and Y. Velenik.
+Asymptotics of correlations in the Ising model: a brief survey.
+\href{https://arxiv.org/abs/1905.06207}{arXiv:1905.06207} (2019).
+\end{thebibliography}
+\end{document}

@@ -1,39 +1,34 @@
-# Stability of the Ising Phases at Every Noncritical Coupling
+# Conformal Curvature Corrections and a Common Free-Energy Constant in the Three-Dimensional Ising Model
 
-**[Qianli Ma](https://orcid.org/0009-0004-8256-0999)** · Zhejiang University and Wujie AI
+**Qianli Ma** · [ORCID 0009-0004-8256-0999](https://orcid.org/0009-0004-8256-0999)  
+College of Computer Science and Technology, Zhejiang University · Wujie AI  
+Preprint v1 · 25 December 2026 · 18 pages
 
-Preprint v1 · 22 December 2026 · [DOI 10.5281/zenodo.25516299](https://doi.org/10.5281/zenodo.25516299)
+[Paper](Curvature.pdf) · [LaTeX](Curvature.tex) · [Citation](CITATION.cff) · [BibTeX](reference.bib)
 
-[Read the paper (5 pages)](Ising_Phase_Stability_v1.pdf) · [LaTeX source](main.tex) · [BibTeX](citation.bib) · [中文简介](README.zh-CN.md)
+For a strictly positive, four times continuously differentiable profile on the round three-sphere, the log transform of the spin field has a volume term, a conformal curvature term and a profile-independent constant. The coefficient of the curvature term is determined by a second spatial moment of a bulk covariance.
 
-## How stable are the two regimes?
-
-This note addresses Problem 4.3 of Usuki for perturbations of the nearest-neighbor Ising model in dimensions $d \geq 2$. The coupling is fixed away from its critical value.
-
-| Regime | Perturbation | Proposed conclusion |
+| Result | Location | Scope |
 | --- | --- | --- |
-| Below the critical coupling | Small in the cardinality-weighted norm | Uniqueness of the Gibbs state by block updates (Section 2) |
-| Above the critical coupling | Spin-flip symmetric and small in the first spatial moment norm | Two states with opposite nonzero magnetizations, conditional on Section 3.1 |
+| Large-source expansion | Theorem 1, Sections 4 and 6–9 | The three inputs in Section 3 |
+| Pressure deficit and lattice gradient formula | Theorems 2 and 3 | Independent of continuum scaling |
+| Two-radius evaluation | Corollary 7 | Continuum transform and boundary density constant |
+| Inverse-radius remainder | Corollary 10 | Additional relative mixing bound |
+| Inversion using three even moments | Proposition 11, Section 10 | Fixed flat test, with separate cutoff and boundary bounds |
 
-For the ordered phase, a change of inputs may reverse many spins. The estimate in equation (3.1) counts bonds across which the relative sign changes. The argument gives no uniform estimate as the coupling approaches criticality.
+The constant concerns a normalized logarithmic ratio. No identification with a torus constant or an entropic quantity is assumed. The three-moment result leaves open the first usable lattice mesh at growing order.
 
-## Verification and disclosure
+## Reproducing the document
 
-**The ordered-phase argument is conditional on the coding assumptions in Section 3.1.** The three-dimensional construction appears in Section 2, Proposition 3 of the [Wulff geometry preprint](https://doi.org/10.5281/zenodo.25515596). The proposed dimension extension cited in reference [5] remains unpublished. Author verification and independent external review are pending. See page 5 for the AI disclosure.
+The single source includes all references. It requires no separate data, figures or bibliography run. Use pdfLaTeX twice in this directory.
 
-## Build and check the files
+~~~sh
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Curvature.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Curvature.tex
+~~~
 
-The source includes the bibliography. Run these commands from the repository root with Tectonic installed.
+[SHA256SUMS](SHA256SUMS) covers the original archived files. A rebuild may have different binary metadata.
 
-```sh
-shasum -a 256 -c SHA256SUMS
-tectonic main.tex
-```
+## Use of AI-assisted tools
 
-The checksums cover the committed files listed in [SHA256SUMS](SHA256SUMS). The build writes `main.pdf`. The archived PDF and the source in the [Zenodo record](https://zenodo.org/records/25516299) match this version.
-
-## Citation and license
-
-Ma, Q. (2026). *Stability of the Ising Phases at Every Noncritical Coupling* (v1) [Preprint]. Zenodo. [10.5281/zenodo.25516299](https://doi.org/10.5281/zenodo.25516299)
-
-[CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE.md)
+The author used models from OpenAI's GPT series and AI agents. These systems contributed substantially to the development of proof strategies, the drafting of proofs, checks of the screening, conformal and moment arguments, and the preparation and revision of the manuscript. The author designed the research workflow, coordinated the agents, and selected the approaches to pursue. The author takes full responsibility for the mathematical arguments, calculations, and text of this paper.
