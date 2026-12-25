@@ -1,0 +1,541 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{20,57,80}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Common Extremizers for All Even Moments of the Critical Three-Dimensional Ising Field},pdfauthor={Qianli Ma}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Qianli Ma}}
+\fancyhead[R]{\small\itshape Common extremizers for Ising moments}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Sp}{\mathbb S^3}
+\newcommand{\X}{\Phi_{\rm sph}}
+\newcommand{\Mn}{\mathcal M}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\textsc{Mathematical physics}\hfill Preprint v1 \quad 25 December 2026}\par
+\vspace{4pt}\hrule height 0.45pt
+\vspace{17pt}
+{\LARGE\bfseries\color{ink} Common Extremizers for All Even Moments\\[3pt]
+of the Critical Three-Dimensional Ising Field\par}
+\medskip
+{\large Qianli Ma}\\[3pt]
+{\small College of Computer Science and Technology, Zhejiang University\\
+Wujie AI\\
+\href{https://orcid.org/0009-0004-8256-0999}{ORCID 0009-0004-8256-0999}}
+\end{center}
+\begin{abstract}
+Which real source of prescribed norm maximizes an even moment of a critical spin field? Under explicit conformal scaling hypotheses for the cubic Ising model, the answer on the round three-sphere is the same at every order. Constants and their conformal images exhaust the maximizers, even if equality is assumed at just one order. The key finite-volume inequality bounds the gain in the $2n$-th moment under a mirror sorting from below by the $n$-th power of the variance gain. We prove it by conditioning on the equal and opposite spin pairs. For each order we prove quadratic stability in the critical norm modulo the extremizers. We also give a finite-box bound using only the two-point and $2n$-point kernels. Under a uniform boundary density comparison we also identify the sharp constant in the flat log-Laplace bound with the magnetic pressure amplitude. It is approached along a bubble of increasing strength and is never attained at a nonzero finite source.
+\end{abstract}
+
+\section{The extremal problem}
+
+Write $d\omega$ for volume on the unit sphere $\Sp\subset\R^4$,
+$V=2\pi^2$, $d\nu=d\omega/V$ and $\av f=\int f\dd\nu$.
+The spin field is integrated against \emph{volume}. We use probability measure for norms on the sphere. Put
+\[
+ z=3-\Delta,\quad q=3/z,\quad a_f=\av{|f|^q}^{1/q},\quad
+ \Mn_n(f)=\E[\X(f)^{2n}],\quad W(t)=\log\E e^{t\X(1)} .
+\]
+Here $\Delta$ is the spin dimension. For a conformal diffeomorphism $g$ with length factor $\lambda_g$ let $T_g f=\lambda_g^z f\circ g$. The precise field hypotheses are in Section~\ref{sec:field}.
+
+\begin{theorem}[Common extremizers]\label{th:main}
+Assume the zero-field hypotheses of Section~\ref{sec:field}. For every real $f\in L^q(\Sp)$, integer $n\ge1$ and $t\in\R$,
+\begin{equation}\label{eq:main}
+ \Mn_n(f)\le a_f^{2n}\Mn_n(1),\qquad
+ \log\E e^{t\X(f)}\le W(|t|a_f).
+\end{equation}
+For a nonzero source, equality at any one $n$, or in the second bound at any one $t\ne0$, holds exactly when $f=cT_g1$ a.e., for a real $c\ne0$ and a conformal $g$. Equivalently the flat extremizers, up to null sets, are
+\begin{equation}\label{eq:bubbles}
+ F(x)=c\left(\frac{\rho}{\rho^2+|x-b|^2}\right)^z,\qquad
+ \rho>0,\quad b\in\R^3,\quad c\in\R\setminus\{0\}.
+\end{equation}
+\end{theorem}
+
+The variance is the classical sharp Hardy--Littlewood--Sobolev (HLS) problem with kernel exponent $2\Delta$ \cite{Lieb}. An upper bound by a Gaussian with this variance would in general give the wrong \emph{value} of a higher moment at the optimizer. Our comparison retains the actual law of $\X(1)$. It gives an inequality for every coefficient of its even exponential series, a statement stronger than pointwise comparison of the series.
+
+\begin{theorem}[Shape at a single order]\label{th:shape}
+Under the same hypotheses, if $f\ge0$ and $\int x f(x)\dd\nu(x)=0$, then, with $\bar f=\av f$ and the two-point coefficient $C_\sigma$ below,
+\begin{equation}\label{eq:stable}
+ a_f^{2n}\Mn_n(1)-\Mn_n(f)
+ \ \ge\ \left(\frac{C_\sigma V^2}{1024}\right)^n
+ \norm{f-\bar f}_1^{2n}.
+\end{equation}
+The corresponding deficit in the exponential moment is at least
+$t^2 C_\sigma V^2\norm{f-\bar f}_1^2/2048$.
+\end{theorem}
+
+The centering here is linear. For arbitrary signed sources Theorem~\ref{th:global} gives a quadratic bound in the full $L^q$ distance to the normalized extremizers, with a constant that need not be uniform in $n$. Theorem~\ref{th:box} gives a version at a single lattice spacing in a finite box. Section~\ref{sec:pressure} identifies a different sharp constant,
+\[
+ A=\sup_{0\ne F\in L^q(\R^3)}
+ \frac{\log\E e^{\Phi(F)}}{\int_{\R^3}|F|^q\dd x},
+\]
+assuming in addition a density comparison between two boundary conditions. Theorem~\ref{th:main} itself requires no information at positive field.
+
+\paragraph{Background.}
+Our proof uses the competing symmetries of Carlen and Loss \cite{CL}, polarization as in Brock and Solynin \cite{BS}, and the connection of conformal reflections with sharp HLS inequalities \cite{FL}. The second-order theory, including quantitative stability \cite{Carlen,CLT}, has a much broader literature. In particular, passage from local stability to a global bound by continuous symmetrization is used for Sobolev inequalities in \cite{DEFFL} and HLS in \cite{CLT}. Here we slide a single round mirror at each step and obtain the required spectral gap from the reflected higher correlation itself. We seek a bound that survives passage from a ferromagnetic lattice to \emph{each} of the generally non-Gaussian moments. The idea of comparing reflected Ising correlations goes back to the Messager--Miracle-Sol\'e inequalities (see \cite[Sec.~5.1, (5.2)]{AD}) and Schrader \cite{Schrader}. The sum and difference decomposition also occurs for two independent replicas in \cite[Sec.~2.1.5]{H}. Here the two halves of a single sample share a fixed plane. We compare the change of a weighted source moment to its own variance gain by retaining all odd--odd terms after conditioning. We do not infer this comparison from positivity of a reflected quadratic form alone.
+
+Qiu \cite[Theorem A, (1.2)]{Q1} proves angular comparison for lattice two-point functions. The fixed-order comparison in \cite[Sec.~6, (25)]{Q2} controls simultaneous orthogonal rotations on compact separated configurations, with bounded lattice rounding error. These are essential precedents for rotation symmetry. In the present argument the ordering comes from one exact lattice reflection, while the ability to move round mirrors uses \emph{conformal} covariance of the limiting field. We claim no rate for either angular or radial convergence.
+
+\section{Field normalization and assumptions}\label{sec:field}
+
+Consider the nearest-neighbor Ising ferromagnet on $\Z^3$ at the critical coupling in the zero-field free limit, with spins $\sigma_i=\pm1$. Define
+\[
+ s_N^2=\Var\!\left(\sum_i e^{-|i/N|^2}\sigma_i\right),\quad
+ b_N=N^3/s_N,\quad
+ \Phi_N(F)=s_N^{-1}\sum_i F(i/N)\sigma_i .
+\]
+The following are our zero-field inputs, stated separately to specify exactly what is conditional.
+\begin{enumerate}
+\item The joint moments on Schwartz tests converge to those of a real random distribution $\Phi$. The limiting correlations have locally integrable densities with no contact terms. The pair density is $C_\sigma|x-y|^{-2\Delta}$ for $1/2<\Delta<3/4$, with $C_\sigma>0$ fixed by the unit Gaussian-test variance.
+\item The limiting spin correlations are conformally covariant with dimension $\Delta$ at distinct points. In flat coordinates this means that evaluation at transformed points multiplies the density by the product of $\lambda_g^{-\Delta}$ at the original points, away from the pole.
+\item For the lattice convergence statements we use locally uniform convergence of the $j$-point functions multiplied by $b_N^j$ on separated scaled points for each fixed $j$, and the estimate, with $G(i)=\E\sigma_0\sigma_i$,
+\begin{equation}\label{eq:pair}
+ b_N^2 G(i)\le C\left[1+\left(\frac{N}{1+|i|}\right)^2\right].
+\end{equation}
+\end{enumerate}
+The cited source is Huang \cite[Theorem 1.1, (1.1)--(1.2), (2.9), (3.16) and Sec.~3.5]{H}. Chang, Liu, Ma and Xu \cite{Chang} also address uniqueness and conformal invariance of the scaling limit. We state these inputs as hypotheses so that the conclusions can be read independently of verification of that construction. The first two suffice for the main extremal argument. The last input facilitates direct estimates with step functions.
+
+Let $\iota\colon\R^3\to\Sp$ be inverse stereographic projection with length factor $\Omega(x)=2/(1+|x|^2)$. Then
+\begin{equation}\label{eq:sph}
+ \X(f)=\Phi(\Omega^z f\circ\iota),\qquad
+ \E[\X(f)\X(h)]= C_\sigma V^2
+ \int\frac{f(x)h(y)}{|x-y|^{2\Delta}}\dd\nu(x)\dd\nu(y).
+\end{equation}
+Distances on the sphere are chordal. Indeed $|\iota x-\iota y|=\sqrt{\Omega(x)\Omega(y)}|x-y|$. The flat $q$-mass of this source is $Va_f^q$. The factors in the change of variables cancel in every correlation, so $\Mn_n(T_g f)=\Mn_n(f)$ and $a_{T_g f}=a_f$.
+
+Here and below the sphere field for bounded tests is first defined with smooth cutoffs off a pole. To justify completion, the Griffiths inequalities \cite{KS} and the Ising Wick upper bound (e.g. \cite[(2.9)]{H}) put every even correlation between zero and the sum of products of pair correlations over pairings. These inequalities pass first on smooth nonnegative tensor tests, hence as inequalities of densities. After transport every pairing is integrable on the compact sphere since $2\Delta<3$. Thus bounded a.e.\ approximation is continuous in every $L^{2n}$ of the law by applying domination to the difference test. This also removes the cutoffs and justifies \eqref{eq:sph} and conformal invariance for bounded measurable tests. In particular
+\begin{equation}\label{eq:wick}
+ \Mn_n(f)\le (2n-1)!!\,\Mn_1(|f|)^n .
+\end{equation}
+All odd moments vanish. The bound gives exponential integrability at every real strength and justifies convergence of tilted moments for bounded compact tests whenever their ordinary moments converge with a uniform variance bound for the absolute test.
+
+\section{A quantitative mirror inequality}\label{sec:mirror}
+
+On a finite graph with a site reflection $r$, write one open half as $H$, and let $D$ be the fixed set. Assume that the zero-field pair couplings are nonnegative and reflection invariant, and that no edge joins the two open halves. Free cubic boxes symmetric in a coordinate plane of sites are examples. Given weights $w$, put $L(w)=\sum_i w_i\sigma_i$. The polarization $P_r w$ places the larger weight of each pair in $H$ and the smaller one in $rH$.
+
+\begin{lemma}[Gain at every order]\label{lem:mirror}
+Let $w,w'$ be nonnegative, agree on $D$, and have the same pair sums. Write $d_i=w_i-w_{ri}$, $d'_i=w'_i-w'_{ri}$ for $i\in H$. If $d'_i\ge |d_i|$, then
+\begin{equation}\label{eq:fold}
+ \E L(w')^{2n}-\E L(w)^{2n}
+ \ \ge\ \big[\E L(w')^2-\E L(w)^2\big]^n,\qquad
+ \E L(w')^2\ge \E L(w)^2 .
+\end{equation}
+In particular this holds for $w'=P_rw$. On any finite zero-field ferromagnet the two inequalities hold also for a signed $w$ and $w'=|w|$.
+\end{lemma}
+
+\begin{proof}
+Put $s_i=(\sigma_i+\sigma_{ri})/2$ and $d_i^*=(\sigma_i-\sigma_{ri})/2$. Exactly one of $s_i,d_i^*$ is an active sign. Condition on which is active at each pair, keeping the signs random. Mirrored bonds within the halves contribute $2K_{ij}(s_i s_j+d_i^*d_j^*)$ to the exponent, and bonds to $k\in D$ contribute $2K_{ik}s_i\sigma_k$. Each assignment of active signs has one preimage. We therefore have two independent zero-field ferromagnets, one comprising the active $s_i$ and $D$, the other the active $d_i^*$.
+
+The old and new sums are $S+(A-B)/2$ and $S+(A+B)/2$, where
+\[
+ S=\sum_{i\in H}(w_i+w_{ri})s_i+\sum_{i\in D}w_i\sigma_i,\qquad
+ A=\sum_{i\in H}(d'_i+d_i)d_i^*,\quad
+ B=\sum_{i\in H}(d'_i-d_i)d_i^* .
+\]
+Write $\E_*$ for conditional expectation, $K=\E_*AB$, $U=\E_* A^2$ and $D_2=\E_* B^2$. The conditional second-moment difference is $K\ge0$. All surviving terms in the conditional difference of order $2n$ have nonnegative expectations by the first Griffiths inequality. Retain the entire part independent of $S$, namely
+\[
+ 2^{1-2n}\sum_{k=0}^{n-1}\binom{2n}{2k+1}
+ \E_*[A^{2k+1} B^{2n-2k-1}].
+\]
+The second Griffiths inequality applied successively to $AB$, $k$ copies of $A^2$ and $n-1-k$ copies of $B^2$ bounds the expectation below by $K U^k D_2^{n-1-k}$. Indeed all polynomials have nonnegative coefficients in the active signs, and repeated signs reduce by squaring to one. The weights of $k$ and $n-1-k$ coincide. Their average lower bound is at least $K(UD_2)^{(n-1)/2}\ge K^n$ by the arithmetic--geometric mean inequality and Cauchy--Schwarz. For $n=1$ the bound is exact. The normalized odd binomial weights sum to one. Averaging and using Jensen proves \eqref{eq:fold}.
+
+For $|w|$ take $S=0$, $A=2L(w_+)$ and $B=2L(w_-)$ with $w_\pm=\max(\pm w,0)$. The same polynomial argument now uses the original ferromagnet without conditioning.
+\end{proof}
+
+Reflection symmetry alone is insufficient. Take two pairs $1,1'$ and $2,2'$ with only the bonds $1$--$2'$ and $1'$--$2$, both of strength $K>0$. Unit weights on $1,2'$ have variance $2+2\tanh K$, whereas sorting toward $1,2$ gives variance $2$.
+
+\begin{proposition}\label{prop:mirror}
+For bounded nonnegative $f$ and every great reflection $r$ on $\Sp$,
+\begin{equation}\label{eq:gain}
+ \Mn_n(P_rf)-\Mn_n(f)\ge [\Mn_1(P_rf)-\Mn_1(f)]^n,\qquad
+ \Mn_1(P_rf)\ge\Mn_1(f).
+\end{equation}
+The same holds for $f\mapsto |f|$ on signed tests. If $r$ is reflection in any round two-sphere, \eqref{eq:gain} holds with the weighted polarization
+\[
+ P_r f=\begin{cases}\max(f,T_r f)&\text{on the chosen side},\\
+ \min(f,T_r f)&\text{on the other side}.\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+First take the infinite-volume free limit through mirrored boxes for compactly supported lattice weights. Choose a great mirror through the projection pole whose flat preimage is the first coordinate plane. A symmetric cutoff in the chart and the weight $\Omega^z$ commute with sorting. For continuous compactly supported sources on the chart, moment convergence applies also to the sorted weights. Indeed a continuous test admits smooth approximants with uniform error $\delta$ on a common compact set. For that error the lattice $L^{2n}$ norm is bounded by $\delta$ times the moment norm of a fixed smooth nonnegative majorant of the set, uniformly bounded by the scaling hypothesis. Thus we may use the same $s_N$ on both sides of \eqref{eq:fold} and pass to the limit. Bounded approximation on the sphere, including symmetric cutoff removal, follows from \eqref{eq:wick}. Rotations give all great mirrors.
+
+For $r=g^{-1}r_0g$ with $r_0$ a great reflection, the required sort is $T_g P_{r_0}T_{g^{-1}}$, with corresponding choice of side. This follows from $T_gT_h=T_{h\circ g}$ and positivity of the multipliers. Every round mirror is of this form by stereographic dilation. The covariance and the $q$-norm identities prove the claim.
+\end{proof}
+
+\section{One optimizing sequence for all moments}\label{sec:compact}
+
+We give the compactness argument because a succession of improvements of the variance alone would not prove the higher moment assertion. In this section take smooth $f>0$. Use only nongreat mirrors and always favor the larger side. After a rotation the mirror is inversion $x\mapsto a^2 x/|x|^2$ in flat coordinates, $0<a<1$. Its length factor on the sphere is
+\[
+ \lambda_r=\frac{a^2(1+|x|^2)}{|x|^2+a^4}<1
+ \qquad (|x|>a).
+\]
+Each sort preserves the original lower and upper bounds on $f$ as well as its $q$-norm. On the favored side $H$ the increase is $(T_r f-f)_+$. In the integral the corresponding loss on the other side is this increase times $\lambda_r^{3-z}$. Thus
+\begin{equation}\label{eq:increase}
+ \int(P_r f-f)\dd\omega=\int_H (T_r f-f)_+(1-\lambda_r^\Delta)\dd\omega .
+\end{equation}
+The right side is positive unless the sort fixes $f$ a.e.
+
+\begin{lemma}\label{lem:compact}
+The $L^2(\nu)$ closure of all finite sequences of the stated sorts applied to $f$ is compact and contains the constant $a_f$.
+\end{lemma}
+\begin{proof}
+Set $u=f^{1/(2z)}$. The form
+\[
+ \mathcal Y(u)=\int_{\Sp}(|\nabla u|^2+\tfrac34 u^2)\dd\omega
+\]
+is invariant under $u\mapsto \lambda_g^{1/2}u\circ g$ for rotations and stereographic dilations. To check dilations, use
+\[
+ \mathcal Y(u)=\int_{\R^3}|\nabla(\sqrt\Omega\,u\circ\iota)|^2\dd x .
+\]
+This follows by integration by parts from $-\Delta_{\R^3}\sqrt\Omega=(3/4)\Omega^{5/2}$, with boundary term $O(R^{-1})$ for smooth data on a sphere of flat radius $R$, then by density. Dilations with weight $1/2$ preserve the last integral. Conjugation gives invariance for our mirrors.
+
+A sort of $f$ sorts $u$ against $\lambda_r^{1/2}u\circ r$. The sum of the two energies is preserved by the Sobolev max/min rule on each side. The traces agree at the mirror because $\lambda_r=1$ there. The new pair again consists of transforms of one another, hence the two energies are equal and each is unchanged. Rellich compactness for $u$ in $L^2$ and the common range bound, on which the map $u\mapsto u^{2z}$ is Lipschitz, give the required compactness for $f$.
+
+Each fixed sort acts continuously in $L^2$ and preserves the closure. At a maximum of the ordinary integral on this closure, \eqref{eq:increase} therefore forces stationarity under every allowed sort. Approach a great mirror from both sides. The two opposite great sorts fix the maximizer as well. For this passage, approximate a fixed $L^2$ function by continuous functions. Near the given great mirror the factors and inverse Jacobians are uniformly bounded, and for continuous functions convergence holds away from the limiting interface, a null set. Joint stationarity for the opposite choices gives invariance under each great reflection as an $L^2$ identity. Reflections generate the orthogonal group, so averaging makes the maximizer constant. Since $q<2$, its norm is preserved in the closure, fixing the value at $a_f$.
+\end{proof}
+
+Take a sequence of finite sorts approaching this constant, and a subsequence converging a.e. The resulting functions have a common uniform bound. Proposition~\ref{prop:mirror} and domination give \eqref{eq:main} for moments at every order along this one subsequence. Smooth positive approximation and the absolute-value comparison give the result for all bounded real sources. Applied to differences this shows
+\[
+ \norm{\X(f)-\X(h)}_{L^{2n}(\mathbb P)}
+ \le \Mn_n(1)^{1/(2n)}\,a_{f-h}.
+\]
+Completion gives compatible random variables for $f\in L^q$. The sorts are continuous in $L^q$, so Proposition~\ref{prop:mirror} extends as well. The pair formula holds by increasing truncation of nonnegative sources followed by absolute domination for signed sources. Finally the series for $\E\cosh(t\X(f))$ has nonnegative terms and is bounded termwise by the series for $\E\cosh(|t|a_f\X(1))$, finite by \eqref{eq:wick}. Symmetry proves the exponential assertion.
+
+\section{Equality and stability}\label{sec:eq}
+
+\begin{proof}[Equality in Theorem~\ref{th:main}]
+If both signs occur on sets of positive measure, replacing $f$ by $|f|$ gains $4\E[\X(f_+)\X(f_-)]>0$ in variance by \eqref{eq:sph}. It gains strictly at each order by \eqref{eq:gain}. We may thus take a nonzero optimizer nonnegative.
+
+Center the probability $f^q\dd\nu/a_f^q$ by a conformal map. For completeness the maps
+\[
+ g_v(x)=(1-|v|^2)\frac{x-v}{|x-v|^2}-v,\qquad |v|<1,\quad v\in\R^4,
+\]
+are conformal self-maps of the sphere by inversion. The barycenter of the pushforward extends continuously to $-v$ on the boundary by atomlessness and dominated convergence. If it never vanishes, its negative unit normalization retracts the closed ball onto its boundary. Thus a zero exists. Pushforward amounts to replacing $f$ by $T_{g_v^{-1}}f$, preserving optimality.
+
+For a unit vector $e$, put $H_e=\{x:x\cdot e>0\}$, let $r_e$ be the great reflection and write $D(x)=f(x)-f(r_ex)$ on $H_e$. With $k(x,y)=|x-y|^{-2\Delta}$ the variance gain is
+\begin{equation}\label{eq:K}
+ \frac{C_\sigma V^2}{2}
+ \int_{H_e^2}\!\![k(x,y)-k(x,r_e y)]
+ \big[|D(x)D(y)|-D(x)D(y)\big]\dd\nu(x)\dd\nu(y).
+\end{equation}
+This follows by grouping the four reflected terms. The kernel difference is strictly positive in the interior off the diagonal. Thus the gain is positive if $D$ has both signs on sets of positive measure. By \eqref{eq:gain} this contradicts optimality even at just one prescribed order. But
+$\int_{H_e}(x\cdot e)(f(x)^q-f(r_ex)^q)\dd\nu(x)=0$
+by centering. A one-signed $D$ must vanish. Reflection invariance again gives a constant. Covariance proves the converse. Equality of the log transforms at nonzero $t$ forces equality of every term in the nonnegative series comparison.
+
+The flat forms follow also directly from the centering maps. Undoing centering gives a multiple of $\lambda_{g_v}^z$, where $\lambda_{g_v}(x)=(1-|v|^2)/|x-v|^2$. Multiplication by $\Omega^z$ in the chart gives the reciprocal $z$-th power of a strictly positive quadratic with positive scalar leading matrix, up to scale. Completing the square gives \eqref{eq:bubbles}, and translations and dilations of the constant's pullback realize all such forms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:shape}]
+This time use $\int x f\dd\nu=0$, without moving the source. Put
+$J_e=\int_{H_e}(x\cdot e)|D(x)|\dd\nu(x)$.
+The squared chords in \eqref{eq:K} differ by $4(x\cdot e)(y\cdot e)$. Differentiating $s^{-\Delta}$ for $s\le4$ shows the kernel difference is at least $(x\cdot e)(y\cdot e)/8$ throughout $1/2\le\Delta\le3/4$. The signed product integrates to zero against this lower kernel, by linear centering. Hence the variance gain is at least $C_\sigma V^2 J_e^2/16$.
+
+For uniform $e$ we have
+\begin{equation}\label{eq:J}
+ \E_e J_e\ge\tfrac18\int|f(x)-f(y)|\dd\nu(x)\dd\nu(y)
+ \ge\tfrac18\norm{f-\bar f}_1 .
+\end{equation}
+Indeed write $J_e$ as half the full integral with the absolute projection. For fixed $x$, $s=|x\cdot e|$ has density $4\sqrt{1-s^2}/\pi$, and $x\cdot r_ex=1-2s^2$. For an independent uniform $y$, the parameter $s$ defined by $x\cdot y=1-2s^2$ has density $16s^2\sqrt{1-s^2}/\pi$. The first density times $s$ dominates one quarter of the second, and conditional transverse directions are uniform. This proves the first estimate, and Jensen supplies the second.
+
+Compare the maximum with a single sort, apply \eqref{eq:gain} and take the supremum over $e$ using \eqref{eq:J}. For the exponential keep the variance term with coefficient $t^2/2$. This proves both assertions.
+\end{proof}
+
+\section{Quadratic stability modulo conformal maps}\label{sec:global}
+
+The explicit estimate \eqref{eq:stable} can be useful on a lattice, but loses powers as the moment order increases. In the continuum there is a stronger conclusion. Write $\mathcal B=\{\pm T_g1:g\ {\rm conformal}\}$, and use the $L^q(\nu)$ distance to this set.
+
+\begin{theorem}\label{th:global}
+Under the zero-field hypotheses of Theorem~\ref{th:main}, for each fixed $n\ge1$ there is $c_n>0$ such that, for every nonzero real $f\in L^q$,
+\[
+ 1-\frac{\Mn_n(f)}{a_f^{2n}\Mn_n(1)}
+ \ \ge\ c_n\,\mathrm{dist}_{q}(f/a_f,\mathcal B)^2 .
+\]
+The constant may depend on the limiting correlations. The power two cannot be decreased.
+\end{theorem}
+
+We first prove a spectral gap for the second variation, without an explicit formula for the higher correlations. We then use continuous paths of mirrors to transfer a local estimate to the full unit sphere in $L^q$.
+
+\begin{lemma}\label{lem:gap}
+Let $p=2n$ and define the operator $K$ on $L^2(\nu)$ by
+\[
+ (h,Kk)=\frac{\E[\X(1)^{p-2}\X(h)\X(k)]}{\Mn_n(1)} .
+\]
+Then $K1=1$. On the orthogonal complement of constants its largest eigenvalue is $\lambda=(q-1)/(p-1)$, and its eigenspace there consists precisely of the coordinate functions and their linear combinations.
+\end{lemma}
+
+\begin{proof}
+The symmetric kernel is rotation invariant. For some $0<c<C<\infty$ it satisfies, a.e.,
+\[
+ c|x-y|^{-2\Delta}\le K(x,y)\le C(1+|x-y|^{-2\Delta}).
+\]
+For the lower bound, factor off the pair $x,y$ by the second Griffiths inequality and integrate the remaining $p-2$ variables. The factor is strictly positive, with the empty moment understood as one. This inequality passes on nonnegative tensor tests just as for \eqref{eq:wick}. For the upper bound, integrate all Wick pairings, distinguishing whether the two retained points are paired. Thus $K$ is compact since $4\Delta<3$. Rotation invariance and normalization give $K1=1$.
+
+For bounded mean-zero $h$, expand $\Mn_n(1+t h)/\Mn_n(1)\le a_{1+th}^p$ to second order. This gives $(h,Kh)\le\lambda\norm h_2^2$, which extends by density. The difference of the two sides of the moment inequality has zero first variation in every direction at $1$. Its second variation therefore vanishes on the tangents to the equality curves $T_{g_{te}}1$, which are $2z(x\cdot e)$. Consequently the coordinates are eigenfunctions at $\lambda$.
+
+For a great mirror $r=r_e$ and $H=H_e$, set $L(x,y)=K(x,y)-K(x,ry)$ on $H^2$. This kernel is nonnegative. Indeed for a bounded odd extension $h$ of $u$ on $H$, the great sort of $1+t h$ for small $t>0$ replaces $u$ by $|u|$. The linear terms vanish and the second-order comparison gives
+\[
+ \int_{H^2} L(x,y)(|u(x)u(y)|-u(x)u(y))\dd\nu(x)\dd\nu(y)\ge0.
+\]
+Taking $u$ to be the difference of indicators of disjoint sets gives nonnegative integrals on all such rectangles. Differentiation off the diagonal proves the assertion. Moreover every point of $H$ has a neighborhood $U$ with $L>0$ a.e.\ on $U^2$, by the two kernel bounds and positive distance from the reflected neighborhood.
+
+On $H$, $w(x)=x\cdot e>0$ satisfies $Lw=\lambda w$ with integration against $\nu$ restricted to $H$. If $Lu=\lambda u$ there, then
+\[
+ 0=\lambda\norm{u}_{L^2(H)}^2-(u,Lu)_{H}
+ =\frac12\int_{H^2}L(x,y)w(x)w(y)
+ \left(\frac{u(x)}{w(x)}-\frac{u(y)}{w(y)}\right)^2\dd\nu(x)\dd\nu(y).
+\]
+The square terms integrate by $Lw=\lambda w$, so the identity also holds for unbounded ratios. The local positivity and connectedness give a single constant ratio a.e., by a countable cover with overlapping neighborhoods. Now any additional eigenfunction orthogonal to constants and coordinates would have an odd part across each mirror still orthogonal to the coordinates. Its restriction would be an eigenfunction of $L$ and thus zero. Invariance under all reflections forces the original function to vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:global}]
+Put $p=2n$, normalize $a_f=1$ and set $\delta(f)=1-\Mn_n(f)/\Mn_n(1)$. Start with $f\ge0$. Define
+\[
+ m(f)=\sup_g\av{T_g f}=\sup_{|v|<1}\int f(x)
+ \left(\frac{1-|v|^2}{|x-v|^2}\right)^\Delta\dd\nu(x),\qquad D(f)=1-m(f)^q.
+\]
+Indeed the adjoint weight is $\lambda_{g^{-1}}^\Delta$, and the characterization in the equality proof parametrizes all conformal factors by $g_v$. These weights have dual norm one and tend weakly to zero as $|v|\to1$. Along any sequence approaching a boundary point they tend to zero off that point, and boundedness in $L^{q/(q-1)}$ gives the assertion by truncating the test. Thus $m$ is attained and is 1-Lipschitz in $L^q$. Move to maximizing coordinates, so that $m=\av f$. Differentiation at $v=0$ gives $\int x f\dd\nu=0$.
+
+\paragraph{Small $D$.}
+Write $h=f-m$. We claim $\delta(f)\ge cD$ when $D$ is sufficiently small. Let $0<\kappa<\lambda$ be such that $K\le(\lambda-\kappa)I$ orthogonally to constants and coordinates, by compactness and Lemma~\ref{lem:gap}. Fix a small $\eta>0$, set $h_0=h\one_{\{|h|\le\eta\}}$, $h_1=h-h_0$. For any sufficiently small $\epsilon>0$, by choosing $\eta$ small and $m$ close to one,
+\begin{equation}\label{eq:trunc}
+ D=\int[(m+h)^q-m^q-qm^{q-1}h]\dd\nu
+ \ge \left(\frac{q(q-1)}2-\epsilon\right)\norm{h_0}_2^2+
+ c_\eta\norm{h_1}_q^q .
+\end{equation}
+Taylor expansion gives the first term. On $h\ge-m$, $|h|\ge\eta$ the quotient of the integrand by $|h|^q$ is uniformly positive by strict convexity and its limit one at infinity. Hence $\norm h_q=O(\sqrt D)$ and $\norm{h_1}_q=o(\sqrt D)$ since $q<2$.
+
+By H\"older and Theorem~\ref{th:main}, the normalized multilinear moment is bounded by the product of the $q$-norms. We use the same notation for the resulting continuous bilinear form on $L^q$. Thus $(h,Kh)=(h_0,Kh_0)+o(D)$. The constant and coordinate projections of $h_0$ have norm $o(\sqrt D)$ since those of $h$ vanish and the basis functions are bounded. The moment expansion now gives
+\[
+ \delta(f)\ge \frac pq D-\binom p2(\lambda-\kappa)\norm{h_0}_2^2+o(D).
+\]
+Here $1-m^p=(p/q)D+O(D^2)$, the linear term vanishes, and terms of order at least three are $O(D^{3/2})$. Since $\binom p2\lambda=(p/q)q(q-1)/2$, taking $\epsilon$ small in \eqref{eq:trunc} proves the claim. In particular $\norm{f-1}_q^2\le C\delta(f)$ in these coordinates.
+
+\paragraph{Passing through a fixed level.}
+Choose $d>0$ within the range of the local estimate. If $D(f)>d$ for smooth positive $f$, Lemma~\ref{lem:compact} gives a finite sequence of sorts ending at $D<d$. Join each step continuously to its input by varying the mirror radius from zero to its prescribed value $a$ in the chart of Section~\ref{sec:compact}. Each intermediate function is a single sort of that step's input. At radius zero take the input itself. Continuity there follows from the common bound and $\lambda_r\to0$ off the shrinking cap's center. At positive radii it follows by continuity of the input, preserved by each sort, and dominated convergence. Every point of this concatenated path has deficit at most $\delta(f)$ by Proposition~\ref{prop:mirror}. Continuity of $D$ forces passage through $D=d$, whence $\delta(f)\ge cd$. Normalized smooth positive approximation gives the same assertion for all nonnegative $f$ with $D(f)>d$. As all distances are at most two, this proves the nonnegative case.
+
+\paragraph{Signs.}
+When $\delta(f)$ is small, apply the preceding argument to $|f|$ and use $\delta(|f|)\le\delta(f)$. In the resulting coordinates $\norm{|f|-1}_q\le C\sqrt{\delta(f)}$. Choose the overall sign so that $\av{f_+}\ge\av{f_-}$, hence $\av{f_+}\ge1/4$. Keeping just the term with one negative factor and using Griffiths gives
+\[
+ \Mn_n(|f|)-\Mn_n(f)\ge
+ 2p\,\E[\X(f_+)\X(f_-)]\big(\E\X(f_+)^2\big)^{n-1}
+ \ge c\,\av{f_-}.
+\]
+The last step uses the strictly positive lower bound of the chord kernel. Thus $\av{f_-}\le C\delta(f)$. On $f_-\le2$ this bounds the $q$-norm of the negative part by $C\delta(f)^{1/q}$, and on $f_->2$ use $f_-\le2\big||f|-1\big|$. This proves the estimate for all signs, the large-deficit case being immediate.
+
+Finally take a bounded nonzero smooth $h$ orthogonal to constants and coordinates. The normalized path $(1+t h)/a_{1+th}$ has deficit $O(t^2)$ and distance at least $c|t|$ for small $t$. Indeed any bubbles within $O(|t|)$ of this path have positive sign and parameters $v\to0$, since boundary parameters give a.e.\ convergence to zero along a subsequence. The uniform expansion $\lambda_{g_v}^z=1+2z\,x\cdot v+O(|v|^2)$ first gives $|v|=O(|t|)$, then pairing the difference with $h$ gives the lower bound. This proves sharpness of the power.
+\end{proof}
+
+
+\section{A finite-box estimate}\label{sec:box}
+
+Fix integers $N\ge1$, $L\ge N^2+2$. Use zero field in the free box $\Lambda_L=[-L,L]^3\cap\Z^3$ at any uniform ferromagnetic nearest-neighbor coupling. Fix a scale $s>0$, a reference dimension $\delta\in[1/2,3/4]$ and a pair coefficient $c_0>0$. Set $q_\delta=3/(3-\delta)$ and
+\[
+ X(\iota x)=\one_{\{|x|\le N\}}\Omega(x)^{-\delta}
+ \frac{N^3}{s}\sigma_{\operatorname{round}(Nx)},\qquad
+ Z_f=V\int X f\dd\nu .
+\]
+Rounding is coordinatewise, with ties immaterial. Let $K_j=\E X^{\otimes j}$ and let $\mathcal A$ denote Haar averaging over simultaneous $SO(4)$ rotations of the arguments. All kernel norms use the corresponding product of $\nu$. For a bound $B\ge1$ define
+\begin{align*}
+ e_2&=\norm{K_2-c_0|x-y|^{-2\delta}}_1,\qquad
+ E_j=(VB)^j\norm{K_j-\mathcal A K_j}_1,\\
+ E(t)&=\sum_{j\ge2,\ j\ {\rm even}}\frac{|t|^j}{j!}E_j .
+\end{align*}
+
+\begin{theorem}[Finite-box shape test]\label{th:box}
+Take $0\le f\le B$, $\av{f^{q_\delta}}=1$ and $\int xf\dd\nu=0$. Compare to all sources with the same norm and range, \emph{without} centering the competitors. If $\E Z_f^{2n}$ is within $\epsilon_n$ of the supremum, then
+\begin{equation}\label{eq:finite}
+ \frac{c_0V^2}{1024}\norm{f-\bar f}_1^2
+ \le 2V^2B^2 e_2+(\epsilon_n+4E_{2n})^{1/n}.
+\end{equation}
+If instead $\E e^{t Z_f}$, $t\ne0$, is within $\epsilon$ of its supremum, then
+\begin{equation}\label{eq:finiteG}
+ \frac{c_0V^2}{1024}\norm{f-\bar f}_1^2
+ \le 2V^2B^2 e_2+\frac{2}{t^2}(\epsilon+4E(t)).
+\end{equation}
+In both cases $\norm{f-1}_1\le (1+2B)\norm{f-\bar f}_1$. Only comparisons to great polarizations of $f$ are needed.
+\end{theorem}
+
+\begin{proof}
+Changing one source by a rotation costs at most $2E_j$ in its $j$-th moment. Indeed replacing $K_j$ by $\mathcal A K_j$ gives a rotation-invariant integral and costs at most $E_j$ at either end. The analogous cost for the exponential is $2E(t)$. Rotate $f$ and $P_{r_e}f$ together so that the mirror corresponds to the first coordinate plane in the flat chart. The moment gain in this orientation is at most $\epsilon_n+4E_{2n}$.
+
+In the aligned orientation paired cells have equal weight densities after reflection. Taking the pointwise maximum and minimum preserves the sum of their integrated coefficients, and the new difference is the integral of the absolute difference with a common positive weight. This dominates the absolute old difference. Plane cells are individually invariant and have unchanged integrals. Thus Lemma~\ref{lem:mirror} applies. The variance gain $c$ is nonnegative, and by testing twice against the reference pair kernel,
+\[
+ c\ge c_0V^2 J_e^2/16-2V^2 B^2 e_2 .
+\]
+The moment gain is at least $c^n$, and the exponential gain at least $t^2c/2$. Use \eqref{eq:J} to conclude. Finally $\bar f\le1$ and $1-\bar f\le1-\bar f^{q_\delta}\le 2B\norm{f-\bar f}_1$ by the derivative bound on $[0,B]$.
+\end{proof}
+
+\paragraph{Evaluation and order of limits.}
+All the kernels in this test are finite sums over cell tuples. For computable input parameters they admit quadrature to arbitrary absolute tolerance. For example, one can replace each indicator by continuous ramps in thin strips around the finitely many cell faces and the cutoff, with error bounded by strip volume times a known bound in the truncated chart. Rotation averaging contracts $L^1$. For the reference kernel the omitted integral within chord distance $\eta<1$ is $O(\eta^{3-2\delta})$ by the density $(2/\pi)r^2\sqrt{1-r^2/4}$ of chord distance. For $E(t)$ the tail beyond $m$ is at most
+\[
+ 2^{1-m}\exp(2t^2 V^2 B^2\norm{K_2}_1)
+\]
+by positivity, doubling $|t|$ and the Wick bound. This is a certificate conditional on the input tolerances, with no assertion of low computational cost.
+
+For the critical model, take $s=s_N$ and let $L\to\infty$ first at fixed $N$. All the finitely many cell correlations converge in this limit. Then take $N\to\infty$ with $\delta=\delta_N\to\Delta$ and $c_0\to C_\sigma$. One may take $3-\log_2(s_{2N}/s_N)$ clipped to $[1/2,3/4]$, since the limiting variance of $\Phi_N(e^{-|\cdot|^2/4})$ is $2^{2z}$ by dilation. For Gaussian-test normalization a possible coefficient is
+\[
+ c_0=\big[2^{1-\delta}\pi^{5/2}\Gamma(3/2-\delta)\big]^{-1}
+\]
+by convolution of the two Gaussians and radial integration.
+
+Under the separated convergence and \eqref{eq:pair}, the kernels converge a.e. to the sphere correlations. Indeed in flat coordinates the pair after both volume factors is dominated, up to a constant, by
+\[
+ (1+|x|)^{-9/2}(1+|y|)^{-9/2}(1+|x-y|^{-2}).
+\]
+For separations below $4/N$ use \eqref{eq:pair} with its $O(N^2)$ bound, and otherwise rounding perturbs the distance by a bounded factor. Products over disjoint pairs dominate each fixed higher kernel. Hence convergence holds in $L^1$ to rotation-invariant kernels. The tail bound is uniform, so $e_2,E_{2n},E(t)$ vanish in these successive limits. In particular the deficit of the constant test $1$ relative to the bounded supremum tends to zero, by uniformity of the kernel comparison on $[0,B]$, uniform continuity of $x^p$ in $p$ there, and Theorem~\ref{th:main}. The estimate gives neither a first valid lattice scale nor an absolute calibration of the maximum.
+
+\paragraph{A comparison using the full limiting kernel.}
+If $\delta=\Delta$ and the limiting spherical moment density $K_{2n}^\infty$ with respect to volume is available, no centering or sign restriction is needed for a second estimate. For $a_f=1$, $|f|\le B$ and $\E Z_f^{2n}\ge \E Z_1^{2n}-\epsilon$, Theorem~\ref{th:global} gives
+\[
+ c_n\Mn_n(1)\,\mathrm{dist}_q(f,\mathcal B)^2
+ \le \epsilon+2(VB)^{2n}\norm{K_{2n}-K_{2n}^\infty}_1 .
+\]
+Indeed the kernel error applies once to $f$ and once to $1$. This bound uses more continuum information than \eqref{eq:finite}.
+
+\section{The sharp magnetic pressure bound}\label{sec:pressure}
+
+Write $P(h)$ for the infinite-volume log partition function per site at critical coupling and uniform field $h$. The additional input in this section is a uniform boundary density bound. For every integer $l\ge1$ and every nonnegative observable $H$ of spins in $\Lambda_l$, assume
+\begin{equation}\label{eq:dens}
+ \E_{\Lambda_{4l},0}^+ H\le e^J\E_0 H
+\end{equation}
+with the same $J<\infty$. The superscript fixes exterior boundary spins to plus. Li, Mei and Xia \cite[Proposition 3.3]{LMX} give this comparison under their bubble condition (UB),
+$\sum_{i\in\Lambda_l}G(i)^2\lesssim l^3G(l e_1)^2$.
+We use the comparison itself. To check compatibility, our separated pair input already implies (UB). Indeed $G(i)\asymp b_{2^j}^{-2}$ uniformly on $2^j\le |i|_\infty<2^{j+1}$, and $b_{2N}/b_N\to2^\Delta$ by the Gaussian test above. The shell bounds $2^{3j}b_{2^j}^{-4}$ have successive ratio tending to $2^{3-4\Delta}>1$, so their sum up to the shell of $l$ is bounded by a constant times $l^3 G(l e_1)^2$, including the fixed contribution at the origin. This argument supplies no numerical $J$.
+
+The homogeneous scaling in the next theorem is already part of Goel's equation of state \cite[Theorem 1.3]{Goel}. We include a short matching argument to specify why the thermodynamic coefficient is precisely the sharp one here.
+
+\begin{theorem}\label{th:sharp}
+Under the hypotheses of Section~\ref{sec:field} and \eqref{eq:dens}, for a constant $A>0$,
+\[
+ \lim_{N\to\infty} N^3[P(t/s_N)-P(0)]=A|t|^q.
+\]
+For $0\ne F\in L^q(\R^3)$ real,
+\begin{equation}\label{eq:A}
+ \log\E e^{\Phi(F)}
+ \le W\!\left((V^{-1}\int_{\R^3}|F|^q\dd x)^{1/q}\right)
+ < A\int_{\R^3}|F|^q\dd x .
+\end{equation}
+The first inequality has equality precisely on \eqref{eq:bubbles}. The constant $A$ in the last bound is optimal.
+\end{theorem}
+
+\begin{proof}
+Use $\E_h$ for the continuum tilt by $e^{\Phi(h)}$ divided by its expectation, and write $\E_{N,h}$ for the lattice field with strengths $h_i/s_N$. For nonnegative tests the tilted mean is increasing in the source by ferromagnetic association. This order passes to compact continuum tilts by moment convergence and the Wick bound, and then to nonnegative $L^q$ tilts by continuity and exponential integrability. Cube indicators are allowed by \eqref{eq:pair} and approximation, or by cell integration and dominated convergence as in Section~\ref{sec:box}.
+
+\paragraph{Matching a bulk mean.}
+Take $t>0$, $Q_a=[-a,a]^3$, $l=\lfloor aN\rfloor\ge1$, $I=\Lambda_l$, $D=\Lambda_{4l}$, and $U=s_N^{-1}\sum_{i\in I}\sigma_i$. Write $M_N(t)=b_N P'(t/s_N)$. We claim
+\begin{equation}\label{eq:match}
+ 0\le \frac{|I|}{N^3}M_N(t)-\E_{N,t\one_D} U\le J/t .
+\end{equation}
+The difference is the mean increment when adding $t\one_{D^c}$ to the source $t\one_D$. For each $0\le s\le t$, lowering the base to $s\one_I$ can only increase this increment by GHS \cite{GHS}, since every pair covariance is decreasing in every nonnegative field coordinate. This argument is first applied in finite free volume and then passed to the thermodynamic limit. With the lower base, the final mean is bounded above by imposing plus boundary on $D$ by conditioning and ferromagnetic monotonicity. Integrating in $s$ therefore bounds $t$ times the original difference by
+\[
+ \int_0^t(\E^+_{D,N,s\one_I}U-\E_{N,s\one_I}U)\dd s
+ =\log\frac{\E^+_{D,0}e^{tU}}{\E_0 e^{tU}}\le J .
+\]
+This proves \eqref{eq:match}. We use the classical uniqueness and pressure derivative at positive uniform field.
+
+At fixed $a$ the compact-source term tends to
+$D_a(t)=\E_{t\one_{Q_{4a}}}\Phi(\one_{Q_a})$. The possible oscillation of $M_N(t)$ in the limit is thus at most $J/(t|Q_a|)$ for every $a$. It is bounded already by fixing one $a$, so it converges to $M(t)$ and
+\[
+ M(t)=\lim_{a\to\infty} D_a(t)/|Q_a| .
+\]
+Dilation gives $D_a(t)=t^{-1} D_{t^{1/z}a}(1)$, hence $M(t)=M t^{q-1}$, where $M=M(1)>0$. Positivity follows from the positive variance inside $Q_a$, strict increase of its tilted mean under its own field, and comparison to the larger cube. Integrate $M_N(s)$ from $0$ to $t$, using $M_N(t)$ as a uniform bound, to obtain the pressure limit with $A=M/q$. Spin flip gives negative $t$.
+
+\paragraph{A sphere inside the uniform field.}
+In flat coordinates let $\Omega_R(x)=(1+|x|^2/(4R^2))^{-1}$, $h_R=\Omega_R^z$. Projection onto the unit sphere at $\iota(x/(2R))$ has length factor $\Omega_R/R$. Thus $\Phi(h_R)$ has the law of $R^z\X(1)$, and, for a compact test $\psi$,
+\begin{equation}\label{eq:spheremean}
+ \E_{h_R}\Phi(\psi)=m_R\int\psi(x)\Omega_R(x)^\Delta\dd x,\qquad
+ m_R=\frac{W'(R^z)}{VR^\Delta}.
+\end{equation}
+Indeed the mean on the unit sphere under the constant tilt is rotation invariant, with total mass $W'(R^z)$. Changing variables gives \eqref{eq:spheremean}.
+
+For nonnegative $\psi$ the left side increases with $R$. By testing with a unit-mass approximate identity at zero, $m_R$ is increasing too. Compact truncations of $h_R\le1$ are bounded above in the lattice comparison by the homogeneous unit field. Passing first to the continuum at fixed truncation, then removing the truncation, gives $m_R\le M$. Conversely
+\[
+ m_R |Q_a|\ge\E_{h_R}\Phi(\one_{Q_a})
+ \ge D_a\big(\min_{Q_{4a}}h_R\big).
+\]
+First let $R\to\infty$ at fixed $a$, then let $a\to\infty$. This gives $m_R\to M$.
+
+Finally $m_R=O(R^{3-2\Delta})$ at zero by the Taylor expansion of $W$. Hence for every finite $R>0$,
+\[
+ \frac{W(R^z)}{VR^3}=\frac{z}{R^3}\int_0^R r^2m_r\dd r
+ <\frac{zM}{3}=A,
+ \qquad \lim_{R\to\infty}\frac{W(R^z)}{VR^3}=A .
+\]
+The strict inequality follows already from a small initial interval. Apply Theorem~\ref{th:main} to obtain \eqref{eq:A} and increase the strength of any one bubble to see optimality.
+\end{proof}
+
+\section*{Use of AI-assisted tools}
+The author used models from OpenAI's GPT series and AI agents in this research. These systems contributed substantially to the development of proof strategies, the drafting of proofs, checks of the reflection, stability and scaling arguments, and the preparation and revision of the manuscript. The author designed the research workflow, coordinated the agents, and selected the approaches to pursue. The author takes full responsibility for the mathematical arguments, calculations, and text of this paper.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2.2pt}\setlength{\parsep}{0pt}
+\bibitem{AD} M. Aizenman and H. Duminil-Copin.
+Marginal triviality of the scaling limits of critical 4D Ising and $\phi^4_4$ models.
+\href{https://arxiv.org/abs/1912.07973v4}{arXiv:1912.07973v4}.
+\bibitem{BS} F. Brock and A.~Yu. Solynin.
+An approach to symmetrization via polarization.
+\href{https://doi.org/10.1090/S0002-9947-99-02558-1}{\emph{Trans. Amer. Math. Soc.} \textbf{352}, 1759--1796}.
+\bibitem{Carlen} E.~A. Carlen. Duality and stability for functional inequalities.
+\href{https://doi.org/10.5802/afst.1535}{doi:10.5802/afst.1535}.
+\bibitem{Chang} C.-M. Chang, R. Liu, W.-J. Ma and F. Xu.
+From the 3D lattice Ising model to the Ising CFT. II. A unique conformal field theory.
+\href{https://hexagonmath.org/2612.03251v1}{Hexagon 2612.03251v1} (2026).
+\bibitem{CL} E.~A. Carlen and M. Loss.
+Extremals of functionals with competing symmetries.
+\href{https://doi.org/10.1016/0022-1236(90)90114-Z}{\emph{J. Funct. Anal.} \textbf{88} (1990), 437--456}.
+\bibitem{CLT} L. Chen, G. Lu and H. Tang.
+Stability of Hardy--Littlewood--Sobolev inequalities with explicit lower bounds.
+\href{https://doi.org/10.1016/j.aim.2024.109778}{\emph{Adv. Math.} (2024), 109778}.
+\bibitem{DEFFL} J. Dolbeault, M.~J. Esteban, A. Figalli, R.~L. Frank and M. Loss.
+Sharp stability for Sobolev and log-Sobolev inequalities, with optimal dimensional dependence.
+\href{https://arxiv.org/abs/2209.08651}{arXiv:2209.08651}.
+\bibitem{FL} R.~L. Frank and E.~H. Lieb.
+Inversion positivity and the sharp Hardy--Littlewood--Sobolev inequality.
+\href{https://doi.org/10.1007/s00526-009-0302-x}{doi:10.1007/s00526-009-0302-x}.
+\bibitem{Goel} D. Goel.
+Any magnetic field opens a 3D Ising mass gap and pins down critical exponents.
+\href{https://hexagonmath.org/pdf/2612.03270v3}{Hexagon 2612.03270v3} (2026).
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman.
+Concavity of magnetization of an Ising ferromagnet in a positive external field.
+\href{https://doi.org/10.1063/1.1665211}{\emph{J. Math. Phys.} \textbf{11} (1970), 790--795}.
+\bibitem{H} T.~C. Huang. Construction of the three-dimensional Ising conformal field theory.
+\href{https://hexagonmath.org/pdf/2612.02399v2}{Hexagon 2612.02399v2} (2026).
+\bibitem{KS} D.~G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\href{https://doi.org/10.1063/1.1664600}{\emph{J. Math. Phys.} \textbf{9} (1968), 466--484}.
+\bibitem{LMX} X. Li, W. Mei and A. Xia.
+Scaling relations for the three-dimensional Ising model.
+\href{https://arxiv.org/abs/2612.27027v2}{arXiv:2612.27027v2} (2026).
+\bibitem{Lieb} E.~H. Lieb. Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities.
+\href{https://doi.org/10.2307/2007032}{\emph{Ann. of Math.} \textbf{118} (1983), 349--374}.
+\bibitem{Q1} Z. Qiu. Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and $O(N)$.
+\href{https://arxiv.org/abs/2611.35889v1}{arXiv:2611.35889v1} (2026).
+\bibitem{Q2} Z. Qiu. Universal rotational invariance of three-dimensional spin models.
+\href{https://arxiv.org/abs/2612.26587v1}{arXiv:2612.26587v1} (2026).
+\bibitem{Schrader} R. Schrader.
+New correlation inequalities for the Ising model and $P(\phi)$ theories.
+\href{https://doi.org/10.1103/PhysRevB.15.2798}{\emph{Phys. Rev. B} \textbf{15} (1977), 2798}.
+\end{thebibliography}
+\end{document}

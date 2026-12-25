@@ -1,39 +1,34 @@
-# Stability of the Ising Phases at Every Noncritical Coupling
+# Common Extremizers for All Even Moments of the Critical Three-Dimensional Ising Field
 
-**[Qianli Ma](https://orcid.org/0009-0004-8256-0999)** · Zhejiang University and Wujie AI
+**Qianli Ma** · [ORCID 0009-0004-8256-0999](https://orcid.org/0009-0004-8256-0999)  
+College of Computer Science and Technology, Zhejiang University · Wujie AI  
+Preprint v1 · 25 December 2026 · 13 pages
 
-Preprint v1 · 22 December 2026 · [DOI 10.5281/zenodo.25516299](https://doi.org/10.5281/zenodo.25516299)
+[Paper](Extremizers.pdf) · [LaTeX](Extremizers.tex) · [Citation](CITATION.cff) · [BibTeX](reference.bib)
 
-[Read the paper (5 pages)](Ising_Phase_Stability_v1.pdf) · [LaTeX source](main.tex) · [BibTeX](citation.bib) · [中文简介](README.zh-CN.md)
+On the round three-sphere, one family of sources maximizes every even moment at fixed critical norm. Equality at any single order determines the whole family. For each fixed order the relative moment deficit controls the squared distance to this family. The quadratic power is sharp.
 
-## How stable are the two regimes?
-
-This note addresses Problem 4.3 of Usuki for perturbations of the nearest-neighbor Ising model in dimensions $d \geq 2$. The coupling is fixed away from its critical value.
-
-| Regime | Perturbation | Proposed conclusion |
+| Result | Location | Scope |
 | --- | --- | --- |
-| Below the critical coupling | Small in the cardinality-weighted norm | Uniqueness of the Gibbs state by block updates (Section 2) |
-| Above the critical coupling | Spin-flip symmetric and small in the first spatial moment norm | Two states with opposite nonzero magnetizations, conditional on Section 3.1 |
+| Common extremizers and equality | Theorem 1, Sections 2–5 | Zero-field scaling and conformal hypotheses |
+| Gain under mirror sorting | Lemma 3 | Finite zero-field ferromagnets with the stated site reflection |
+| Quadratic stability in the critical norm | Theorem 6, Lemma 7 | Each fixed order, with an order-dependent constant |
+| Shape test at one mesh | Theorem 8 | Includes two-point and rotational errors |
+| Sharp pressure bound | Theorem 9 | Additional density comparison, supremum approached at large strength |
 
-For the ordered phase, a change of inputs may reverse many spins. The estimate in equation (3.1) counts bonds across which the relative sign changes. The argument gives no uniform estimate as the coupling approaches criticality.
+The variance case is classical Hardy–Littlewood–Sobolev theory. Section 2 states the precise continuum assumptions. The paper gives no first mesh at which a chosen approximation tolerance is guaranteed.
 
-## Verification and disclosure
+## Reproducing the document
 
-**The ordered-phase argument is conditional on the coding assumptions in Section 3.1.** The three-dimensional construction appears in Section 2, Proposition 3 of the [Wulff geometry preprint](https://doi.org/10.5281/zenodo.25515596). The proposed dimension extension cited in reference [5] remains unpublished. Author verification and independent external review are pending. See page 5 for the AI disclosure.
+The single source includes all references. It requires no separate data, figures or bibliography run. Use pdfLaTeX twice in this directory.
 
-## Build and check the files
+~~~sh
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Extremizers.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Extremizers.tex
+~~~
 
-The source includes the bibliography. Run these commands from the repository root with Tectonic installed.
+[SHA256SUMS](SHA256SUMS) covers the original archived files. A rebuild may have different binary metadata.
 
-```sh
-shasum -a 256 -c SHA256SUMS
-tectonic main.tex
-```
+## Use of AI-assisted tools
 
-The checksums cover the committed files listed in [SHA256SUMS](SHA256SUMS). The build writes `main.pdf`. The archived PDF and the source in the [Zenodo record](https://zenodo.org/records/25516299) match this version.
-
-## Citation and license
-
-Ma, Q. (2026). *Stability of the Ising Phases at Every Noncritical Coupling* (v1) [Preprint]. Zenodo. [10.5281/zenodo.25516299](https://doi.org/10.5281/zenodo.25516299)
-
-[CITATION.cff](CITATION.cff) · [CC BY 4.0](LICENSE.md)
+The author used models from OpenAI's GPT series and AI agents in this research. These systems contributed substantially to the development of proof strategies, the drafting of proofs, checks of the reflection, stability and scaling arguments, and the preparation and revision of the manuscript. The author designed the research workflow, coordinated the agents, and selected the approaches to pursue. The author takes full responsibility for the mathematical arguments, calculations, and text of this paper.
