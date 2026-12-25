@@ -1,0 +1,1283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{rgb}{0.075,0.19,0.32}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Qianli Ma}]{hyperref}
+\urlstyle{same}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Finite-volume bounds for the Ising free energy}
+\fancyhead[R]{\small Qianli Ma}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\hypersetup{pdftitle={Bounding the Free Energy of the Three-Dimensional Ising Model at All Temperatures}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Bounding the Free Energy of the\\[3pt]Three-Dimensional Ising Model\\[3pt]at All Temperatures\par}
+\vspace{13pt}
+{\large Qianli Ma\textsuperscript{1,2}\par}
+\vspace{6pt}
+{\small \textsuperscript{1}College of Computer Science and Technology, Zhejiang University\\
+\textsuperscript{2}Wujie AI\\[3pt]
+\href{https://orcid.org/0009-0004-8256-0999}{ORCID 0009-0004-8256-0999}\quad
+Preprint v1\quad 25 December 2026\par}
+\end{center}
+\begin{abstract}
+We bound the error in the free energy of the simple cubic Ising
+ferromagnet using four finite boxes with plus boundary conditions.
+A mixed difference of their log partition functions has error
+$O(n^{-2}\log^2 n)$, uniformly in temperature and real magnetic
+field. The same bound holds for a lower approximation obtained
+from a single conditional spin probability. The proof estimates
+the interaction of two pinned surfaces by interpolating the bonds
+between them. We also give a finite test for the two-phase correction
+on periodic cubes at zero field. Two partition sums and one
+magnetization tail at the initial scale suffice to certify explicit
+exponentially small errors at every subsequent doubling.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Deleting the bonds that join cubes of side $n$ costs at most $3Kn^2$
+per cube in the log partition function. This gives an error bound of order $1/n$ in the pressure at
+fixed coupling. Can one remove the surface cost with a fixed number
+of partition sums, even at the critical point?
+
+We consider spins $\sigma_i\in\{-1,1\}$ on the simple cubic lattice,
+with weight
+\[
+ \exp\left(K\sum_{\{i,j\}: i\sim j}\sigma_i\sigma_j
+                       +h\sum_i\sigma_i\right).
+\]
+Each unoriented nearest-neighbor bond occurs once, $K=\beta J\ge0$,
+and $h$ is the dimensionless field. Write $Z_\Lambda$ for the sum
+of these weights in a finite region with the specified boundary
+condition, and
+\[
+ P(K,h)=\lim_{\Lambda\uparrow\mathbb Z^3}
+             |\Lambda|^{-1}\log Z_\Lambda(K,h)
+\]
+for the pressure along boxes with all sides tending to infinity.
+The usual free, plus and periodic conditions give the same limit
+by the surface bound \cite{plusFV}. We use natural logarithms and
+retain $P(0,h)=\log(2\cosh h)$. The physical free energy per spin
+is $-P/\beta$ for $\beta>0$. All errors below are in $P$.
+Let $K_c$ denote the onset of spontaneous magnetization.
+
+Take $H=|h|$ and let $F(a,b,c)$ be the log partition function at
+field $H$ between opposite plus planes at respective distances
+$a,b,c$. In particular the number of free spins is
+$(a-1)(b-1)(c-1)$. Our answer is the uniform estimate
+\begin{equation}\label{intro:summary}
+\begin{split}
+ &F(2n,2n,2n)-3F(n,2n,2n)\\
+ &\qquad+3F(n,n,2n)-F(n,n,n)=n^3 P(K,h)+O(n\log^2 n).
+\end{split}
+\end{equation}
+The bound is independent of the two physical parameters.
+Theorems~\ref{plus:boxes} and~\ref{plus:rate} give the two numerical
+endpoints, including different coefficients for the two signs of
+the error. Proposition~\ref{plus:sign} gives a second, data-dependent
+bound that decays exponentially at each fixed $K\ne K_c$.
+
+A formal expansion in volume, faces, edges and corners would suggest
+the cancellations in \eqref{intro:summary}. It would leave open
+the size of the remainder when the correlation length diverges.
+We obtain an exact representation of a mixed increment along one coordinate
+as the logarithmic interaction of two pinned slices. To estimate
+this interaction, we cut the bonds on a separating surface and
+restore them continuously. When the spontaneous magnetization is
+small, each bond costs at most a product of two small induced means.
+When it is large, a path in a random current detects the sign of
+the surrounding phase. The same estimates give uniform errors of
+order $(\log R)/\sqrt R$ for the central plus magnetization and
+$(\log^2 R)/R$ for the central bond at distance $R$ from the wall
+(Theorem~\ref{plus:boundary}).
+
+There is also a local version of \eqref{intro:summary}. Reveal the
+all-plus configuration in lexicographic order. The probability of
+the next plus spin, given the revealed past, determines the pressure.
+A free and a pinned outer boundary give two monotone approximations
+(Theorem~\ref{plus:cavity}). The pinned approximation has the same
+uniform error as the four-box difference. This construction complements
+the Wiener fixed-point equation and the positive rational expansion in
+\cite{MaW,MaRat}. Here the approximants and their error bounds use
+ordinary finite systems with specified boundaries.
+
+At zero field on a torus the leading correction in the ordered
+phase has a different origin. The two signs contribute equally and
+one must subtract $\log 2$ from the log partition function. Write
+$z_n=\log Z_n(K,0)$ for the periodic cube and
+$D_n=8z_n-z_{2n}$. How can one certify that this correction is
+already accurate? Theorem~\ref{tw:test} gives a sufficient test
+using $D_N$ and the probability that the mean spin is close to zero.
+If the test passes with parameter $s$, then at $n=2^jN$
+\[
+ \left|P(K,0)-\frac{z_n-\log2}{n^3}\right|
+          \le \frac{10^{-3}}{7n^3}\exp(-s2^j).
+\]
+We first propagate agreement of the signs of large blocks.
+A transfer estimate within one sign then squares the remaining
+error. The sign argument uses only a coarse bound at the next
+scale, which avoids assuming the desired contraction.
+
+The estimates just described require no scaling hypothesis.
+Section~\ref{plus:conditional} gives a separate implication of
+two near-critical estimates, with a larger auxiliary volume.
+Related results are discussed where the respective bounds are proved.
+
+
+\section{Two pressure approximations from positive pins}
+\label{plus:estimates}
+
+Put $H=|h|$ by spin reversal. All finite systems in this section have
+field $H$ unless zero field is specified. Write $C_R=[-R,R]^3\cap
+\mathbb Z^3$ and let $\partial$ denote the inner vertex boundary. For a
+set $S$, the event $S^+$ fixes its spins to $+1$. Write $\mu^+_{K,H}$
+for the infinite plus state, and abbreviate $\mu^+_{K,0}$ to $\mu^+_K$.
+At $H=0$ this state can equivalently be approached by decreasing
+positive fields.
+
+\subsection{A single conditional probability}
+
+Fix the lexicographic order. In $C_R$ with free boundary, pin all sites
+preceding $0$ to plus. Write $p_R^0$ for the resulting probability of
+$\sigma_0=+1$ and $p_R^+$ for that probability with $\partial C_R$
+also pinned to plus. Both are ratios of polynomials with nonnegative
+integer coefficients in $e^{-2K},e^{-2H}$, by counting disagreements
+and negative spins. Set
+\[
+ L_R=3K+H-\log p_R^+,\qquad U_R=3K+H-\log p_R^0.
+\]
+The sequential cavity principle of Gamarnik and Katz \cite{plusGK}
+expresses pressure through a marginal in a modified lattice. See also
+Marcus and Pavlov \cite{plusMP} for the conditional information
+formulation and Adams et al.\ \cite{plusABMP} for applications beyond
+uniqueness in two dimensions. Here the quantitative question is how
+much a finite truncation can change this marginal, including at phase
+coexistence. The author's earlier surface analysis
+\cite[Section 4.1 and Eq.~(28)]{twMa} used the positive past and a
+GHS comparison of pin interactions at fixed ordered coupling.
+We use these tools with a common enclosing wall for all positions
+of the root and obtain finite bounds without knowing the phase.
+
+For disjoint sets $S,T$ define the log ratio
+\[
+ \mathcal I_\nu(S,T)=\log\frac{\nu(S^+\cap T^+)}{\nu(S^+)\nu(T^+)}.
+\]
+Let $C=[1,n]^3$, $G=[1-n,2n]^3$, $B=\partial G$, with lattice
+intersection understood. Write $\nu^0_G$ for the zero-field free law.
+\begin{theorem}\label{plus:cavity}
+For all $K\ge0$ and $h\in\mathbb R$,
+$L_R\uparrow P(K,h)$ and $U_R\downarrow P(K,h)$. For $R\ge 2n$, $n\ge1$,
+\begin{align}
+ 0\le U_R-L_R&\le n^{-3}\mathcal I_{\nu^0_G}(C,B)
+                        \le 6(\log 2)/n,\label{plus:freegap}\\
+ 0\le P-L_R&\le n^{-3}\mathcal I_{\mu^+_K}(C,B).
+                                      \label{plus:puregap}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We first recall the pin comparisons used throughout
+(see \cite{plusFV,plusGHS}). In a finite
+ferromagnet with nonnegative fields, $\mathcal I$ is nonnegative by FKG
+and decreases under added nonnegative fields by GHS. Indeed, replace
+the two pin sets by fields $s,t$ on them. The corresponding mixed
+difference of log partition functions is the integral, over
+$[0,s]\times[0,t]$, of the covariance of the two spin sums. This
+integrand decreases under any extra positive field. Send $s,t$ to
+infinity, and likewise any background fields representing earlier pins.
+This also handles background pins overlapping a test set.
+Consequently $\mathcal I$ is subadditive on disjoint unions in either
+argument, by exposing one part after another. Enlarging a test set
+increases $\mathcal I$ by conditional FKG. These facts pass to infinite
+plus states by exhaustion with the test sets fixed.
+
+On extending the domain, the free probability increases by GKS, since
+the added bonds and pins are nonnegative. The plus probability
+decreases by FKG, since inserting the old plus boundary screens the
+exterior. In a large free cube the probability of all plus factors
+into successive conditional probabilities. Except within distance
+$R$ of its boundary, every factor lies in $[p_R^0,p_R^+]$ by the
+same comparisons. All factors lie in $[1/2,1]$. Comparing with the
+all-plus weight and dividing logarithms by the volume gives
+$L_R\le P\le U_R$ in the limit.
+
+For each $x\in C$ the translated cube $x+C_R$ contains $G$. In $G$
+let $A_x$ denote all sites preceding $x$. Condition on $A_x^+$ and
+compare the probabilities of $\sigma_x=+1$ with and without the
+additional pin $B^+$. The first is at least $p_R^+$, the second at
+most $p_R^0$. The logarithm of their ratio is a pin interaction. It
+can only increase upon deleting $H$ and the earlier pins outside $C$.
+The sum over $x$ now telescopes to $\mathcal I_{\nu^0_G}(C,B)$.
+Pinning $\partial C$ screens the remaining interior from $B$, so
+$C$ can be replaced by $\partial C$ in this interaction.
+The probability of $(\partial C)^+$ is at least $2^{-6n^2}$ by FKG.
+This proves \eqref{plus:freegap} and convergence.
+
+For \eqref{plus:puregap}, start instead in $\mu^+_{K,H}$ and pin
+all sites preceding $x$ in a growing cube centered there. Without
+$B^+$ the probability at $x$ converges to $e^{3K+H-P}$ by the finite
+brackets just proved, since adding exterior bonds increases the free
+probability and inserting the nearer plus skin gives the opposite bound. With $B^+$ it is the same finite conditional
+in $G$ as before once the cube contains $G$. Before passing to the
+limit, drop earlier pins outside $C$ and the field as above, first
+performing the field comparison in larger finite plus boxes. Summing
+the resulting bounds gives \eqref{plus:puregap}.
+\end{proof}
+Thus $P=L_1+\sum_{j\ge0}\log(p_{2^j}^+/p_{2^{j+1}}^+)$, with
+nonnegative terms and tail bounded by $U_R-L_R$ after reaching
+radius $R$. At $K=H=0$ this gives $\log 2$.
+
+\subsection{A signed difference of four log partition functions}
+
+For integers $a,b,c\ge2$, let $F(a,b,c)$ be the log partition sum on
+$[1,a-1]\times[1,b-1]\times[1,c-1]$ with all exterior neighbours
+fixed plus. Include the field on the interior only and each edge
+meeting it exactly once. Define
+\begin{equation}\label{plus:Q}
+ Q_n^+=\frac{F(2n,2n,2n)-3F(n,2n,2n)+3F(n,n,2n)-F(n,n,n)}{n^3}.
+\end{equation}
+The lengths are distances between boundary planes. Rectangular box
+differences also occur in finite-lattice series calculations
+\cite{plusAF,plusLLQS}. For example, \cite[Appendix A.2]{plusLLQS}
+uses second differences to remove translation multiplicities at fixed
+series order. The author's rational expansion
+\cite[Section~2]{MaRat} also uses a second difference in each
+direction to select exact coordinate spans. Here first differences
+at widely separated lengths act on the full log partition functions.
+
+For fixed $K>K_c$ and small $H\ge0$, the surface expansion in
+\cite[Eq.~(9)]{twMa} already implies $Q_n^+-P=O_K(n^{-2})$.
+Indeed its area term is killed by the mixed difference, and the
+remainder for these four boxes is $O_K(n)$ before normalization.
+The free side lengths there are $a-1,b-1,c-1$ in our notation.
+That argument uses exponential decay at fixed ordered coupling.
+To obtain a bound across the transition we instead estimate the
+interaction of two pinned slices.
+
+For $n\ge5$ set $r=\lfloor(n-1)/4\rfloor$, $q=\lceil n/r\rceil$.
+In the free zero-field cube $C_{4r}$ let $A=\{0\}\times[1,r]^2$,
+$D=\partial C_{4r}$, and put
+\[
+ u_r=\Pr(A^+\mid D^+),\qquad v_r=\Pr(A^+),\qquad
+ J_r=\log\frac{u_r}{\mu^+_K(A^+)} .
+\]
+By screening and GKS, $0\le J_r\le\log(u_r/v_r)\le r^2\log 2$.
+Of these inputs only $\mu_K^+(A^+)$ requires infinite-volume data.
+
+\begin{theorem}\label{plus:boxes}
+For any upper bound $b\ge J_r$,
+\begin{align}
+ Q_n^+-5q^2 b/n^3&\le P(K,h)\le Q_n^++8q^2 b/n^3,\label{plus:qb}\\
+ 0&\le P(K,h)-L_R\le 6q^2 b/n^3\qquad(R\ge2n).
+                                                     \label{plus:lb}
+\end{align}
+In particular one can take $b=\log(u_r/v_r)$ using a graph of side
+$8r+1\le2n$. The observations entering $b$ use zero field for all $h$.
+\end{theorem}
+
+\begin{proof}
+Hold the two transverse lengths $b_2,b_3$ fixed and abbreviate the
+remaining dependence of $F$ by $F_j$. In the box of length $u+n+v$
+take complete slices $S,T$ of interior sites at $u,u+n$, with
+$u,v\ge2$. Direct factorization gives
+\begin{equation}\label{plus:slices}
+ F_{u+n+v}+F_n-F_{u+n}-F_{n+v}
+  =\mathcal I_{\rm box}(S,T)\le \mathcal I_{\mu_K^+}(S,T).
+\end{equation}
+Indeed the two individual pinned sums factor with lengths
+$(u,n+v)$ and $(u+n,v)$, and the doubly pinned one with lengths
+$(u,n,v)$. Fields, transverse bonds and lateral boundary bonds on
+each pinned slice give identical factors that cancel. For the
+inequality, in a larger zero-field plus box add the desired interior
+field and pin the exterior neighbours. Apply GHS and take the larger
+box to infinity.
+
+Split $S$ into at most $\lceil b_2/r\rceil\lceil b_3/r\rceil$
+patches, each contained in a translate of $A$. Use subadditivity
+and enlarge each patch to the corresponding square. The opposite
+slice lies outside the translated $C_{4r}$, since $4r<n$.
+Conditioning on its skin and maximizing there at all plus bounds
+each interaction by $J_r$. The same argument applied to
+$\partial C$ in \eqref{plus:puregap} proves \eqref{plus:lb}.
+Indeed each patch can be completed within its face, and the origin
+for its translated square is at most one site beyond the face in
+either transverse coordinate. Thus $B$ lies on or outside the
+translated skin. Contact at the skin is harmless.
+
+Let $D_i$ be the increment from $n$ to $2n$ divided by $n$ in
+coordinate $i$, and $I_i$ the limit after division by that side
+length as it grows. These limits and their iterations exist by
+cutting a box and bounding the change in its log partition sum by a
+constant times the cut area. More explicitly, joining two free boxes
+costs at most $K$ per joining edge, and exterior plus bonds cost at most
+$K$ each. Tiling along the growing coordinates gives the limits by
+almost additivity, retaining the fixed lateral boundary terms.
+After all lengths grow, the boundary terms per volume vanish,
+giving $P$ in any iterated order. With $u=n,v=jn$ in
+\eqref{plus:slices} averaging over $j=1,\ldots,M$ and letting
+$M\to\infty$ gives by telescoping
+\[
+ 0\le (I_1-D_1)F
+ \le \lceil b_2/r\rceil\lceil b_3/r\rceil b/n .
+\]
+Expand $P-Q_n^+$ as
+\[
+ I_3 I_2(I_1-D_1)F + I_3D_1(I_2-D_2)F+D_1D_2(I_3-D_3)F.
+\]
+In units of $q^2 b/n^3$, the three terms lie respectively in
+$[0,1]$, $[-1,2]$, $[-4,5]$. For the last term the two negative
+coefficients cost $2+2$ and the positive ones $4+1$, since
+$\lceil 2n/r\rceil\le2q$ and $n/r\le q$. These bounds also hold
+by direct substitution if $b=0$. This proves \eqref{plus:qb}.
+\end{proof}
+
+\section{Uniform boundary estimates}
+\label{plus:boundarysection}
+
+Write $m=m(K,H)=\mu^+_{K,H}(\sigma_0)$ and $C^+_{K,H}(i,j)$ for
+the corresponding covariance. Let $m_R^\partial$ be the central
+mean in $C_R$ with its skin pinned plus, without any past pins.
+For $R\ge2$ put
+\begin{align*}
+ B_R&=1+\tfrac12\log R,\qquad
+ d_R=\sqrt{96 B_R\log R/R},\\
+ d_R^*&=\min\{1,d_R+26R^{-4}+104R^2(3/4)^R\},\\
+ E_R&=\min\{1,\max\{208R^2(3/4)^R,52R^{-4},(d_R+d_R^*)^2\}\}.
+\end{align*}
+\begin{theorem}\label{plus:boundary}
+Uniformly in $K,H\ge0$,
+\[
+ 0\le m_R^\partial-m\le d_R^*=O(\log R/\sqrt R).
+\]
+If sites $i,j$ in a plus box each have a centred radius-$R$ cube
+within the box, allowing contact with its pinned skin, the raw
+pair expectations in the box and in $\mu^+_{K,H}$ satisfy
+\[
+ 0\le g_{ij}^{\rm box}-g_{ij}\le E_R=O(\log^2 R/R).
+\]
+In particular a central bond in $C_{R+1}$ gives an upper estimate of
+$\partial_K P$ after multiplication by three, with error at most
+$3E_R$. The central mean estimates $\partial_H P$ from above, with
+the right derivative at zero.
+\end{theorem}
+
+At criticality the central plus mean is the wired FK one-arm
+probability with the corresponding choice of boundary layer.
+Pei \cite[Theorem 1.2]{plusPei} gives polynomial decay there, and
+Li, Mei and Xia \cite[Theorem 1.1 and Proposition 1.3]{plusLMX}
+obtain exponent inequalities and, under a bubble bound, comparison
+with the square root of the critical two-point function.
+Our estimate controls the difference from the bulk mean with a
+single explicit bound as both parameters vary.
+
+\subsection{A path estimate for the covariance}
+
+\begin{lemma}\label{plus:current}
+For $K>0$, $H\ge0$ and $\ell=\|x\|_\infty\ge2$,
+\begin{equation}\label{plus:cov}
+ C^+_{K,H}(0,x)\le
+       \exp\{-K m^2\ell/(2B_\ell)\}.
+\end{equation}
+Also $K(1-m^2)\le 1/2$.
+\end{lemma}
+\begin{proof}
+We use the field test on a current component from
+Huang \cite[proof of Lemma 14.1]{plusHuang}. We give the finite
+argument to separate this method from any assertion about a scaling
+limit. For the exponential moment we use Gaussian domination and
+a choice of one point at each coordinate level.
+
+\paragraph{The finite comparison.}
+Work first at $H>0$ on an even torus of side $M>4\ell$ and add
+a ghost $g$ joined to each site with coupling $H$. Write $V$ for
+this enlarged graph, with zero field and couplings $J_e$.
+Conditioning on $\sigma_g=+1$ recovers the given field. A current
+$n$ has nonnegative integer edge multiplicities and weight
+$w(n)=\prod_e J_e^{n_e}/n_e!$. Its sources are the odd degree
+vertices. A vacuum has no sources. The exponential expansion
+expresses $Z_V$ as $2^{|V|}$ times the vacuum weight sum.
+
+Take independent currents with sources $\{0,x\}$ and $\varnothing$,
+each normalized in its source class. By switching, the covariance
+on the torus is the raw pair times the probability that $0$ misses
+$g$ in their union. Indeed, for each total multigraph, switching
+colours along a fixed $0$--$g$ path converts the weight where the
+connection exists to the product with source sets $\{x,g\}$ and
+$\{0,g\}$. In the latter pair the path always exists. Labelling
+parallel copies implements the binomial weights.
+
+Expose the component $T$ of $0$ in the first current. It contains
+$x$. Discard hits of $g$. On the complement this current is a
+vacuum. The remaining factor is the probability that $g$ misses
+$T$ for two independent vacua on $V$ and $V\setminus T$.
+Let $D_g$ denote the ghost component for two vacua on $V$.
+For any $C\ni g$ disjoint from $T$, the mixed probability of
+component $C$ is the geometric mean of the two probabilities for
+two full and two deleted vacua, respectively. Indeed crossing edges
+are empty, the connected sum inside $C$ is common, and the
+complement weights and normalizations factor. By Cauchy--Schwarz
+the mixed miss probability is at most
+$\Pr(D_g\cap T=\varnothing)^{1/2}$.
+
+Let $p_\pm(\eta)$ denote the probabilities of an assignment $\eta$
+on $T$ given $\sigma_g=\pm1$, and let $p_{V\setminus C}$ denote
+its zero-field law after deletion of $C$. The identity
+\begin{equation}\label{plus:aff}
+ p_+(\eta)p_-(\eta)
+ =\sum_{C\ni g,\ C\cap T=\varnothing}
+   \Pr(D_g=C)\,p_{V\setminus C}(\eta)^2
+\end{equation}
+follows by comparing two expansions. The constrained two-copy spin
+sum on the left has normalization $Z_V^2/4$.
+Write $\rho_i=\sigma_i\tau_i$ for the product of the two copies.
+Edges between opposite $\rho$ have weight one. On $\{\rho=-1\}$
+expand the doubled couplings as currents. The component $C$ of $g$
+misses $T$ and has even degrees by summing all its spins except the
+one at $g$, then using parity. A fixed connected current $n$ there
+contributes $2^{|C|-1+\sum n_e}w(n)$. The two remaining spin sums
+on the complement have the common restriction $\eta$ and are
+otherwise independent, since all remaining terms in the expansion
+resum on the induced complement. For the double vacuum the number of splits
+of this same multigraph into two even colours is
+$2^{\sum n_e-|C|+1}$ by the cycle space dimension. Multiplication
+by $4^{|C|}w(n)$ gives four times the preceding component weight,
+exactly compensating the normalization. This includes a singleton
+component and proves \eqref{plus:aff}.
+
+Summing the norms in \eqref{plus:aff} over $\eta$ dominates
+the norm of the sum of the vectors
+$\big(\Pr(D_g=C)^{1/2}p_{V\setminus C}(\eta)\big)_C$. Thus
+\[
+ \Pr(D_g\cap T=\varnothing)^{1/2}
+ \le\sum_\eta\sqrt{p_+(\eta)p_-(\eta)}
+ \le \langle e^{-v b\cdot\sigma}\rangle_{M,H}
+\]
+for any $v\ge0$ and any vector $b$ supported on $T$. The last step
+uses opposite exponential weights in Cauchy--Schwarz and spin
+reversal. The raw pair is at most one, so a bound uniform over the
+possible choices on the exposed components suffices.
+
+\paragraph{The moment and its constant mode.}
+Classical Gaussian domination \cite[Theorem 5.6]{plusBiskup} gives
+on even rectangular tori, with the graph Laplacian,
+\begin{equation}\label{plus:finiteMGF}
+ \log\langle e^{j\cdot\sigma}\rangle_H
+ \le j^\top(-\Delta)^{-1}j/(2K),\qquad \sum_i j_i=0 .
+\end{equation}
+To recall the argument, replace the gradient term by
+$-(K/2)\sum_{\{i,k\}}(\sigma_i-f_i-\sigma_k+f_k)^2$, keeping the
+same one-site weight $e^{H\sigma_i}$. The resulting sum $Z(f)$
+attains its maximum modulo constants by decay at infinity.
+Reflect across a pair of opposite bond planes. For each crossing
+bond the Gaussian kernel in the two shifted spins is positive
+semidefinite, as is its product over the cut. Cauchy--Schwarz thus
+bounds $Z(f)^2$ by the product for the two reflected copies of the
+respective halves. Choose a maximizer with the fewest edges across
+which $f$ changes. A cut through any such edge, followed by copying
+the half with fewer internal changes, strictly reduces this count
+at another maximum. Hence $Z(f)\le Z(0)$. Taking $K(-\Delta)f=j$
+gives \eqref{plus:finiteMGF}.
+
+For a fixed finite vector $b$ with sum $s$, subtract its constant
+mode by changing the field to $H'=H-vs/M^3$. This introduces the
+factor $Z_M(H')/Z_M(H)$, tending to $e^{-vsm}$ by convexity and
+differentiability at positive field. The remaining quadratic form
+converges by Fourier summation, giving
+\begin{equation}\label{plus:mgf}
+ \mu^+_{K,H}\!\left(e^{-v(b\cdot\sigma-sm)}\right)
+ \le e^{v^2\mathcal G(b)/(2K)},\qquad
+ \mathcal G(b)=\int_{[-1/2,1/2]^3}
+    \frac{|\widehat b(k)|^2}{4\sum_i\sin^2(\pi k_i)}\,dk .
+\end{equation}
+Here $\widehat b(k)=\sum_y b_y e^{2\pi i k\cdot y}$. The omitted
+zero frequency causes no difficulty since the sum normalized by
+$M^3$ over $0<|k|\le\eta$ is $O_b(\eta)$ by shell counting.
+Both signs of $v$ are allowed in \eqref{plus:mgf}.
+
+\paragraph{Choice of sites.}
+Follow a path in $T$ from $0$ to $x$ until it first reaches
+$\partial C_\ell$. Choose the signed coordinate attaining $\ell$,
+call it coordinate one, and mark the first visit to each level
+$0,\ldots,\ell-1$ of that coordinate. The indicator $b$ of the
+marked sites has $s=\ell$. Only finitely many such patterns occur
+at fixed $\ell$, even for paths subsequently wrapping around the
+torus. Thus for fixed $\ell$ and $v$, taking $M\to\infty$ commutes
+with the maximum over patterns in the moment estimate.
+
+Write $u=\max(|k_2|,|k_3|)$. Integration of the reciprocal
+denominator in $k_1$ gives $1/\sqrt{a(a+4)}\le 1/(8u)$, where
+$a=4\sum_{i=2}^3\sin^2(\pi k_i)\ge16u^2$. The transverse area
+element is $8u\,du$. This already gives $\mathcal G(\delta_0)\le
+1/2$, proving the variance bound by \eqref{plus:mgf}.
+For the marked sites use $|\widehat b|\le\ell$ on $u\le1/\ell$.
+On the remainder use $1/(16u^2)$ for the reciprocal denominator
+and $\int |\widehat b|^2\,dk_1=\ell$ at every transverse frequency.
+The two costs are at most $\ell$ and $(\ell/2)\log(\ell/2)$.
+The covariance is therefore bounded by
+$\exp(-v\ell m+v^2\ell B_\ell/(2K))$. Minimize at $v=Km/B_\ell$
+and finally let $H\downarrow0$ to include the plus state.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{plus:boundary}]
+Adding a pin at $j$ increases the mean at $i$ by
+$\operatorname{Cov}(\sigma_i,\sigma_j)/(1+\langle\sigma_j\rangle)$.
+By GHS the total increase from pinning the skin is at most the sum
+of the original covariances to its $24R^2+2$ sites.
+
+For $K\le1/8$ the zero-field correlations dominate by GHS.
+Removing a path in the high-temperature expansion gives the bound
+$\sum_{k\ge R}(6\tanh K)^k\le4(3/4)^R$ per site in the skin.
+Here uniqueness follows also from $6\tanh K<1$.
+For $K\ge1/8$ and $d_R<1$, raise $H$ if necessary until the bulk
+mean is $\max(m,d_R)$, using continuity at positive fields and the
+right limit at zero. The pinned mean can only increase. Now
+\eqref{plus:cov} bounds each covariance by $R^{-6}$.
+This proves the mean bound, using the trivial bound one for small
+radii. Any larger plus box satisfies the same estimate by inserting
+the nearer skin.
+
+Pins increase a raw pair by GKS and decrease the connected pair by
+GHS. The excess is therefore bounded by the increase in the product
+of the means. This is at most $208R^2(3/4)^R$ at $K\le1/8$.
+For $K\ge1/8$ with $m\ge d_R$, no field shift is needed and
+$52R^{-4}$ suffices. Otherwise each mean is at most $d_R+d_R^*$.
+The derivative statements follow by taking larger plus boxes,
+where differentiation counts sites and bonds. A fixed boundary
+layer has vanishing relative size and the interior estimates are
+uniform in both parameters. Thus finite derivatives converge
+locally uniformly to $m$ and $3g_{0,e_1}$, respectively, and
+integration along coordinate segments identifies the derivatives
+of the limiting pressure, with right derivatives on the axes.
+\end{proof}
+
+\section{An explicit uniform error and a phase correction}
+\label{plus:rateSection}
+
+Summing the mean estimate over a patch would give an error of order
+$n^{-3/2}\log n$ for the pressure. Interpolating the bonds across
+a cut between the two pins gives the \emph{product} of two means
+on each crossing edge and improves this rate. For a related critical
+estimate using relative entropy and a compensating field on a
+separator, see \cite[Section 4]{plusLMX}.
+
+\begin{theorem}\label{plus:rate}
+In Theorem~\ref{plus:boxes} one may take $b=\beta_r$, where
+$\beta_1=\log 2$ and, for $r\ge2$,
+\begin{equation}\label{plus:beta}
+ \beta_r=\min\!\left\{r^2\log 2,\
+ \max\!\left\{26r^{-2},\ 4(4r+1)^2(d_r+d_r^*)^2\right\}\right\}.
+\end{equation}
+In particular,
+\[
+ \sup_{K\ge0,\ h\in\mathbb R}
+ \max\{|Q_n^+-P|,\,P-L_{2n}\}
+       =O\big(n^{-2}\log^2(en)\big).
+\]
+This bounds the error of the positive endpoint. The estimate on
+the full observed interval $U_R-L_R$ in
+Theorem~\ref{plus:cavity} remains separate.
+\end{theorem}
+
+\begin{proof}
+It suffices to bound $J_r$ for $r\ge2$. If $d_r\ge1/2$ the
+trivial bound $r^2\log2$ suffices. Write $m_0=m(K,0)$. If
+$m_0\ge d_r$ then
+$K>1/8$ by high-temperature uniqueness. In the log ratio for $A$
+expose its pins one by one. Each log increment caused by $D$ is
+at most the corresponding mean increment, since $\log(1+t)$ is
+$1$-Lipschitz on $[0,1]$. It only increases on dropping the earlier
+pins by GHS. Inserting a nearer radius-$r$ skin about each site
+and using the no-shift case of Theorem~\ref{plus:boundary}
+bounds each increment by $26r^{-4}$.
+
+Suppose $m_0<d_r<1/2$. Then $K\le2/3$ by
+Lemma~\ref{plus:current}, with $K=0$ immediate.
+Use $J_r\le\log(u_r/v_r)$ in the free cube $C_{4r}$. Set the
+couplings of the $6(4r+1)^2$ edges leaving $C_{2r}$ to $t\in[0,K]$.
+At $t=0$ the log interaction of $A,D$ vanishes. Its derivative
+is a sum over cut edges $\{i,j\}$ of
+\[
+ g_{ij}^{AD}-g_{ij}^{A}-g_{ij}^{D}+g_{ij}^{\varnothing}
+ \le g_{ij}^{AD}-g_{ij}^{\varnothing}
+ \le m_i^{AD}m_j^{AD},
+\]
+where superscripts indicate the positive pins at the current $t$.
+The first inequality uses GKS and the second GHS. In the product
+on the right restore all couplings to $K$ by GKS. Both endpoints
+have max-norm distance at least $r$ from the pins, since their
+radii are $2r$ and $2r+1$, while $A\subset C_r$ and
+$D=\partial C_{4r}$. Pinning a radius-$r$ skin around either
+endpoint thus gives an upper bound for its mean, even if pins
+coincide on that skin. Each bound is at most $m_0+d_r^*$.
+Integration over $t$ proves \eqref{plus:beta}. Since $q$ stays
+bounded and $r$ grows proportionally to $n$, the result follows.
+\end{proof}
+
+\subsection{Removing the cost of an unknown sign}
+
+The finite ratio $u_r/v_r$ can retain a factor of two in an
+ordered system. Here is a correction from the same size of graphs.
+Set $\iota_s=9/(8s)$ and let $W_{r,s}$ be the second moment of the
+spin average on $A_s=\{0\}\times[1,s]^2$ in the free zero-field
+cube $C_{4r}$. Put
+\[
+ a_r=\max_{1\le s\le r}(KW_{r,s}-\iota_s)_+,\qquad
+ e_r=\min\{1,2e^{-a_r/(2\iota_r)}\},\qquad
+ b_r^{\rm sign}=\log\frac{u_r}{(2-e_r)v_r}.
+\]
+
+\begin{proposition}\label{plus:sign}
+One has $J_r\le b_r^{\rm sign}$. For every fixed $K\ne K_c$
+there is $c_K>0$ with $b_r^{\rm sign}=O_K(e^{-c_Kr})$.
+Thus $\min\{\beta_r,b_r^{\rm sign}\}$ is a finite bound with both
+the uniform rate and exponential decay at each noncritical $K$.
+\end{proposition}
+\begin{proof}
+Write $m_0=m(K,0)$ as above. Let $w$ be the uniform
+probability vector on $A_s$. As in the
+proof of Lemma~\ref{plus:current}, integrate first in $k_1$. On
+$u\le1/s$ use $|\widehat w|\le1$ and on $u>1/s$ use
+$1/(8u)\le s/8$ and the transverse Parseval integral $s^{-2}$.
+This gives $\mathcal G(w)\le \iota_s$. By \eqref{plus:mgf}, valid also
+as $H\downarrow0$, the plus-state variance is at most $\iota_s/K$ for
+$K>0$. Its raw second moment dominates $W_{r,s}$ by GKS. Hence
+$Km_0^2\ge a_r$, and for the average $X$ on $A_r$ the one-sided
+exponential moment gives
+$\mu_K^+(X\le0)\le e^{-a_r/(2\iota_r)}$.
+
+In the Edwards--Sokal coupling in a finite plus box, let a miss
+mean that no site of $A$ touches the wired cluster. On a miss
+the law of $X$ is symmetric, so the miss probability is at most
+twice the probability of $X\le0$. Require all edges of a fixed
+spanning tree of $A$ to be open. Given the spins this event has
+probability $(1-e^{-2K})^{r^2-1}$ times the indicator of
+monochromaticity. Given the tree event the miss probability can
+only decrease by FK association. Therefore, conditional on
+monochromaticity, the plus sign has probability at least one minus
+half the unconditional miss probability. The monochromatic
+probability is at least $2v_r$ by its nonnegative even-monomial
+expansion and GKS. Taking the volume limit gives
+$\mu^+_K(A^+)\ge (2-e_r)v_r$. At $K=0$ the assertion is direct.
+
+For $0<K<K_c$, expose pins at $A$ and $D$ one at a time. GHS
+and the one-pin formula bound $\log(u_r/v_r)$ by the sum of the
+free two-point functions between the sets, exponentially small
+by sharpness \cite[Theorem 2.1]{plusDCT}. For $K>K_c$, at each
+fixed $s$ the free moments $W_{r,s}$ tend to the infinite plus
+second moment, by the invariant-state decomposition
+\cite[Theorem 1]{plusRaoufi}. Choosing $s$ with
+$\iota_s<Km_0^2/2$ shows that $a_r$ stays bounded away from zero.
+
+Finally apply supercritical FK ratio weak mixing
+\cite[Corollary 1.4]{plusDGR} to the tree event in $A$. From the
+infinite FK law, closing all edges exiting $C_{4r}$ gives the free
+law inside. Also requiring a tree spanning $D$ in the skin to be
+open gives wired conditions there by the spatial Markov property.
+Both conditioning events are supported outside $C_{2r}$. Each
+conditional tree probability on $A$ differs from the unconditional
+one by a relative error $O_K(e^{-c_Kr})$. Their ratio is also the
+ratio of the wired and free monochromatic probabilities. Fixing
+the wired colour to plus leaves this event unchanged, so
+$u_r/(2v_r)\le1+O_K(e^{-c_Kr})$. Combining with the bound on
+$e_r$ proves the assertion.
+\end{proof}
+
+\section{A finite test for the two-phase pressure}\label{tw:sec}
+
+Take $h=0$ and use periodic boundary conditions. Write $z(R)=\log Z_R$
+for a rectangular torus, $z_n$ for the cube of side $n$, and
+\[
+ D_n=8z_n-z_{2n},\qquad
+ Y_U=\frac{1}{|U|}\sum_{x\in U}\sigma_x .
+\]
+The subscript on $\mathbb P_R$ specifies the torus. For a cube we use
+$\mathbb P_n$ and $Y_n$, with $Y_n$ the average on the whole cube.
+
+In the low-temperature contour theory of first-order transitions
+\cite{twBK,twBBCK}, the two equal contributions at zero field give
+$z_n=n^3P(K,0)+\log 2+O(e^{-cn})$ for sufficiently large $K$.
+See in particular \cite[Theorem B, parts (2) and (4)]{twBBCK}
+with the field as complex parameter. The cylindrical theory of
+Borgs and Imbrie \cite[Theorem A]{twBI} resolves the leading transfer
+eigenvalues under low-temperature hypotheses. The observable
+$\exp(D_n/7)$ itself is the two-volume phase count used by
+Borgs and Janke \cite{twBJ} at volume ratio eight.
+The author's earlier preprint \cite[Appendix A]{twMa} gives
+the $\log 2$ correction with exponentially small error for each fixed
+$K>K_c$ on tori of bounded aspect ratio, by a random-cluster argument.
+Here we ask how to certify an error bound at a given coupling
+from data at two sizes. The following test uses one additional
+observable, the probability of small absolute magnetization.
+
+\begin{theorem}[Finite two-phase test]\label{tw:test}
+Let $K>0$, let $N\ge4$ be divisible by four, and let
+$0<a<1/2$, $s\ge1$. Suppose
+\begin{equation}\label{tw:hyp}
+ \begin{aligned}
+ KNa^2&\ge409600s,\\
+ \mathbb P_N(|Y_N|\le2a)&\le e^{-40s},\\
+ |D_N-7\log2|&\le10^{-3}e^{-s}.
+ \end{aligned}
+\end{equation}
+Then for every $j\ge0$, with $n=2^jN$,
+\begin{equation}\label{tw:claim}
+ \begin{aligned}
+ |D_n-7\log2|&\le 10^{-3}e^{-s2^j},\\
+ \left|P(K,0)-\frac{z_n-\log2}{n^3}\right|
+ &\le\frac{10^{-3}}{7n^3}e^{-s2^j}.
+ \end{aligned}
+\end{equation}
+Moreover $\partial_h^+P(K,0)\ge a$.
+\end{theorem}
+
+Failure at a specified size gives no phase information. For example,
+take $N=4$, $a=1/4$, $s=1$, $K=2\,000\,000$. Then $KNa^2=500\,000$.
+For $n=4,8$ write $Z_n=2e^{3Kn^3}(1+R_n)$. Every nonconstant configuration
+has at least one disagreeing bond, so
+\[
+ 0\le R_n\le(2^{n^3-1}-1)e^{-2K}<e^{-3\,999\,640}.
+\]
+The last two left sides in \eqref{tw:hyp} are bounded by $R_4$ and
+$8R_4+R_8$, respectively. This example shows that the test is
+nonvacuous. We have no numerical verification near criticality.
+
+\subsection{Two transfer inequalities}
+
+For a single axial doubling $R\to R'$ put $l=2z(R)-z(R')$.
+With transverse spins $\alpha,\beta$ the interlayer matrix is
+$C_{\alpha\beta}=\exp(K\sum_x\alpha_x\beta_x)$.
+It is positive definite by the tensor product of the one-bond matrices.
+If $A$ is diagonal with the intralayer weights, the trace of
+$(C^{1/2}AC^{1/2})^m$ gives $Z_R$ at length $m$.
+Thus $z(R)/|R|$ is nonincreasing in each side by monotonicity of
+the $\ell^m$ norm of the eigenvalues. In particular $l\ge0$.
+If $U$ is the cost for the preceding doubling on the same axis
+and cross-section, then $l\le U$. Indeed, normalize the half-length
+powers of the eigenvalues to probabilities $p_b$. Then
+\[
+ e^{-U}=\sum_b p_b^2,\qquad
+ e^{-l}=\frac{\sum_b p_b^4}{(\sum_b p_b^2)^2}\ge\sum_b p_b^2
+\]
+by Jensen's inequality under the law $p$.
+
+From the cube $B_0$ of side $2n$, successively double the three
+coordinates to obtain $B_1,B_2,B_3$. For $i=0,1,2$ let $H_i$
+be $B_i$ halved on the axis to be doubled next. Put
+$l_i=2z(B_i)-z(B_{i+1})$ and $U_i=2z(H_i)-z(B_i)$.
+The box $H_i$ is reached from the $n$-cube in $2+i$ doublings,
+so $z(H_i)\le2^{2+i}z_n$. Expanding $z(B_i)$ from $B_0$ gives
+\begin{equation}\label{tw:rough}
+ l_i\le U_i\le 2^iD_n+\sum_{h<i}2^{i-1-h}l_h,\qquad
+ D_{2n}=4l_0+2l_1+l_2\le19D_n .
+\end{equation}
+Here the respective bounds on $l_i$ are $D_n,3D_n,9D_n$.
+This coarse estimate controls the next scale before we have
+proved any small-error estimate there.
+
+A second inequality applies to an even number $k$ of equal slices
+subject to the same reflection-invariant constraint in each slice.
+Sum the internal Boltzmann weights with the constraint, keeping
+the first and last layers as indices, and multiply by $C^{1/2}$ on
+each side. The resulting matrix $W$ is real symmetric by reflection.
+At each join the two square roots restore a single $C$, hence the
+constrained partition sum satisfies
+\begin{equation}\label{tw:slice}
+ Z_R^{\rm res}=\operatorname{tr}W^k
+       \le(\operatorname{tr}W^2)^{k/2}.
+\end{equation}
+This uses even powers and allows negative eigenvalues of $W$.
+If a torus is tiled by cubes of side $b\ge2$, with an even number per
+direction and the same bound on $|Y_U|$ in each cube, apply
+\eqref{tw:slice} along all three axes in succession. The constraints
+remain identical and reflection invariant after each reduction.
+Thus the constrained sum is bounded by the corresponding sum
+on the cube of side $2b$ raised to $|R|/(2b)^3$.
+
+\subsection{Block averages and sign agreement}
+
+For $n$ divisible by four let $\mathcal R_n$ consist of tori with
+each side in $\{n,2n,4n\}$. For $R\in\mathcal R_n$ and
+$U\subset R$ with $|U|\ge n^3/64$ we use
+\begin{equation}\label{tw:gauss}
+ \mathbb P_R(|Y_U-Y_R|>\delta)\le2e^{-Kn\delta^2/128}
+ \qquad(\delta>0).
+\end{equation}
+Indeed the difference $f$ of uniform probabilities on $U$ and $R$
+has $\|f\|_2^2\le64/n^3$. The spectral gap of $-\Delta$ is at least
+$4\sin^2(\pi/(4n))\ge n^{-2}$. Applying \eqref{plus:finiteMGF} to $tf$
+bounds the log moment generating function by $32t^2/(Kn)$.
+Optimizing each tail proves \eqref{tw:gauss}.
+
+\begin{lemma}\label{tw:sign}
+Assume \eqref{tw:hyp}. Set $n_j=2^jN$ and suppose $D_{n_j}\le6$
+for $0\le j\le J$. Write $n=n_J$, $w=s2^J$. For all $R\in\mathcal R_n$,
+\[
+ \mathbb P_R(|Y_R|\le a)\le e^{-20w}.
+\]
+In the decomposition perpendicular to any fixed axis into slices of
+width $n/2$, all slice means have the same strict sign except on an
+event of probability at most $\xi=17e^{-20w}$.
+\end{lemma}
+
+\begin{proof}
+First take $J\ge1$. Choose thresholds for this terminal $J$ by setting
+$a_0=2a$ and, for $1\le j\le J$,
+\[
+ \delta_j=\frac{a}{10}\left(2^{-j/4}+2^{-(J-j)/2}\right),
+ \qquad a_j=a_{j-1}-\delta_j .
+\]
+The sum of the decrements is bounded by
+$\frac{a}{10}((2^{1/4}-1)^{-1}+(1-2^{-1/2})^{-1})<a$.
+Put
+\[
+ M_j=20s(2^{j/2}+2^{2j-J}),\qquad
+ p_j=\mathbb P_{n_j}(|Y_{n_j}|\le a_j).
+\]
+Then $p_0\le e^{-M_0}$, $M_j\ge20$, and $M_j\le4M_{j-1}$ for $j\ge1$.
+
+Fix such a $j$ and write $m=n_j$. For $R\in\mathcal R_m$ set
+$r=|R|/(m/2)^3\ge8$. By the pressure comparison and
+\eqref{tw:rough}, $D_{2m}\le114$ and
+\[
+ 0\le r z_{m/2}-z(R)
+ \le r\left(\frac{D_{m/2}}8+\frac{D_m}{64}+\frac{D_{2m}}{512}\right)
+ <2r .
+\]
+Tile $R$ by at most $16^3$ cubes of side $m/4$.
+On $|Y_R|\le a_j$, either some cube mean differs from $Y_R$ by
+more than $\delta_j$, or every cube mean has absolute value at
+most $a_{j-1}$. The latter constraints, reduced by \eqref{tw:slice}
+to the $(m/2)$-cube, imply the same bound for its global mean.
+Since $Km\delta_j^2/128\ge1.6M_j$, we obtain
+\[
+ \mathbb P_R(|Y_R|\le a_j)
+ \le8192e^{-1.6M_j}+e^{2r}p_{j-1}^r\le e^{-M_j}.
+\]
+Indeed if $p_{j-1}\le e^{-M_{j-1}}$, division by $e^{-M_j}$
+bounds the two terms by $8192e^{-12}$ and $e^{-64}$.
+This proves the induction for $p_j$ and, at the terminal step,
+the claim for every $R$ since $M_J\ge20w$ and $a_J>a$.
+
+For $J=0$ use cubes of side $N/2$ and $r=|R|/N^3\ge1$.
+The cost is now bounded by $r(6/8+114/64)<3r$.
+The same argument with at most $8^3$ cubes and deviation $a$
+gives
+\[
+ \mathbb P_R(|Y_R|\le a)\le1024e^{-3200s}+e^{3r-40sr}
+ \le e^{-20s}.
+\]
+This step needs no measurement of $D_{2N}$.
+Finally, for either case use \eqref{tw:gauss} with $\delta=a/2$
+on at most eight slices. The additional failure probability is
+at most $16e^{-800w}$, which proves the sign assertion.
+\end{proof}
+
+\subsection{Quadratic contraction after subtracting the phase factor}
+
+\begin{proof}[Proof of Theorem~\ref{tw:test}]
+Assume the first inequality in \eqref{tw:claim} through scale $J$.
+Then $D_{n_j}\le6$ there. Use $n,w,\xi$ from Lemma~\ref{tw:sign},
+and set $x=|D_n-7\log2|$, $\bar z=z-\log2$.
+For fixed transverse sides and width $n/2$, let $W$ be the kernel
+in \eqref{tw:slice} restricted to a strictly positive slice mean.
+On the $k$-slice torus $R_k$, spin reversal gives equal weights
+to all-positive and all-negative slices. Thus for the same $W$,
+\begin{equation}\label{tw:pure}
+ \bar z(R_k)=\log\operatorname{tr}W^k+e_k,\qquad
+ 0\le e_k\le-\log(1-\xi)\le2\xi,\qquad k=2,4,8 .
+\end{equation}
+In particular, every doubling within $\mathcal R_n$ costs at least
+$-2\xi$ in $\bar z$.
+
+Let $u$ and $v$ be the costs from two to four and from four to eight
+slices for the log traces alone. With $p_b$ the normalized fourth
+powers of the eigenvalues of $W$,
+\[
+ e^u=\left(\sum_b\sqrt{p_b}\right)^2,\qquad
+ 1-e^{-v}=2\sum_{b<c}p_bp_c
+ \le 2\left(\sum_{b<c}\sqrt{p_bp_c}\right)^2
+ =\tfrac12(e^u-1)^2 .
+\]
+For $0\le u\le1/8$ this implies $0\le v\le u^2$, since the right side
+is at most $e^{1/4}u^2/2$ and $-\log(1-y)\le y/(1-y)$.
+
+For the triple $H_i,B_i,B_{i+1}$ in \eqref{tw:rough} write
+$\bar U_i=U_i-\log2$, $\bar l_i=l_i-\log2$. By \eqref{tw:pure}
+the corresponding $u_i,v_i$ differ from these costs by at most
+$6\xi$ each. Along the at most four doublings to $H_i$,
+the loss in the upper bound for $2\bar z(H_i)$ is at most
+$4(2^4-1)\xi=60\xi$. Repeating the expansion in \eqref{tw:rough}
+therefore gives
+\[
+ 0\le u_i\le2^i x+\sum_{h<i}2^{i-1-h}|\bar l_h|+66\xi .
+\]
+Set $t=x+100\xi<10^{-3}$. For $i=0,1,2$ the successive bounds
+for $u_i$ are $t$, $2x+72\xi+t^2\le3t$ and
+$4x+84\xi+11t^2\le6t$. Indeed at each step $u_i<1/8$, so
+$|\bar l_i|\le u_i^2+6\xi$ is available for the next step.
+Weighting by $4,2,1$ yields
+\[
+ |D_{2n}-7\log2|\le58t^2+42\xi
+ \le116x^2+43\xi\le10^{-3}e^{-2w}.
+\]
+Here $116\cdot10^4\xi<1$ and the ratio of the penultimate bound
+to the last is at most $0.116+731000e^{-18}<1$.
+The induction starts at \eqref{tw:hyp}. Telescoping to the
+thermodynamic limit gives
+\[
+ z_n-n^3P(K,0)-\log2
+ =\sum_{i\ge0}8^{-i-1}(D_{2^i n}-7\log2).
+\]
+The weights sum to $1/7$, proving the pressure bound.
+Finally at field $h>0$ the configurations with $Y_n>a$ give
+\[
+ \frac1{n^3}\log\frac{Z_n(K,h)}{Z_n(K,0)}
+ \ge ah+\frac1{n^3}\log\frac{1-e^{-20w}}2 .
+\]
+Taking $J\to\infty$ and then $h\downarrow0$ proves the derivative bound.
+\end{proof}
+
+
+\subsection{Eventual success given a qualitative pressure asymptotic}
+
+The finite implication in Theorem~\ref{tw:test} uses no prior estimate
+on the pressure correction. To address the converse we make explicit
+one additional input.
+
+\begin{corollary}\label{tw:complete}
+Fix $K>K_c$, write $m=m(K,0)>0$ and assume
+\[
+ z_n-n^3P(K,0)\longrightarrow\log2
+ \qquad (n\to\infty,\ 4\mid n).
+\]
+This qualitative input follows, in particular, from the estimate stated
+in \cite[Appendix A, Eq.~(24)]{twMa}. For any fixed $s\ge1$ and
+$0<2a<m$, every sufficiently large multiple of four $N$ satisfies
+\eqref{tw:hyp}.
+\end{corollary}
+
+\begin{proof}
+The pressure input gives $D_N\to7\log2$. To check the probability,
+let $U$ be a fixed cube of side $L$ inside the $N$-torus. By
+\eqref{plus:finiteMGF}, applied to the difference of the uniform
+probabilities on $U$ and on the whole torus and expanded to second
+order,
+\[
+ \mathbb E_N[(Y_U-Y_N)^2]\le \frac{C}{KL}\qquad(N\ge 2L).
+\]
+Indeed the nonconstant modes give the quadratic form
+$N^{-3}\sum_{k\ne0}|\widehat b(k)|^2/(4\sum_i\sin^2(\pi k_i))$,
+where $b$ is uniform on $U$ and $k$ ranges over the centered
+$N^{-1}$-mesh of the unit torus. On $0<|k|\le1/L$ use
+$|\widehat b|\le1$ and sum in shells to obtain $O(1/L)$.
+On the remainder the reciprocal denominator is $O(L^2)$ and
+Parseval gives $N^{-3}\sum_k|\widehat b(k)|^2=L^{-3}$.
+
+Every local subsequential limit of the periodic measures is a
+lattice-symmetry-invariant Gibbs state by the finite-range Gibbs
+equations. It is the symmetric mixture of the two pure phases by
+spin reversal and \cite[Theorem 1]{plusRaoufi}. Hence, first sending $N$
+to infinity for fixed $L$, then $L$ to infinity, $|Y_U|$ concentrates
+at $m$ by ergodicity in each phase. With $\delta=(m-2a)/2$,
+\[
+ \mathbb P_N(|Y_N|\le2a)
+ \le\mathbb P_N(|Y_U|\le 2a+\delta)+\frac{C}{KL\delta^2}
+ \longrightarrow0
+\]
+in this order of limits. Finally $KNa^2\to\infty$.
+\end{proof}
+
+The argument gives no effective starting size as $K\downarrow K_c$.
+
+
+\subsection{Temperature derivatives from a strict test}
+
+\begin{corollary}\label{tw:derivative}
+Suppose all inequalities in \eqref{tw:hyp} hold strictly at $K_0$.
+Put $p=\mathbb P_N(|Y_N|\le2a)$ at $K_0$, $n_j=2^jN$ and
+\[
+ \begin{aligned}
+ r&=\tfrac12\min\left\{K_0-\frac{409600s}{Na^2},
+ \frac{-40s-\log p}{6N^3},
+ \frac{10^{-3}e^{-s}-|D_N(K_0)-7\log2|}{48N^3}\right\},\\
+ \rho&=\min\{r/2,1/(192N^3)\}.
+ \end{aligned}
+\]
+Then for $|K-K_0|\le r/2$, $k\ge1$ and $J\ge0$,
+\[
+ \left|\partial_K^kP(K,0)-n_J^{-3}\partial_K^k z_{n_J}(K)\right|
+ \le\frac{k!}{8N^3}\left(\frac{3}{\rho}\right)^k
+ \sum_{j\ge J}2^{(3k-3)j}e^{-s2^j/2}.
+\]
+Once $2^{3k-3}e^{-s2^j/2}\le1/2$, the remaining sum from that index
+is at most twice its first term.
+\end{corollary}
+
+\begin{proof}
+The event has positive probability since $N$ is even.
+The absolute derivatives of its log probability and of $D_N$ are
+bounded by $6N^3$ and $48N^3$, respectively, by counting bonds.
+Thus the test holds on $|K-K_0|\le r$, where
+$d_j=D_{n_j}-7\log2$ satisfies $|d_j|\le\epsilon_j=10^{-3}e^{-s2^j}$.
+For $|K-K_0|\le r/2$, $|\zeta|\le\rho2^{-3j}$ and
+$l\in\{n_j,2n_j\}$,
+\[
+ \left|\frac{Z_l(K+\zeta,0)}{Z_l(K,0)}-1\right|
+ \le e^{3l^3|\zeta|}-1\le e^{1/8}-1.
+\]
+Each analytic log increment has modulus at most
+$-\log(2-e^{1/8})<1/5$, so $|d_j|<2$ on this disk.
+After rescaling to the upper unit half-disk, the harmonic measure of
+the semicircle is $(2/\pi)\arg((1+z)/(1-z))$, at most
+$(2/\pi)\arctan(3/4)<1/2$ on $|z|\le1/3$.
+The two-constants theorem applied to $\log|d_j|$ and reflection
+therefore bound $|d_j|$ by $\sqrt{2\epsilon_j}\le e^{-s2^j/2}$ on
+the disk of one third the radius. Cauchy's estimate gives
+$|\partial_K^k d_j(K)|\le k!(3/\rho)^k2^{3jk}e^{-s2^j/2}$.
+The successive differences of $(z_{n_j}-\log2)/n_j^3$ are
+$d_j/(8n_j^3)$, smaller size minus larger. Absolute uniform convergence
+of the differentiated series at each fixed order justifies termwise
+differentiation and proves the bound.
+\end{proof}
+
+
+\section{Conditional improvement with a larger auxiliary cube}
+\label{plus:conditional}
+
+A more expensive certificate uses
+$M=r+\max\{3r,r^4\}$ and $u_{r,M}=\Pr_{C_M}(A^+\mid(\partial C_M)^+)$
+at zero field. Unconditionally, for $r\ge2$,
+\begin{equation}\label{plus:aux}
+ J_r\le b_r^{\rm aux}:=\log(u_r/u_{r,M})+r^2 d_{M-r}^*
+ \le J_r+O(\log(2+r)).
+\end{equation}
+Indeed expose $A$ one site at a time. As in
+Theorem~\ref{plus:rate}, GHS bounds the additional log probability
+due to the distant skin by $d_{M-r}^*$ per site, while FKG gives
+its nonnegativity. This proves both inequalities.
+
+We specify the extra hypotheses separately. In the infinite free
+zero-field state compare constant assignments on the cube $C_s$
+and the skin $\partial C_{Bs}$, for a fixed sufficiently large
+integer $B$. Assume the following estimates for some $\nu>0$
+and every sufficiently small fixed $\alpha>0$.
+\begin{enumerate}
+\item The ratio of the probabilities of $(+,+)$ and $(+,-)$
+on these sets is bounded uniformly in $s$ at $K_c$, and at
+$K_c+t$ for small $t>0$ whenever $Bs\le t^{-\nu+\alpha}$.
+\item The axial exponential length $\xi_+$ of the \emph{truncated}
+plus pair at $K_c+t$ is at most $t^{-\nu-\alpha}$ for small $t>0$.
+\end{enumerate}
+The first input is the constant-assignment consequence of the gap
+density estimates of Huang \cite[Theorem 14.4]{plusHuang} and
+Goel \cite[Theorem 2.5(iii), Proposition 2.10]{plusGoelA}. Their
+power comparison makes the density error less than $1/2$ for
+large $B$, and using $\alpha/2$ in the lower bound on the first
+excess scale absorbs the fixed outer-radius factor. See also the
+critical comparison under the bubble hypothesis in
+\cite[Proposition 3.3]{plusLMX}. The second input is the upper
+bound in \cite[Theorems 1.2 and 3.30]{plusGoelB}. The common exponent in those works is $\nu=1/(3-E)$ with
+$E$ the energy scaling dimension. Only this section uses these
+scaling hypotheses.
+
+\begin{corollary}\label{plus:cond}
+Under these two inputs the errors in \eqref{plus:qb} and
+\eqref{plus:lb} with \eqref{plus:aux} are uniformly
+$O_\epsilon(n^{-3+\epsilon})$ for every $\epsilon>0$.
+\end{corollary}
+\begin{proof}
+The assignment ratio increases with $K$, as also used in
+\cite[Appendix C.4]{twMa}. Indeed, tying the spins
+within each set by infinite bonds gives $(1+\rho)/(1-\rho)$
+for the correlation $\rho$ of the two resulting spins, so GKS
+applies first in finite free boxes. Hence the critical bound covers
+all $K\le K_c$. By FKG the ratio dominates the same-sign conditional
+gain before its logarithm is taken. The latter gain only decreases
+on replacing the free state by the plus state since the pinned
+skin screens the exterior and the denominator increases.
+
+For $t>0$ small, split $A$ into squares of side at most
+$s=\lfloor\min(r,t^{-\nu+\alpha})/(2B)\rfloor$ and enlarge each
+to a translated $C_s$ centred at a site of the square. Inserting
+the nearer skin as in Theorem~\ref{plus:boxes} bounds $J_r$ by
+$O_\alpha((1+rt^{\nu-\alpha})^2)$. The same argument with
+$s=\lfloor r/(2B)\rfloor$ gives $O(1)$ for $K\le K_c$.
+For $0<t\le r^{-1/(\nu+2\alpha)}$ the first bound is
+$O_\alpha(r^{6\alpha/(\nu+2\alpha)})$.
+
+For larger small $t$, $r/\xi_+\ge r^{\alpha/(\nu+2\alpha)}$.
+Reflection Cauchy--Schwarz in a plane bisecting a longest coordinate,
+through sites or bonds, bounds a centred pair by the axial pair at
+that displacement. The axial sequence is log convex by the same
+inequality applied at consecutive distances. Since its initial
+value is at most one, it is bounded by $e^{-\ell/\xi_+}$ at
+distance $\ell$. These comparisons pass from positive field to
+the plus state. The one-pin estimate thus gives
+$J_r=O(r^4 e^{-3r/\xi_+})$. Away from criticality on the ordered
+side, \eqref{plus:cov} suffices by monotonicity of the bulk mean.
+Now let $\alpha$ be arbitrarily small and use \eqref{plus:aux}.
+\end{proof}
+There is no effective onset asserted for this last rate. Its
+parameter is the main length $n$, while the auxiliary radius grows
+as $n^4$. None of these spatial bounds controls total running time.
+
+\section{Discussion}
+
+The mixed difference and the single-spin formula give a choice of
+finite data for the same thermodynamic quantity. For example, at
+$R=2n$ one can intersect the measured interval $[L_R,U_R]$ with
+\[
+ [L_R,L_R+6q^2 b/n^3]\quad\text{and}\quad
+ [Q_n^+-5q^2 b/n^3,Q_n^++8q^2 b/n^3],
+ \qquad b=\min\{\beta_r,b_r^{\rm sign}\}.
+\]
+One can also use $\beta_r$ alone, without the auxiliary spin
+observations. These statements concern exact finite data and allow
+outward rounding of each input. Evaluation can still be expensive.
+In particular the signed difference involves cancellation of large
+terms, and the probability of a fully pinned patch can be small.
+
+The periodic test addresses a different issue. It can certify the
+twofold correction with an explicit initial size and a rate whenever
+its three inequalities hold. Its constants are conservative. The
+test by itself supplies no upper bound on the first successful
+size near $K_c$. The conditional estimate of
+Section~\ref{plus:conditional} concerns the pinned approximations
+and gives no such starting size for the periodic problem.
+
+\section*{Use of AI-assisted tools}
+The author used models from OpenAI's GPT series and AI agents in
+this research. These systems contributed substantially to the
+development of proof strategies, the drafting of proofs, checks
+of the pin comparisons, current identities and transfer estimates,
+and the preparation and revision of the manuscript. The author
+designed the research workflow, coordinated the agents, and selected
+the approaches to pursue. The author takes full responsibility for
+the mathematical arguments, calculations, and text of this paper.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{plusABMP} S. Adams, R. Brice\~no, B. Marcus and R. Pavlov,
+Representation and poly-time approximation for pressure of $\mathbb Z^2$
+lattice models in the non-uniqueness region,
+\emph{J. Stat. Phys.} \textbf{162} (2016),
+\url{https://doi.org/10.1007/s10955-015-1433-4}.
+
+\bibitem{plusAF} H. Arisue and T. Fujiwara,
+Algorithm of the finite-lattice method for high-temperature expansion
+of the Ising model in three dimensions,
+\emph{Phys. Rev. E} \textbf{67} (2003), 066109.
+
+\bibitem{plusBiskup} M. Biskup,
+Reflection positivity and phase transitions in lattice spin models,
+in \emph{Methods of Contemporary Mathematical Statistical Physics},
+Lecture Notes in Math. \textbf{1970}, Springer (2009), 1--86.
+
+\bibitem{twBBCK} M. Biskup, C. Borgs, J. T. Chayes and R. Koteck\'y,
+Partition function zeros at first-order phase transitions: Pirogov--Sinai theory,
+\emph{J. Stat. Phys.} \textbf{116} (2004), 97--155,
+\url{https://arxiv.org/abs/math-ph/0312041v2}.
+
+\bibitem{twBI} C. Borgs and J. Z. Imbrie,
+Crossover finite-size scaling at first-order transitions,
+\emph{J. Stat. Phys.} \textbf{69} (1992), 487--537.
+
+\bibitem{twBK} C. Borgs and R. Koteck\'y,
+A rigorous theory of finite-size scaling at first-order phase transitions,
+\emph{J. Stat. Phys.} \textbf{61} (1990), 79--119.
+
+\bibitem{twBJ} C. Borgs and W. Janke,
+New method to determine first-order transition points from finite-size data,
+\emph{Phys. Rev. Lett.} \textbf{68} (1992), 1738--1741.
+See also Eq.~(3) of the preprint FUB-HEP 6/91.
+
+\bibitem{plusDCT} H. Duminil-Copin and V. Tassion,
+A new proof of the sharpness of the phase transition for Bernoulli
+percolation and the Ising model, \emph{Commun. Math. Phys.}
+\textbf{343} (2016), 725--745. Correction, \textbf{359} (2018), 821--822.
+
+\bibitem{plusDGR} H. Duminil-Copin, S. Goswami and A. Raoufi,
+Exponential decay of truncated correlations for the Ising model in
+any dimension for all but the critical temperature,
+\emph{Commun. Math. Phys.} \textbf{374} (2020), 891--921.
+
+\bibitem{plusFV} S. Friedli and Y. Velenik,
+\emph{Statistical Mechanics of Lattice Systems: A Concrete Mathematical
+Introduction}, Cambridge University Press (2017), Chapter 3.
+
+\bibitem{plusGK} D. Gamarnik and D. Katz,
+Sequential cavity method for computing free energy and surface pressure,
+\emph{J. Stat. Phys.} \textbf{137} (2009), 205--232,
+\url{https://arxiv.org/abs/0807.1551}.
+
+\bibitem{plusGoelB} D. Goel,
+3D Ising critical exponents match across the phase transition, as
+Widom and Kadanoff predicted, preprint (2026),
+\url{https://hexagonmath.org/2612.04100v1}.
+
+\bibitem{plusGoelA} D. Goel,
+The spontaneous magnetization of the 3D Ising model vanishes with
+exponent $\Delta/(3-E)$, preprint (2026),
+\url{https://hexagonmath.org/2612.04098v1}.
+
+\bibitem{plusGHS} R. B. Griffiths, C. A. Hurst and S. Sherman,
+Concavity of magnetization of an Ising ferromagnet in a positive
+external field, \emph{J. Math. Phys.} \textbf{11} (1970), 790--795.
+
+\bibitem{plusHuang} T. C. Huang,
+Construction of the three-dimensional Ising conformal field theory,
+preprint (2026), \url{https://hexagonmath.org/2612.02399v2}.
+
+\bibitem{plusLLQS} J. Li, Y. Li, Y. Qi and H.-Y. Sun,
+An exact solution to the three-dimensional Ising model: the arithmetic
+construction, preprint (2026), \url{https://arxiv.org/abs/2612.31314v1}.
+
+\bibitem{plusLMX} X. Li, W. Mei and A. Xia,
+Scaling relations for the three-dimensional Ising model, preprint (2026),
+\url{https://arxiv.org/abs/2612.27027v2}.
+
+\bibitem{MaRat} Q. Ma,
+A positive rational expansion for the free energy of the three-dimensional
+Ising model at all temperatures,
+preprint (2026), \url{https://doi.org/10.5281/zenodo.25436677}.
+
+\bibitem{MaW} Q. Ma,
+An exact equation for the free energy of the three-dimensional Ising model,
+preprint (2026), \url{https://doi.org/10.5281/zenodo.25590194}.
+
+\bibitem{twMa} Q. Ma,
+Surface tension in the three-dimensional Ising model:
+Lee--Yang zeros, Fisher zeros, and tunneling,
+preprint (2026), \url{https://doi.org/10.5281/zenodo.25590151}.
+
+\bibitem{plusMP} B. Marcus and R. Pavlov,
+An integral representation for topological pressure in terms of conditional probabilities,
+\emph{Israel J. Math.} \textbf{207} (2015), 395--433,
+\url{https://arxiv.org/abs/1309.1873}.
+
+\bibitem{plusPei} Y. R. Pei,
+Polynomial one-arm decay for the critical Ising model in dimension
+three, preprint (2026), \url{https://arxiv.org/abs/2612.12311v1}.
+
+\bibitem{plusRaoufi} A. Raoufi,
+Translation-invariant Gibbs states of the Ising model: general setting,
+\emph{Ann. Probab.} \textbf{48} (2020), 760--777,
+\url{https://arxiv.org/abs/1710.07608}.
+\end{thebibliography}
+\end{document}
